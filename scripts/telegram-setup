@@ -7,12 +7,12 @@ T=$(printf '%s' "$T" | grep -oE '[0-9]{6,}:[A-Za-z0-9_-]{30,}' | head -1 || true
 [ -n "$T" ] || { echo "That doesn't look like a bot token (it should look like 123456789:AA...). Copy it again from @BotFather."; exit 1; }
 echo "Token read: ${T%%:*}:…${T: -4}" 
 python3 - "$T" <<'PY'
-import json, os, sys, time, urllib.request
+import json, os, sys, time, urllib.parse, urllib.request
 t = sys.argv[1]
 def call(m, **q):
     url = f"https://api.telegram.org/bot{t}/{m}"
     if q:
-        url += "?" + "&".join(f"{k}={v}" for k, v in q.items())
+        url += "?" + urllib.parse.urlencode(q)
     return json.loads(urllib.request.urlopen(url, timeout=60).read())
 try:
     me = call("getMe")["result"]
