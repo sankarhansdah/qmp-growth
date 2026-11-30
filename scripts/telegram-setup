@@ -3,7 +3,9 @@
 # waits for you to message the bot, saves token + your chat id to ~/.config/qmp/telegram.env.
 set -euo pipefail
 read -rsp "Paste the bot token from @BotFather: " T; echo
-T=$(printf '%s' "$T" | tr -d '[:space:]')
+T=$(printf '%s' "$T" | grep -oE '[0-9]{6,}:[A-Za-z0-9_-]{30,}' | head -1 || true)
+[ -n "$T" ] || { echo "That doesn't look like a bot token (it should look like 123456789:AA...). Copy it again from @BotFather."; exit 1; }
+echo "Token read: ${T%%:*}:…${T: -4}" 
 python3 - "$T" <<'PY'
 import json, os, sys, time, urllib.request
 t = sys.argv[1]
@@ -15,7 +17,7 @@ def call(m, **q):
 try:
     me = call("getMe")["result"]
 except Exception as e:
-    sys.exit(f"That token didn't work: {e}")
+    sys.exit(f"Telegram rejected that token ({e}). If you used /revoke, copy the NEW token from BotFather's latest message.")
 print(f"Bot @{me['username']} found. Now open Telegram, message @{me['username']} and send: hello")
 off, chat = 0, None
 for _ in range(36):
