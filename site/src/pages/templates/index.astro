@@ -27,7 +27,7 @@ items.sort((x, y) => x.market.localeCompare(y.market) || x.name.localeCompare(y.
       : <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((t) => (
             <li class="card flex flex-col">
-              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{t.market} · {t.ext}</span>
+              <span class="text-sm text-[var(--muted)]">{t.market}</span>
               <span class="mt-1 text-lg font-semibold capitalize">{t.name}</span>
               <span class="mt-2 text-sm text-[var(--muted)]">Guide: <a href={t.url}>{t.title}</a></span>
               <a class="btn mt-4 self-start" href={t.file} download>Download {t.ext}</a>
