@@ -1,7 +1,6 @@
 ---
 import Logo from './Logo.astro';
 import { hubMarkets, markets } from '../lib/markets';
-const short: Record<string, string> = { us: 'US', gb: 'UK', ca: 'CA', au: 'AU', in: 'IN', ae: 'AE' };
 const here = Astro.url.pathname;
 const link = 'rounded-lg px-3 py-2 text-sm font-semibold text-[var(--muted)] no-underline hover:bg-[var(--bg-soft)] hover:text-[var(--fg)]';
 ---
@@ -12,7 +11,7 @@ const link = 'rounded-lg px-3 py-2 text-sm font-semibold text-[var(--muted)] no-
       <details class="guides">
         <summary class={link}>Guides <span aria-hidden="true">▾</span></summary>
         <ul class="guides-menu">
-          {hubMarkets.map((m) => <li><a href={`/${markets[m].path}/`} class="no-underline"><span class="cc">{short[m]}</span>{markets[m].name}</a></li>)}
+          {hubMarkets.map((m) => <li><a href={`/${markets[m].path}/`} class="no-underline">{markets[m].name}</a></li>)}
         </ul>
       </details>
       <a href="/templates/" class={link} aria-current={here.startsWith('/templates') ? 'page' : undefined}>Templates</a>
@@ -43,10 +42,9 @@ const link = 'rounded-lg px-3 py-2 text-sm font-semibold text-[var(--muted)] no-
   .guides-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .4rem; box-shadow: var(--shadow-lg); list-style: none; margin: 0; }
   .guides-menu a { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: 10px; color: var(--fg); font-weight: 600; font-size: .9rem; }
   .guides-menu a:hover { background: var(--bg-soft); }
-  .cc { display: inline-grid; place-items: center; min-width: 2rem; height: 1.6rem; border-radius: 6px; background: var(--mint-soft); color: var(--brand-dark); font-size: .7rem; font-weight: 800; }
   .mobile-nav { position: relative; }
   .mobile-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(20rem, calc(100vw - 2.5rem)); display: grid; gap: .25rem; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: .75rem; box-shadow: var(--shadow-lg); }
   .mobile-panel a:not(.btn) { padding: .6rem .5rem; border-radius: 10px; color: var(--fg); font-weight: 600; text-decoration: none; }
   .mobile-panel a:not(.btn):hover { background: var(--bg-soft); }
-  .mobile-label { margin: .5rem .5rem 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .mobile-label { margin: .5rem .5rem 0; font-size: .875rem; color: var(--muted); font-weight: 600; }
 </style>
