@@ -20,7 +20,11 @@ git switch -q -C "$BRANCH" origin/main   # always start from the latest main
 
 PROMPT="You are running unattended. Today is $(date +%Y-%m-%d).
 Follow CLAUDE.md and the instructions in agents/${AGENT}.md exactly.
-You are on branch ${BRANCH}. When finished: commit, push this branch, open one PR, write your report.
+You are on branch ${BRANCH}. When finished: write your report and commit. Push and open one PR if you can;
+if a push or PR needs approval, stop there: the runner pushes the branch and opens the PR after you.
 ${EXTRA}"
 
-bash scripts/agent-exec.sh "$RUN_ID" "$AGENT" "$AGENT" "$PROMPT"
+CODE=0; bash scripts/agent-exec.sh "$RUN_ID" "$AGENT" "$AGENT" "$PROMPT" || CODE=$?
+# Push and open the PR from here if the agent couldn't (permission prompts can't be answered unattended)
+bash scripts/finalize-branch.sh "${AGENT}: $(date +%Y-%m-%d)" || true
+exit $CODE

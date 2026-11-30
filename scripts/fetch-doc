@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Text of an official PDF/HTML source (allowlisted domains only). See scripts/fetch-doc.py
+exec "$HOME/.venvs/qmp/bin/python" "$(dirname "$0")/fetch-doc.py" "$@"

@@ -35,7 +35,24 @@
       "mcp__21st",
       "Bash(git push -u origin agent/*)",
       "Bash(git push --set-upstream origin agent/*)",
-      "Bash(git push origin HEAD:agent/*)"
+      "Bash(git push origin HEAD:agent/*)",
+      "Bash(scripts/fetch-doc:*)",
+      "Bash(./scripts/fetch-doc:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git fetch origin:*)",
+      "Bash(git merge origin/main:*)",
+      "Bash(git restore:*)",
+      "Bash(git mv:*)",
+      "Bash(gh pr edit:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(sort:*)",
+      "Bash(python3 scripts/*)"
     ],
     "deny": [
       "Bash(gum write:*)",
@@ -44,7 +61,10 @@
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(gh pr merge:*)",
-      "Bash(rm -rf:*)"
+      "Bash(rm -rf:*)",
+      "Bash(git -C:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
     ]
   }
 }

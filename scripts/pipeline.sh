@@ -12,6 +12,9 @@ exec 9>/tmp/qmp-agents.lock
 flock -n 9 || { echo "another agent run in progress, skipping"; exit 0; }
 
 ARG="${1:-next}"
+if [ "$ARG" = refresh ] && [ "$(grep -cv '^[[:space:]]*$' queue/refresh.csv 2>/dev/null || echo 0)" -le 1 ]; then
+  echo "refresh queue is empty, nothing to do"; exit 0
+fi
 KIND="pipeline-$([ "$ARG" = refresh ] && echo refresh || echo next)"
 RUN_ID="$(date +%Y%m%d-%H%M%S)-pipeline-${ARG}"
 mkdir -p state logs
@@ -30,7 +33,35 @@ backlog row, 'refresh' = top row of queue/refresh.csv and update the existing ar
 You are on branch ${BRANCH}. ${NOTE}"
 }
 
+# History line written by this script (not by Claude): checks between stages and the final PR.
+record () {
+  python3 -c 'import json,sys,time
+r,k,s,b,ok,summary,pr=sys.argv[1:]; t=int(time.time())
+print(json.dumps({"run_id":r,"kind":k,"stage":s,"branch":b,"started":t,"ended":t,"exit":0 if ok=="1" else 1,
+ "ok":ok=="1","cost":0,"turns":0,"pr":pr or None,"summary":summary}))' \
+    "$RUN_ID" "$KIND" "$1" "$BRANCH" "$2" "$3" "${4:-}" >> state/history.jsonl
+}
+tidy () { git add -A -- site briefs reports data queue 2>/dev/null || true; git diff --cached --quiet || git commit -qm "$1" || true; }
+changed () { [ -n "$(git diff --name-only origin/main..HEAD -- "$@")" ]; }
+fail () { record "check" 0 "$1"; echo "pipeline stopped: $1"; exit 1; }
+
 stage 02-research-brief "Commit the brief. Do NOT open a PR. Print the slug and market on the last line."
+tidy "Brief (committed by pipeline)"
+changed briefs || fail "The research stage committed no brief, so the run stopped before writing. See its summary."
+
 stage 03-writer         "Use the brief committed on this branch. Commit. Do NOT open a PR."
+tidy "Draft (committed by pipeline)"
+changed site/src/content/articles || fail "The writer committed no article, so the run stopped. See its summary."
+
 stage 04-fact-check     "Check the article committed on this branch. Commit fixes and the report. Do NOT open a PR."
-stage 05-editor-linker  "Finish, build, push the branch and open the PR."
+tidy "Fact-check (committed by pipeline)"
+
+stage 05-editor-linker  "Finish, build and commit. The pipeline script pushes the branch and opens the PR after you finish; do not worry if you cannot push."
+ART=$(git diff --name-only --diff-filter=AM origin/main..HEAD -- site/src/content/articles | head -1) || true
+T=$(sed -n 's/^title: *//p' "$ART" 2>/dev/null | head -1 | tr -d '"') || true
+M=$(basename "$(dirname "${ART:-x/x}")")
+RC=0; OUT=$(bash scripts/finalize-branch.sh "Article: ${T:-$ART} ($M)" 2>&1) || RC=$?
+echo "$OUT"
+PR=$(grep -oE 'https://github\.com/[^ ]+/pull/[0-9]+' <<<"$OUT" | tail -1) || true
+if [ $RC -eq 0 ]; then record "finalize" 1 "$(tail -1 <<<"$OUT")" "$PR"
+else fail "Could not push or open the PR: $(tail -1 <<<"$OUT")"; fi

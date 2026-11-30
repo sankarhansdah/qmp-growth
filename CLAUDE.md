@@ -105,5 +105,10 @@ Never edit `.agents/product-marketing.md` positioning — propose changes in you
   operation IDs with `gum search "<task>"` and `gum describe <op>` before calling; use
   `gum read` only (never `gum write` / `gum destructive`). Shape output with field masks.
 - WebSearch / WebFetch — SERP and source reading.
+- `scripts/fetch-doc <url> [--pages 1-5] [--grep "text"]` — text of an official PDF or page from an
+  allowlisted source (use it when WebFetch can't read a government PDF). Never use curl or wget.
+- You run unattended: nobody can answer a permission prompt. Run git from the repo root with plain
+  `git add` / `git commit` (never `git -C`). If something needs approval, skip it, say so in your report,
+  and carry on; the runner script pushes your branch and opens the PR after you finish.
 - If a tool fails, write the failure into the report and continue with what you have.
   Never fabricate data to fill the gap.
