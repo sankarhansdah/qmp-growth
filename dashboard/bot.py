@@ -9,7 +9,9 @@ import os
 import re
 import subprocess
 import threading
+import tempfile
 import time
+import uuid
 import urllib.parse
 import urllib.request
 
@@ -41,6 +43,7 @@ HELP = """<b>QMP command center</b>
 /stop: stop the current run
 /pause article · /resume article (also gsc, keywords, aso, refresh)
 /merge 12 · /close 12: a pull request
+/shots 12: before/after screenshots of what a PR changes on the site
 
 Or just write normally ("how did last week go?", "why did the run fail?", "write about plumbing quotes next"). I'll answer from the repo, reports and run logs, and suggest the command to send for anything that changes things.
 
@@ -446,6 +449,171 @@ Rules:
                 print("telegram watch:", e)
             time.sleep(60)
 
+
+    # ---------- before/after screenshots for website PRs ----------
+    def send_photos(self, items):
+        """items: list of (png_path, caption). Sent as one album (max 10)."""
+        items = [(p, c) for p, c in items if p and os.path.exists(p)][:10]
+        if not items:
+            return
+        if len(items) == 1:
+            method, media = "sendPhoto", None
+        else:
+            method = "sendMediaGroup"
+            media = [{"type": "photo", "media": f"attach://f{i}", "caption": c[:1000], "parse_mode": "HTML"}
+                     for i, (_, c) in enumerate(items)]
+        bound = uuid.uuid4().hex
+        parts = []
+
+        def field(name, value):
+            parts.append(f"--{bound}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode())
+
+        field("chat_id", self.chat)
+        if media:
+            field("media", json.dumps(media))
+        else:
+            field("caption", items[0][1][:1000])
+            field("parse_mode", "HTML")
+        for i, (path, _) in enumerate(items):
+            name = "photo" if not media else f"f{i}"
+            with open(path, "rb") as f:
+                data = f.read()
+            parts.append(f"--{bound}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{i}.png\"\r\n"
+                         f"Content-Type: image/png\r\n\r\n".encode() + data + b"\r\n")
+        parts.append(f"--{bound}--\r\n".encode())
+        req = urllib.request.Request(API.format(token=self.token, method=method), data=b"".join(parts),
+                                     headers={"Content-Type": f"multipart/form-data; boundary={bound}"})
+        try:
+            urllib.request.urlopen(req, timeout=120).read()
+        except Exception as e:
+            print("telegram photos failed:", e)
+
+    def pages_for(self, files):
+        mp = self.s.MARKET_PATH
+        pages, layout = [], False
+        for f in files:
+            m = re.match(r"site/src/content/articles/(\w+)/([\w-]+)\.mdx?$", f)
+            if m and m.group(1) in mp:
+                pages.append(f"/{mp[m.group(1)]}/{m.group(2)}/")
+            elif f == "site/src/pages/index.astro":
+                pages.append("/")
+            elif re.match(r"site/src/pages/\[market\]/index\.astro$", f):
+                pages.append("/us/")
+            elif m2 := re.match(r"site/src/pages/([\w-]+)/index\.astro$", f):
+                pages.append(f"/{m2.group(1)}/")
+            elif re.match(r"site/src/(components|layouts|styles|lib)/", f) or f.startswith("site/astro.config"):
+                layout = True
+        if layout:
+            arts = [a["url"].replace(self.s.SITE_URL, "") for a in self.s.articles() if a.get("url")]
+            pages += ["/"] + arts[:1]
+        out = []
+        for p in pages:
+            if p not in out:
+                out.append(p)
+        return out[:3]
+
+    def preview_url(self, slug, sha):
+        runs = self.s.gh_api([f"repos/{slug}/commits/{sha}/check-runs?per_page=50"]).get("check_runs", [])
+        cf = next((r for r in runs if "cloudflare" in r.get("name", "").lower()), None)
+        if not cf or cf.get("status") != "completed":
+            return None, "pending"
+        if cf.get("conclusion") != "success":
+            return None, "failed"
+        out = cf.get("output") or {}
+        urls = re.findall(r"https://[a-z0-9.-]+\.pages\.dev", (out.get("summary") or "") + (out.get("text") or ""))
+        return (urls[0] if urls else None), ("ok" if urls else "nourl")
+
+    def shoot_pr(self, n):
+        slug = self.s.repo_slug()
+        pr = self.s.gh_api([f"repos/{slug}/pulls/{n}"])
+        if pr.get("state") != "open":
+            return "done"
+        files = [f["filename"] for f in self.s.gh_api([f"repos/{slug}/pulls/{n}/files?per_page=100"])]
+        pages = self.pages_for(files)
+        if not pages:
+            return "done"  # no visible website change
+        base, why = self.preview_url(slug, pr["head"]["sha"])
+        if why == "pending":
+            return "wait"
+        if not base:
+            self.say(f"📸 #{n}: couldn't get a preview of this PR (Cloudflare build {why}), so no screenshots.")
+            return "done"
+        py = os.path.expanduser("~/.venvs/qmp/bin/python")
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots.py")
+        tmp = tempfile.mkdtemp(prefix="qmp-shots-")
+        intro = [f"📸 <b>#{n} {esc(pr['title'])}</b>: what changes on the site", ""]
+        albums = []
+        for i, page in enumerate(pages):
+            try:
+                r = subprocess.run([py, script, self.s.SITE_URL + page, base + page, f"{tmp}/{i}"],
+                                   capture_output=True, text=True, timeout=180)
+                res = json.loads(r.stdout.strip().splitlines()[-1])
+            except Exception as e:
+                res = {"status": "error", "error": str(e)}
+            label = esc(page)
+            if res["status"] == "new":
+                intro.append(f"🆕 <b>{label}</b>: new page")
+                albums.append([(p, f"🆕 New page {label}" if j == 0 else "") for j, p in enumerate(res["after_only"])])
+            elif res["status"] == "changed":
+                intro.append(f"✏️ <b>{label}</b>")
+                for c in res["changes"][:8]:
+                    intro.append(f"  {'➕' if c['kind'] == 'added' else '➖'} {esc(c['text'][:120])}")
+                items = []
+                for j, pair in enumerate(res["pairs"]):
+                    items.append((pair["before"], f"Before {label} ({j + 1}/{len(res['pairs'])}, red = removed)"))
+                    items.append((pair["after"], f"After {label} ({j + 1}/{len(res['pairs'])}, green = new)"))
+                albums.append(items)
+            elif res["status"] == "same":
+                continue
+            elif res["status"] == "style":
+                intro.append(f"🎨 <b>{label}</b>: same text, layout or styling changed")
+                albums.append([(res["pairs"][0]["before"], f"Before {label}"), (res["pairs"][0]["after"], f"After {label}")])
+            else:
+                intro.append(f"⚠️ <b>{label}</b>: couldn't screenshot ({esc(res.get('error', 'unknown'))})")
+        if len(intro) == 2:
+            return "done"  # nothing visible changed
+        intro.append(f"\nPreview: {esc(base)}")
+        self.say("\n".join(intro))
+        for items in albums:
+            self.send_photos(items)
+        subprocess.run(["rm", "-rf", tmp])
+        return "done"
+
+    def shots_loop(self):
+        st_path = self.s.rp("state", "bot-shots.json")
+        try:
+            st = json.load(open(st_path))
+        except Exception:
+            st = {"done": [], "first_seen": {}}
+        if not st.get("init"):
+            # don't screenshot PRs that were already open when this feature was installed
+            st["done"] = [x["number"] for x in self.s.prs().get("open", [])]
+            st["init"] = True
+        while True:
+            try:
+                for x in self.s.prs().get("open", []):
+                    n = x["number"]
+                    if n in st["done"]:
+                        continue
+                    first = st["first_seen"].setdefault(str(n), time.time())
+                    status = self.shoot_pr(n)
+                    if status == "done" or time.time() - first > 3600:
+                        st["done"].append(n)
+                st["done"] = st["done"][-200:]
+                with open(st_path, "w") as f:
+                    json.dump(st, f)
+            except Exception as e:
+                print("telegram shots:", e)
+            time.sleep(90)
+
+    def cmd_shots(self, args):
+        if not args or not args[0].lstrip("#").isdigit():
+            return "Which PR? e.g. /shots 12"
+        n = int(args[0].lstrip("#"))
+        threading.Thread(target=lambda: self.shoot_pr(n) == "wait" and self.say(f"#{n} is still building its preview. Try again in a minute."),
+                         daemon=True).start()
+        return f"Taking before/after screenshots for #{n}…"
+
     def stage_name(self, st):
         if st in self.s.AGENTS:
             return "What it did"
@@ -529,5 +697,6 @@ def start(srv):
     b = Bot(srv, token, chat)
     threading.Thread(target=b.poll, daemon=True).start()
     threading.Thread(target=b.watch, daemon=True).start()
+    threading.Thread(target=b.shots_loop, daemon=True).start()
     print("telegram: command center on")
     return b

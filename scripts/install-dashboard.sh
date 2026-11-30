@@ -10,6 +10,14 @@ APP=/home/agent/.qmp-dashboard
 runuser -u agent -- git -C "$REPO" fetch -q origin main
 runuser -u agent -- bash -c "rm -rf '$APP.new' && mkdir -p '$APP.new' && git -C '$REPO' archive origin/main dashboard | tar -x -C '$APP.new' && rm -rf '$APP' && mv '$APP.new' '$APP'"
 
+# Headless browser for the Telegram before/after screenshots (first run downloads ~150 MB)
+VPY=/home/agent/.venvs/qmp/bin/python
+if [ -x "$VPY" ]; then
+  runuser -u agent -- "$VPY" -c "import playwright" 2>/dev/null || runuser -u agent -- "$VPY" -m pip install -q playwright
+  "$VPY" -m playwright install-deps chromium >/dev/null 2>&1 || echo "Note: couldn't install browser system libraries"
+  runuser -u agent -- "$VPY" -m playwright install chromium >/dev/null && echo "screenshots: browser ready"
+fi
+
 cat > /etc/systemd/system/qmp-dashboard.service <<UNIT
 [Unit]
 Description=QMP agents dashboard
