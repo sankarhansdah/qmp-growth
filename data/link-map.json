@@ -3,5 +3,10 @@
     "cluster": "Electrical estimate",
     "links_out": ["/us/"],
     "links_in": []
+  },
+  "in/quotation-format-for-electrical-work": {
+    "cluster": "quotation format",
+    "links_out": ["/in/"],
+    "links_in": []
   }
 }
