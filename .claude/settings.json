@@ -52,7 +52,9 @@
       "Bash(tail:*)",
       "Bash(grep:*)",
       "Bash(sort:*)",
-      "Bash(python3 scripts/*)"
+      "Bash(python3 scripts/*)",
+      "Bash(scripts/ga4:*)",
+      "Bash(./scripts/ga4:*)"
     ],
     "deny": [
       "Bash(gum write:*)",

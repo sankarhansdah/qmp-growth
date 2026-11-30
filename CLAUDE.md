@@ -100,6 +100,9 @@ Never edit `.agents/product-marketing.md` positioning — propose changes in you
 ## Tools
 
 - `scripts/gsc` — Search Console (queries, URL inspection, sitemaps). Use this, never gum, for Search Console.
+- `scripts/ga4` — Google Analytics 4, read-only (pages, actions, sources, countries). Site events:
+  `cta_view`, `cta_click`, `template_download`. Keep the `cta` class on the CTA block and put templates
+  under `/templates/` so these keep working.
 - `mcp__21st__*` — 21st.dev UI components (site design only; convert output to static Astro).
 - `gum` — other Google APIs (Keyword Planner, Trends, Custom Search). Discover exact
   operation IDs with `gum search "<task>"` and `gum describe <op>` before calling; use

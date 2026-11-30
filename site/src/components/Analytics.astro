@@ -1,0 +1,81 @@
+---
+// GA4 with Consent Mode v2.
+// - Visitors whose time zone is in Europe (EU/EEA/UK/CH) see a banner; analytics stays off until they accept.
+// - Everyone else gets analytics on, with a "Cookie settings" link in the footer to turn it off.
+// - No ad storage or personalisation is ever granted; IP-based features stay off.
+// Events: cta_view, cta_click, template_download (plus GA's own page_view, scroll, outbound click, file_download).
+import { GA_ID } from '../lib/analytics';
+---
+<script is:inline define:vars={{ GA_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  var KEY = 'qmp-consent';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var needsAsk = /^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))\//.test(tz);
+  var granted = saved ? saved === 'granted' : !needsAsk;
+  gtag('consent', 'default', {
+    analytics_storage: granted ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  gtag('js', new Date());
+  gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.qmpConsent = { needsAsk: needsAsk && !saved, set: function (v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    gtag('consent', 'update', { analytics_storage: v });
+    var b = document.getElementById('qmp-consent'); if (b) b.hidden = true;
+  }};
+</script>
+
+<div id="qmp-consent" class="consent" hidden role="dialog" aria-live="polite" aria-label="Cookie choice">
+  <p>We use Google Analytics cookies to see which guides help people. No ads, no selling data. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn-ghost" data-consent="denied">Decline</button>
+    <button type="button" class="btn" data-consent="granted">Accept</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var b = document.getElementById('qmp-consent');
+    if (window.qmpConsent && window.qmpConsent.needsAsk) b.hidden = false;
+    b.addEventListener('click', function (e) {
+      var v = e.target && e.target.getAttribute('data-consent');
+      if (v) window.qmpConsent.set(v);
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, [data-cookie-settings]');
+      if (!el) return;
+      if (el.hasAttribute('data-cookie-settings')) { e.preventDefault(); b.hidden = false; return; }
+      var href = el.getAttribute('href') || '';
+      var page = location.pathname;
+      if (el.closest('.cta')) gtag('event', 'cta_click', { link_url: href, page_path: page, market: el.closest('.cta').dataset.market });
+      if (/\/templates\//.test(href)) gtag('event', 'template_download', { file_name: href.split('/').pop(), page_path: page });
+    });
+    var cta = document.querySelector('.cta');
+    if (cta && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { gtag('event', 'cta_view', { page_path: location.pathname, market: cta.dataset.market }); io.disconnect(); }
+      }, { threshold: 0.6 });
+      io.observe(cta);
+    }
+  })();
+</script>
+
+<style is:global>
+  .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; margin: 0 auto;
+    background: var(--bg); color: var(--fg, inherit); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: 14px; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 10px; }
+  .consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .consent .btn-ghost { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; color: inherit; font: inherit; }
+  .consent .btn { cursor: pointer; border: 0; font: inherit; }
+</style>
