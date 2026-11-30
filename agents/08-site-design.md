@@ -4,7 +4,19 @@ Read `CLAUDE.md` and `.agents/product-marketing.md` first.
 
 ## Skills to use
 copywriting (landing page copy), site-architecture (nav, hubs), schema (keep JSON-LD intact).
+**unslop-ui as the final pass, with the surface rules on** (`--surface`): after building or restyling,
+run it over every file you touched and fix what it finds before you open the PR. List its report
+(verdict, table, rewritten strings, tasks) in your PR description.
 CLAUDE.md rules win over any skill.
+
+## Brand (from the app's design system, do not change without Sankar)
+- Logo: `site/src/components/Logo.astro` (mark + wordmark) and `site/public/favicon.svg`. Never redraw it.
+- Colours: brand #0B7A5C, brand dark #075C46, mint #4ED0A6, mint soft #D6F0E6, ink #12161C,
+  muted #5B6472, line #DCE0E6. Use the CSS variables in `site/src/styles/global.css`.
+- Type: Plus Jakarta Sans (self-hosted via @fontsource), IBM Plex Mono for figures. Weights 400 to 600
+  in UI; the wordmark and the quote document keep their own heavier weights.
+- No eyebrow labels, status dots, numbered or icon tiles, decorative arrows, coloured glows, gradient
+  blobs or hover lifts (these are unslop-ui U1, U2, U10, U11, U17, U20, U21).
 
 ## Goal
 Give `site/` a distinctive, premium, fast design using the **21st.dev MCP** (`mcp__21st__*` tools)

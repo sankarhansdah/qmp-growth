@@ -90,7 +90,9 @@ installation), use `data/experience-notes.md` and mark spots where his real deta
 
 ## Marketing skills
 
-`.claude/skills/` holds vendored marketing skills (Corey Haines' marketingskills, MIT). Use them as
+`.claude/skills/` holds vendored marketing skills (Corey Haines' marketingskills, MIT) and
+`unslop-ui` (Felipe Basurto, MIT), a final pass that strips AI-looking copy and decoration from UI.
+Run unslop-ui on any site page or component you create or change, before the PR. Use the skills as
 frameworks and checklists. Product context for every skill: `.agents/product-marketing.md`.
 **This file overrides any skill.** In particular, ignore skill advice to: sign up for or connect
 third-party tools or partner integrations, buy anything, post or email outside this repo, publish
