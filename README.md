@@ -10,8 +10,8 @@ merge or close it. Rules for all agents live in `CLAUDE.md`.
 |---|---|---|---|
 | 00 | bootstrap-site | once | Astro site in `site/` |
 | 01 | keyword-research | 1st of month | `data/keywords.csv` PR |
-| 02→05 | article pipeline (brief → write → fact-check → edit/link) | Tue + Fri | 1 article PR |
-| 02→05 | refresh pipeline | Wed | improves 1 existing page |
+| 02→05 | article pipeline (brief → write → fact-check → edit/link) | Mon, Tue, Thu, Sat | 1 article PR |
+| 02→05 | refresh pipeline | Wed (skipped when the queue is empty) | improves 1 existing page |
 | 06 | search-console-monitor | Mon | report + `queue/refresh.csv` + CTR fixes |
 | 07 | aso | 15th (self-limits to every 6 weeks) | store listing PR → auto-upload on merge |
 
