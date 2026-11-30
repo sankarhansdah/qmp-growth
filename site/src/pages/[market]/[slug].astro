@@ -57,8 +57,9 @@ if (d.faq.length > 0) {
   <div class="container-x py-8 lg:grid lg:grid-cols-[minmax(0,70ch)_16rem] lg:justify-center lg:gap-12">
     <article class="prose-qmp">
       <nav class="mb-4 text-sm text-[var(--muted)]" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/${info.path}/`}>{info.name}</a></nav>
-      <h1>{d.title}</h1>
-      <p class="text-sm text-[var(--muted)]">Last reviewed: {iso(d.lastReviewed)}</p>
+      <p class="eyebrow">{info.name} · Guide</p>
+      <h1 class="mt-2">{d.title}</h1>
+      <p class="text-sm text-[var(--muted)]">Last reviewed: {iso(d.lastReviewed)}{d.sources.length > 0 && <> · {d.sources.length} official sources</>}</p>
       <Content />
       {d.faq.length > 0 && <section><h2>FAQ</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</section>}
       {d.sources.length > 0 && <section><h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul></section>}
@@ -66,7 +67,7 @@ if (d.faq.length > 0) {
     </article>
     {toc.length > 1 && (
       <aside class="hidden lg:block" aria-label="On this page">
-        <nav class="sticky top-6 text-sm">
+        <nav class="card sticky top-24 text-sm !p-4">
           <p class="font-semibold">On this page</p>
           <ul class="mt-2 space-y-1.5 border-l border-[var(--line)] pl-3">
             {toc.map((h) => <li><a href={`#${h.slug}`} class="text-[var(--muted)] no-underline hover:text-[var(--link)]">{h.text}</a></li>)}

@@ -52,7 +52,23 @@ def front(path):
     return fm
 
 
+SITE_FOR_CARDS = None
+
+
 def card(page, out, kicker, title):
+    if SITE_FOR_CARDS:
+        from urllib.parse import urlencode
+        page.set_viewport_size({"width": 1200, "height": 630})
+        page.goto(f"{SITE_FOR_CARDS.rstrip('/')}/og-card/?" + urlencode({"k": kicker, "t": title}), wait_until="networkidle")
+        page.wait_for_function("document.documentElement.dataset.ready === '1'", timeout=15000)
+        page.evaluate("document.fonts.ready")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        page.screenshot(path=out, type="png")
+        return
+    return card_inline(page, out, kicker, title)
+
+
+def card_inline(page, out, kicker, title):
     size = 64 if len(title) < 50 else 54 if len(title) < 75 else 46
     doc = CARD.replace("{size}", str(size)).replace("{kicker}", html.escape(kicker)).replace("{title}", html.escape(title))
     page.set_viewport_size({"width": 1200, "height": 630})
@@ -73,6 +89,8 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", help="market/slug")
     a = ap.parse_args()
+    global SITE_FOR_CARDS
+    SITE_FOR_CARDS = a.site
     made = []
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -82,7 +100,7 @@ def main():
         page = ctx.new_page()
         default = os.path.join(SITE_DIR, "public", "og", "default.png")
         if a.force or not os.path.exists(default):
-            card(page, default, "Free quote maker, templates and guides", "Make a professional quote in two minutes")
+            card(page, default, "Free quote maker", "Make a professional quote in two minutes")
             made.append(default)
         for md in sorted(glob.glob(os.path.join(SITE_DIR, "src", "content", "articles", "*", "*.md"))):
             market = os.path.basename(os.path.dirname(md))
@@ -92,7 +110,7 @@ def main():
                 continue
             out = os.path.join(SITE_DIR, "public", "og", market, f"{slug}.png")
             if a.force or not os.path.exists(out):
-                card(page, out, (MARKETS.get(market) or "Guide") + " · Guide", fm.get("title", slug))
+                card(page, out, (MARKETS.get(market) or "Guide"), fm.get("title", slug))
                 made.append(out)
         for ex in sorted(glob.glob(os.path.join(SITE_DIR, "public", "examples", "*", "*.json"))):
             market = os.path.basename(os.path.dirname(ex))

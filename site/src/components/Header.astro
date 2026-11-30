@@ -1,18 +1,52 @@
 ---
+import Logo from './Logo.astro';
 import { hubMarkets, markets } from '../lib/markets';
 const short: Record<string, string> = { us: 'US', gb: 'UK', ca: 'CA', au: 'AU', in: 'IN', ae: 'AE' };
-const link = 'rounded-md px-2.5 py-2 font-medium text-[var(--muted)] no-underline hover:bg-[var(--bg-soft)] hover:text-[var(--fg)]';
+const here = Astro.url.pathname;
+const link = 'rounded-lg px-3 py-2 text-sm font-semibold text-[var(--muted)] no-underline hover:bg-[var(--bg-soft)] hover:text-[var(--fg)]';
 ---
-<header class="border-b border-[var(--line)] bg-[var(--bg)]">
-  <div class="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-    <a href="/" class="flex items-center gap-2 font-bold no-underline text-[var(--fg)]">
-      <span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-md bg-brand-600 text-sm text-white">Q</span>
-      Quotation Maker Pro
-    </a>
-    <nav aria-label="Main" class="flex flex-wrap items-center gap-1 text-sm">
-      {hubMarkets.map((m) => <a href={`/${markets[m].path}/`} title={markets[m].name} class={link}>{short[m]}</a>)}
-      <a href="/templates/" class={link}>Templates</a>
-      <a href="/tools/quote-maker/" class="btn ml-1" style="min-height:40px;padding:.45rem .9rem">Free quote maker</a>
+<header class="site-header">
+  <div class="container-x flex items-center justify-between gap-4 py-3">
+    <a href="/" class="no-underline" aria-label="Quotation Maker Pro home"><Logo size={34} /></a>
+    <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+      <details class="guides">
+        <summary class={link}>Guides <span aria-hidden="true">▾</span></summary>
+        <ul class="guides-menu">
+          {hubMarkets.map((m) => <li><a href={`/${markets[m].path}/`} class="no-underline"><span class="cc">{short[m]}</span>{markets[m].name}</a></li>)}
+        </ul>
+      </details>
+      <a href="/templates/" class={link} aria-current={here.startsWith('/templates') ? 'page' : undefined}>Templates</a>
+      <a href="/tools/" class={link} aria-current={here === '/tools/' ? 'page' : undefined}>Tools</a>
+      <a href="/tools/quote-maker/" class="btn ml-2" style="min-height:40px;padding:.5rem 1rem;font-size:.9rem">Make a free quote</a>
     </nav>
+    <details class="mobile-nav md:hidden">
+      <summary aria-label="Menu" class="grid h-11 w-11 place-items-center rounded-xl border border-[var(--line)]">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="mobile-panel">
+        <a href="/tools/quote-maker/" class="btn w-full">Make a free quote</a>
+        <a href="/templates/">Templates</a>
+        <a href="/tools/">Free tools</a>
+        <p class="mobile-label">Guides by country</p>
+        <div class="grid grid-cols-2 gap-1">
+          {hubMarkets.map((m) => <a href={`/${markets[m].path}/`}>{markets[m].name}</a>)}
+        </div>
+      </div>
+    </details>
   </div>
 </header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker { display: none; }
+  a[aria-current="page"] { color: var(--fg); background: var(--bg-soft); }
+  .guides { position: relative; }
+  .guides-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .4rem; box-shadow: var(--shadow-lg); list-style: none; margin: 0; }
+  .guides-menu a { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: 10px; color: var(--fg); font-weight: 600; font-size: .9rem; }
+  .guides-menu a:hover { background: var(--bg-soft); }
+  .cc { display: inline-grid; place-items: center; min-width: 2rem; height: 1.6rem; border-radius: 6px; background: var(--mint-soft); color: var(--brand-dark); font-size: .7rem; font-weight: 800; }
+  .mobile-nav { position: relative; }
+  .mobile-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(20rem, calc(100vw - 2.5rem)); display: grid; gap: .25rem; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: .75rem; box-shadow: var(--shadow-lg); }
+  .mobile-panel a:not(.btn) { padding: .6rem .5rem; border-radius: 10px; color: var(--fg); font-weight: 600; text-decoration: none; }
+  .mobile-panel a:not(.btn):hover { background: var(--bg-soft); }
+  .mobile-label { margin: .5rem .5rem 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+</style>

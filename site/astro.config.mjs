@@ -6,6 +6,6 @@ export default defineConfig({
   site: 'https://quotationmaker.pro',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/og-card/') })],
   vite: { plugins: [tailwindcss()] },
 });
