@@ -31,6 +31,7 @@ HELP = """<b>QMP command center</b>
 /articles: published articles + Google status
 /prs: open pull requests
 /runs: last runs and results
+/last: full summary of the latest run
 /google: index + sitemap status (add <code>check</code> to re-check now)
 
 <b>Do</b>
@@ -423,6 +424,7 @@ Rules:
         return {
             "current": cur.get("run_id") if cur else None,
             "current_kind": cur.get("kind") if cur else None,
+            "current_stage": cur.get("stage") if cur else None,
             "runs": {r["run_id"]: r["ok"] for r in runs if r.get("ended")},
             "open": {str(x["number"]): {"title": x["title"], "url": x["url"], "draft": x.get("isDraft")} for x in p.get("open", [])} if p.get("ok") else None,
             "merged": [x["number"] for x in p.get("merged", [])] if p.get("ok") else None,
@@ -444,18 +446,66 @@ Rules:
                 print("telegram watch:", e)
             time.sleep(60)
 
+    def stage_name(self, st):
+        if st in self.s.AGENTS:
+            return "What it did"
+        return dict(self.s.STAGES).get(st, {"check": "Check", "finalize": "Publish"}.get(st, st))
+
+    @staticmethod
+    def gist(text, n=220):
+        t = " ".join((text or "").split())
+        for stop in (". ", "! ", "? "):
+            i = t.find(stop)
+            if 40 < i < n:
+                return t[:i + 1]
+        return t[:n] + ("…" if len(t) > n else "")
+
+    def run_report(self, r, full=False):
+        mins = int(((r.get("ended") or 0) - (r.get("started") or 0)) / 60)
+        cost = f" · ≈${r['cost']:.2f} of usage" if r.get("cost") else ""
+        head = "✅ Finished" if r["ok"] else "❌ Failed"
+        lines = [f"{head}: <b>{esc(self.name(r['kind']))}</b> ({mins} min{cost})"]
+        for st in r["stages"]:
+            if st.get("stage") in ("finalize",) and not full:
+                continue
+            mark = "✓" if st.get("ok") else "✗"
+            body = (st.get("summary") or "").strip()
+            if full:
+                lines.append(f"\n<b>{mark} {esc(self.stage_name(st.get('stage')))}</b>\n{esc(body[:1500])}")
+            else:
+                lines.append(f"{mark} <b>{esc(self.stage_name(st.get('stage')))}</b>: {esc(self.gist(body))}")
+        if r.get("pr"):
+            lines.append(f"\n<a href=\"{esc(r['pr'])}\">Pull request</a>")
+        if not full:
+            lines.append("Full details: /last")
+        return "\n".join(lines)
+
+    def cmd_last(self, args):
+        h = self.s.history(1)
+        if not h:
+            return "No runs yet."
+        return self.run_report(h[0], full=True)
+
     def diff(self, a, b):
         if b["current"] and b["current"] != a.get("current"):
-            self.say(f"▶️ Started: <b>{esc(self.name(b['current_kind']))}</b>")
+            first = self.stage_name(b.get("current_stage")) if (b.get("current_kind") or "").startswith("pipeline") else ""
+            self.say(f"▶️ Started: <b>{esc(self.name(b['current_kind']))}</b>" + (f"\n↳ {esc(first)}…" if first else ""))
+        elif (b["current"] and b["current"] == a.get("current") and b.get("current_stage") != a.get("current_stage")
+              and (b.get("current_kind") or "").startswith("pipeline")):
+            done = next((x for x in reversed(self.s.history_raw()) if x.get("run_id") == b["current"]
+                         and x.get("stage") == a.get("current_stage")), None)
+            prev = f"✓ {esc(self.stage_name(a.get('current_stage')))}: {esc(self.gist(done.get('summary')))}\n" if done else ""
+            self.say(f"{prev}↳ {esc(self.stage_name(b.get('current_stage')))}…")
+        finished = set()
         if a.get("current") and a["current"] != b["current"]:
-            r = next((r for r in self.s.history(15) if r["run_id"] == a["current"]), None)
-            if r:
-                if r["ok"]:
-                    pr = f"\n<a href=\"{esc(r['pr'])}\">Pull request</a>" if r.get("pr") else ""
-                    self.say(f"✅ Finished: <b>{esc(self.name(r['kind']))}</b> in {int(((r.get('ended') or 0) - (r.get('started') or 0)) / 60)} min{pr}")
-                else:
-                    bad = next((s for s in r["stages"] if not s.get("ok")), r["stages"][-1] if r["stages"] else {})
-                    self.say(f"❌ Failed: <b>{esc(self.name(r['kind']))}</b>\n<i>{esc((bad.get('summary') or 'no summary')[:500])}</i>")
+            finished.add(a["current"])
+        for rid in (b.get("runs") or {}):
+            if rid not in (a.get("runs") or {}) and rid not in (a.get("current"), b.get("current")):
+                finished.add(rid)  # short run that started and ended between checks
+        if finished:
+            for r in self.s.history(15):
+                if r["run_id"] in finished:
+                    self.say(self.run_report(r))
         if a.get("open") is not None and b.get("open") is not None:
             for n, pr in b["open"].items():
                 if n not in a["open"]:
