@@ -1,0 +1,17 @@
+{
+  "alt": "Filled-in electrical quotation for 2BHK house wiring: 39 points, distribution board, earthing and testing, 2% discount, CGST and SGST at a placeholder 9% each, total ₹53,772.60",
+  "country": "in", "docTitle": "Quotation", "number": "Q-2026-014", "currency": "INR",
+  "bizName": "Your Electrical Works", "bizAddress": "Your address", "bizContact": "+91 00000 00000", "bizTaxId": "Your GSTIN",
+  "clientName": "Client name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Light point, concealed, copper wire in conduit, switch on plate", "q": "14", "p": "850" },
+    { "d": "Fan point, concealed, with regulator", "q": "5", "p": "900" },
+    { "d": "5A socket point, concealed", "q": "16", "p": "800" },
+    { "d": "15A power point (AC, geyser), concealed", "q": "4", "p": "1200" },
+    { "d": "8-way distribution board with MCBs and RCCB, supplied and fitted", "q": "1", "p": "6500" },
+    { "d": "Earthing set, supplied and installed", "q": "1", "p": "4500" },
+    { "d": "Testing and commissioning (lump sum)", "q": "1", "p": "1500" }
+  ],
+  "discount": "2", "discountType": "pct", "taxMode": "split:CGST:SGST", "rate1": "18", "rate2": "", "inclusive": false,
+  "notes": "GST rate shown is a placeholder for the example. 40% advance, balance on completion."
+}

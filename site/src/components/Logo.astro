@@ -1,0 +1,17 @@
+---
+// Brand mark + wordmark. The mark matches the app icon (quote document with an approval check).
+interface Props { size?: number; wordmark?: boolean; inverse?: boolean; class?: string }
+const { size = 32, wordmark = true, inverse = false, class: cls = '' } = Astro.props;
+---
+<span class={`brand ${inverse ? 'brand-inverse' : ''} ${cls}`}>
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <rect width="64" height="64" rx="16" fill="#0B7A5C"/>
+    <path d="M19.5 11h17.2L46 20.3V47.5a3.5 3.5 0 0 1-3.5 3.5h-23a3.5 3.5 0 0 1-3.5-3.5v-33a3.5 3.5 0 0 1 3.5-3.5Z" fill="#fff"/>
+    <path d="M36.7 11 46 20.3h-6.8a2.5 2.5 0 0 1-2.5-2.5Z" fill="#D6F0E6"/>
+    <rect x="21.5" y="26" width="13" height="3.4" rx="1.7" fill="#0B7A5C"/>
+    <rect x="21.5" y="32.6" width="18" height="3.4" rx="1.7" fill="#C3D3CD"/>
+    <circle cx="45" cy="45" r="11.5" fill="#4ED0A6" stroke="#0B7A5C" stroke-width="3"/>
+    <path d="m39.6 45.3 3.6 3.6 6.6-7.2" fill="none" stroke="#0B7A5C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  {wordmark && <span class="brand-word">Quotation Maker <span class="brand-pro">Pro</span></span>}
+</span>

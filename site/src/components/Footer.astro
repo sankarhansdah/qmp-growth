@@ -1,21 +1,36 @@
 ---
+import Logo from './Logo.astro';
 import { hubMarkets, markets } from '../lib/markets';
+const year = new Date().getFullYear();
 ---
-<footer class="mt-20 border-t border-[var(--line)] bg-[var(--bg-soft)]">
-  <div class="container-x grid gap-8 py-10 text-sm sm:grid-cols-3">
+<footer class="site-footer mt-24">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div>
-      <p class="font-bold">Quotation Maker Pro</p>
-      <p class="mt-2 text-[var(--muted)]">Android app for quotes, estimates and invoices.</p>
+      <Logo size={36} inverse />
+      <p class="mt-4 max-w-xs text-sm" style="color:#a0a8b4">Free quote maker, templates and plain-language guides for quotes, estimates and invoices. Plus an Android app for when you quote every week.</p>
     </div>
-    <nav aria-label="Guides by country">
-      <p class="font-semibold">Guides by country</p>
-      <ul class="mt-2 space-y-1">
-        {hubMarkets.map((m) => <li><a href={`/${markets[m].path}/`}>{markets[m].name}</a></li>)}
-      </ul>
+    <nav aria-label="Make a quote">
+      <p class="fh">Make a quote</p>
+      <ul><li><a href="/tools/quote-maker/">Free quote maker</a></li><li><a href="/templates/">Free templates</a></li><li><a href="/tools/">All tools</a></li></ul>
     </nav>
-    <nav aria-label="More">
-      <p class="font-semibold">More</p>
-      <ul class="mt-2 space-y-1"><li><a href="/tools/">Free tools</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul>
+    <nav aria-label="Guides by country">
+      <p class="fh">Guides by country</p>
+      <ul>{hubMarkets.map((m) => <li><a href={`/${markets[m].path}/`}>{markets[m].name}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="fh">Site</p>
+      <ul><li><a href="/privacy/">Privacy</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul>
     </nav>
   </div>
+  <div class="container-x flex flex-wrap justify-between gap-2 border-t py-6 text-xs" style="border-color:#2a3138;color:#8a929e">
+    <span>© {year} Quotation Maker Pro</span>
+    <span>Guides are general information, not tax or legal advice.</span>
+  </div>
 </footer>
+<style>
+  .site-footer { background: #12161c; color: #eef1f4; }
+  .fh { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: #8a929e; margin: 0 0 .9rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  a { color: #dce0e6; text-decoration: none; font-size: .925rem; }
+  a:hover { color: #4ed0a6; }
+</style>

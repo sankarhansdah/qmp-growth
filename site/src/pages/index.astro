@@ -1,112 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppCta from '../components/AppCta.astro';
-import { hubMarkets, markets } from '../lib/markets';
+import SampleQuote from '../components/SampleQuote.astro';
+import { getCollection } from 'astro:content';
+import { hubMarkets, markets, articleUrl } from '../lib/markets';
+import { existsSync } from 'node:fs';
+const cardFor = (m: string, slug: string) => (existsSync(`${process.cwd()}/public/og/${m}/${slug}.png`) ? `/og/${m}/${slug}.png` : '/og/default.png');
 
 const faq = [
-  { q: 'What documents can I create?', a: 'Quotes/estimates, invoices, proforma invoices, purchase orders, delivery notes and receipts.' },
-  { q: 'Is it free?', a: 'The free plan includes 5 documents a month. Paid plans remove that limit.' },
-  { q: 'Does it work offline?', a: 'Yes. It works offline and syncs when you are online.' },
-  { q: 'Which platforms are supported?', a: 'Android only for now.' },
+  { q: 'What is a quotation?', a: 'A document that tells a client what you will do or supply and what it will cost, before they agree to the work. A clear one lists each item with its quantity and price, shows tax the way your country expects, and says how long the price holds.' },
+  { q: 'Quote, estimate or quotation: which word should I use?', a: 'They are the same kind of document. "Estimate" is common in the US, "quote" in the UK, Australia and Canada, and "quotation" in India and the UAE. Use the word your clients use. The free quote maker sets it from your country, and you can change it.' },
+  { q: 'Can I make a quote without installing anything?', a: 'Yes. The free quote maker on this site runs in your browser and saves a PDF. There is no sign-up, and what you type stays on your device.' },
+  { q: 'What does the Android app add?', a: 'It saves your clients and items so you pick them instead of retyping, also makes invoices, proforma invoices, purchase orders, delivery notes and receipts, adds your logo and signature to the PDF, and works offline.' },
+  { q: 'Is the app free?', a: 'The free plan includes 5 documents a month. Paid plans remove that limit.' },
+  { q: 'Which platforms are supported?', a: 'The quote maker works in any modern browser. The app is Android only for now.' },
 ];
 const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Quotation Maker Pro', url: 'https://quotationmaker.pro/' },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Quotation Maker Pro', url: 'https://quotationmaker.pro/' },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
-const steps = [
-  { t: 'Add your business once', d: 'Name, logo, signature and your country tax profile. Saved clients and items are reused on every document.' },
-  { t: 'Build the document', d: 'Pick quote, invoice or another type. Add items, discounts and other charges. Tax and totals are worked out for you.' },
-  { t: 'Share the PDF', d: 'Choose the Modern or Classic template and send it through WhatsApp, email or any app.' },
-];
+const docTypes = ['Quote / estimate', 'Invoice', 'Proforma invoice', 'Purchase order', 'Delivery note', 'Receipt'];
 const features = [
-  { t: 'Seven document types', d: 'Quotes, estimates, invoices, proforma invoices, purchase orders, delivery notes and receipts.' },
   { t: 'Clients and items saved', d: 'Type them once, pick them next time.' },
   { t: 'Per-country tax profiles', d: 'GST (CGST/SGST/IGST), VAT and sales tax, with tax-inclusive or exclusive pricing.' },
   { t: 'Discounts and charges', d: 'Flat or percentage discounts, plus other charges.' },
-  { t: 'Your branding on the PDF', d: 'Modern and Classic templates, custom accent color, logo and signature.' },
+  { t: 'Your branding on the PDF', d: 'Modern and Classic templates, custom accent colour, logo and signature.' },
   { t: 'Works offline', d: 'Quote on site with no signal. It syncs when you are back online.' },
   { t: 'Multi-currency', d: 'Create documents in different currencies.' },
-  { t: 'Share anywhere', d: 'WhatsApp, email or any app on your phone.' },
 ];
 const taxByMarket: Record<string, string> = {
   us: 'Sales tax', gb: 'VAT', ca: 'GST / HST / PST', au: 'GST', in: 'GST (CGST / SGST / IGST)', ae: 'VAT',
 };
+const guides = (await getCollection('articles'))
+  .filter((a) => a.data.market !== 'global')
+  .sort((a, b) => +b.data.published - +a.data.published)
+  .slice(0, 6);
 ---
-<Base title="Quotation Maker Pro: quotes, estimates and invoices on Android" description="Create quotes, estimates, invoices and more on your phone and share a professional PDF. Free for 5 documents a month." canonicalPath="/" jsonLd={jsonLd}>
-  <section class="container-x grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
+<Base title="Free Quote Maker and Quotation App | Quotation Maker Pro" description="Make a professional quote, estimate or quotation in two minutes and download the PDF, free and without sign-up. Country tax lines, free templates and an Android app." canonicalPath="/" jsonLd={jsonLd}>
+  <section class="hero-bg">
+  <div class="container-x grid items-center gap-12 py-14 md:grid-cols-[1.05fr_1fr] md:py-24">
     <div>
-      <p class="eyebrow">For freelancers, contractors and small businesses</p>
-      <h1 class="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Quotes and invoices from your phone</h1>
-      <p class="mt-4 max-w-xl text-lg text-[var(--muted)]">Quotation Maker Pro helps freelancers, contractors and small businesses create professional documents and share them as PDF.</p>
-      <div class="mt-6 max-w-xl"><AppCta market="global" slug="home" /></div>
-    </div>
-    <div class="mx-auto w-full max-w-xs" role="img" aria-label="Placeholder for an app screenshot. Real screenshots to be added.">
-      <div class="aspect-[9/19] rounded-[2rem] border-8 border-[var(--fg)] bg-[var(--bg-soft)] p-6">
-        <div class="grid h-full place-items-center rounded-xl border border-dashed border-[var(--line)] text-center text-sm text-[var(--muted)]">App screenshot placeholder</div>
+      <span class="pill"><span class="pill-dot"></span>Free · no sign-up · works on your phone</span>
+      <h1 class="mt-5 text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl">Make a professional quote in <span class="text-[var(--brand)] dark:text-[var(--mint)]">two minutes</span></h1>
+      <p class="mt-4 max-w-xl text-lg text-[var(--muted)]">Add your details and items, and download a clean PDF with the tax lines your country uses: GST, VAT or sales tax. Free, in your browser, no sign-up.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn" href="/tools/quote-maker/">Make a free quote</a>
+        <a class="qm-btn-outline" href="/templates/">Free templates</a>
       </div>
+      <ul class="check-list mt-7 grid gap-2 text-sm font-medium text-[var(--muted)] sm:grid-cols-2" aria-label="Why use it">
+        <li>Your country's tax lines built in</li><li>Clean PDF, ready to send</li><li>Remembers your business details</li><li>Free templates and guides</li>
+      </ul>
     </div>
+    <div class="mx-auto w-full max-w-md"><SampleQuote /></div>
+  </div>
   </section>
 
-  <section class="bg-[var(--bg-soft)] py-14" aria-labelledby="how">
+  <section class="section-tint py-20" aria-labelledby="how">
     <div class="container-x">
-      <h2 id="how" class="text-3xl font-bold tracking-tight">How it works</h2>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">From job to PDF in three steps</h2>
       <ol class="mt-8 grid gap-4 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <li class="card bg-[var(--bg)]">
-            <span class="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">{i + 1}</span>
+        {[
+          { t: 'Pick your country', d: 'The title, currency and tax lines switch to what clients there expect, for example CGST and SGST for a client in your state in India.' },
+          { t: 'Add the items', d: 'Quantity and price per line, plus any discount. Subtotal, tax and total are worked out as you type.' },
+          { t: 'Download the PDF', d: 'Save it and send it by WhatsApp or email. Your business details are remembered on your device for next time.' },
+        ].map((s, i) => (
+          <li class="card">
+            <span class="icon-tile text-lg font-extrabold" aria-hidden="true">{i + 1}</span>
             <h3 class="mt-3 text-lg font-semibold">{s.t}</h3>
             <p class="mt-1 text-[var(--muted)]">{s.d}</p>
           </li>
         ))}
       </ol>
+      <p class="mt-6"><a class="btn" href="/tools/quote-maker/">Open the quote maker</a></p>
     </div>
   </section>
 
-  <section class="container-x py-14" aria-labelledby="features">
-    <h2 id="features" class="text-3xl font-bold tracking-tight">Features</h2>
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {features.map((f) => (
-        <li class="card"><h3 class="font-semibold">{f.t}</h3><p class="mt-1 text-sm text-[var(--muted)]">{f.d}</p></li>
+  <section class="container-x py-20" aria-labelledby="countries">
+    <p class="eyebrow">Six countries</p>
+    <h2 id="countries" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Built for your country's tax and wording</h2>
+    <p class="mt-2 max-w-2xl text-[var(--muted)]">Each country has its own tax lines and its own word for a quote. The guides explain them with worked examples and official sources.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {hubMarkets.map((m) => (
+        <li><a href={`/${markets[m].path}/`} class="card flex h-full items-center gap-4 no-underline text-[var(--fg)]">
+          <span class="icon-tile text-xs font-extrabold" aria-hidden="true">{markets[m].path.toUpperCase()}</span>
+          <span><span class="block font-bold">{markets[m].name}</span><span class="block text-sm text-[var(--muted)]">{taxByMarket[m]}</span></span>
+          <span class="ml-auto text-[var(--muted)]" aria-hidden="true">→</span>
+        </a></li>
       ))}
     </ul>
   </section>
 
-  <section class="bg-[var(--bg-soft)] py-14" aria-labelledby="countries">
-    <div class="container-x">
-      <h2 id="countries" class="text-3xl font-bold tracking-tight">Guides by country</h2>
-      <p class="mt-2 max-w-2xl text-[var(--muted)]">Each country has its own tax system and its own wording. Pick yours. Also see the <a href="/tools/">free tools</a>.</p>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {hubMarkets.map((m) => (
-          <li><a href={`/${markets[m].path}/`} class="card block h-full bg-[var(--bg)] no-underline text-[var(--fg)] hover:border-[var(--link)]">
-            <span class="font-semibold">{markets[m].name}</span>
-            <span class="mt-1 block text-sm text-[var(--muted)]">{taxByMarket[m]}</span>
-          </a></li>
+  {guides.length > 0 && (
+    <section class="section-tint py-20" aria-labelledby="guides">
+      <div class="container-x">
+        <p class="eyebrow">Guides</p>
+        <h2 id="guides" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Latest guides and templates</h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.map((a) => (
+            <li><a href={articleUrl(a.data.market, a.data.slug)} class="card flex h-full flex-col no-underline text-[var(--fg)]">
+              <img src={cardFor(a.data.market, a.data.slug)} alt="" loading="lazy" width="1200" height="630" class="mb-4 aspect-[1200/630] w-full rounded-xl border border-[var(--line)] object-cover" />
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--link)]">{markets[a.data.market].name}</span>
+              <span class="mt-1 block text-lg font-bold leading-snug">{a.data.title}</span>
+              <span class="mt-1 block text-sm text-[var(--muted)]">{a.data.description}</span>
+            </a></li>
+          ))}
+        </ul>
+        <p class="mt-6"><a href="/templates/">All free templates →</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="container-x py-20" aria-labelledby="app">
+    <p class="eyebrow">The Android app</p>
+    <h2 id="app" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Quoting every week? Keep everything in your pocket</h2>
+    <p class="mt-2 max-w-2xl text-[var(--muted)]">The quote maker is enough for a one-off. The app is for when you send quotes all the time.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="card">
+        <h3 class="font-semibold">Six document types</h3>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {docTypes.map((d) => <li class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-sm">{d}</li>)}
+        </ul>
+        <p class="mt-3 text-sm text-[var(--muted)]">Share any of them as a PDF through WhatsApp, email or any app.</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+        {features.map((f) => (
+          <li class="card"><h3 class="font-semibold">{f.t}</h3><p class="mt-1 text-sm text-[var(--muted)]">{f.d}</p></li>
         ))}
       </ul>
     </div>
-  </section>
-
-  <section class="container-x py-14" aria-labelledby="pricing">
-    <h2 id="pricing" class="text-3xl font-bold tracking-tight">Pricing</h2>
-    <div class="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+    <div class="mt-8 grid max-w-3xl gap-4 sm:grid-cols-2" aria-label="Pricing">
       <div class="card" style="border-color: var(--link)">
         <h3 class="font-semibold">Free</h3>
         <p class="mt-2 text-3xl font-bold">5 <span class="text-base font-normal text-[var(--muted)]">documents a month</span></p>
       </div>
       <div class="card">
         <h3 class="font-semibold">Paid plans</h3>
-        <p class="mt-2 text-[var(--muted)]">Unlimited documents and more. Details to be announced.</p>
-        <p class="mt-2 font-semibold">Coming soon</p>
+        <p class="mt-2 text-[var(--muted)]">Unlimited documents. Prices announced at launch.</p>
       </div>
     </div>
+    <div class="mt-8 max-w-3xl"><AppCta market="global" slug="home" /></div>
   </section>
 
-  <section class="bg-[var(--bg-soft)] py-14" aria-labelledby="faq">
+  <section class="section-tint py-20" aria-labelledby="faq">
     <div class="container-x max-w-3xl">
-      <h2 id="faq" class="text-3xl font-bold tracking-tight">FAQ</h2>
-      <div class="mt-6 divide-y divide-[var(--line)]">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq" class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Questions</h2>
+      <div class="card mt-8 divide-y divide-[var(--line)] !py-2">
         {faq.map((f) => (
           <details class="group py-4">
             <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold">{f.q}<span aria-hidden="true" class="ml-4 text-xl group-open:rotate-45">+</span></summary>

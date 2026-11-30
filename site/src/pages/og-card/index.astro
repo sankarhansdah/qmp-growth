@@ -1,0 +1,39 @@
+---
+// Social card template, rendered by scripts/make-images at 1200x630: /og-card/?k=<kicker>&t=<title>
+// Not for visitors: noindex and excluded from the sitemap.
+import '@fontsource-variable/plus-jakarta-sans';
+import Logo from '../../components/Logo.astro';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Card</title>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Plus Jakarta Sans Variable", sans-serif; background: #0b7a5c; display: flex; -webkit-font-smoothing: antialiased; }
+  .w { position: relative; margin: 48px; flex: 1; background: #fff; border-radius: 32px; padding: 64px; display: flex; flex-direction: column; overflow: hidden; }
+  .w::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40rem 22rem at 100% 0%, rgba(78,208,166,.28), transparent 60%); }
+  .k { position: relative; display: inline-flex; align-self: flex-start; gap: 10px; align-items: center; font-weight: 800; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: #0b7a5c; }
+  .k::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #4ed0a6; box-shadow: 0 0 0 5px rgba(78,208,166,.28); }
+  h1 { position: relative; margin: 26px 0 0; max-width: 860px; color: #12161c; font-weight: 800; letter-spacing: -.035em; line-height: 1.06; font-size: 68px; }
+  .f { position: relative; margin-top: auto; display: flex; align-items: center; }
+  .f :global(.brand) { display: inline-flex; align-items: center; gap: 16px; }
+  .f :global(.brand svg) { border-radius: 25%; }
+  .f :global(.brand-word) { font-size: 30px; color: #12161c; font-weight: 800; letter-spacing: -.02em; }
+  .f :global(.brand-pro) { color: #0b7a5c; }
+  .u { margin-left: auto; color: #5b6472; font-size: 26px; font-weight: 600; }
+  .doc { position: absolute; right: -34px; top: 96px; width: 250px; height: 320px; background: #f5f7f9; border: 2px solid #dce0e6; border-radius: 16px; transform: rotate(7deg); padding: 26px; box-sizing: border-box; }
+  .doc i { display: block; height: 14px; border-radius: 7px; background: #dce0e6; margin-bottom: 18px; } .doc i:first-child { width: 55%; background: #0b7a5c; } .doc i.s { width: 40%; margin-left: auto; background: #4ed0a6; }
+</style></head>
+<body><div class="w">
+  <div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="s"></i></div>
+  <div class="k" id="k">Guide</div>
+  <h1 id="t">Make a professional quote in two minutes</h1>
+  <div class="f"><Logo size={56} /><span class="u">quotationmaker.pro</span></div>
+</div>
+<script is:inline>
+  var q = new URLSearchParams(location.search), t = q.get('t'), k = q.get('k');
+  if (t) document.getElementById('t').textContent = t;
+  if (k) document.getElementById('k').textContent = k;
+  var h = document.getElementById('t'); var size = 68;
+  while (h.scrollHeight > 300 && size > 40) { size -= 4; h.style.fontSize = size + 'px'; }
+  document.documentElement.dataset.ready = '1';
+</script>
+</body></html>

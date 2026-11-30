@@ -57,6 +57,9 @@ stage 04-fact-check     "Check the article committed on this branch. Commit fixe
 tidy "Fact-check (committed by pipeline)"
 
 stage 05-editor-linker  "Finish, build and commit. The pipeline script pushes the branch and opens the PR after you finish; do not worry if you cannot push."
+# Social cards and example images (Playwright, from the live quote maker). Never blocks the PR.
+bash scripts/make-images >> "logs/runs/$RUN_ID/images.out" 2>&1 || echo "make-images failed (see logs/runs/$RUN_ID/images.out)"
+tidy "Images (made by pipeline)"
 ART=$(git diff --name-only --diff-filter=AM origin/main..HEAD -- site/src/content/articles | head -1) || true
 T=$(sed -n 's/^title: *//p' "$ART" 2>/dev/null | head -1 | tr -d '"') || true
 M=$(basename "$(dirname "${ART:-x/x}")")
