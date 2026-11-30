@@ -1,6 +1,7 @@
 ---
 title: "Quotation Format for Electrical Work (Free Download)"
-description: "Free electrical work quotation format in Excel-ready CSV, with a filled 2BHK wiring example, CGST/SGST vs IGST lines and a checklist before you send."market: in
+description: "Free electrical work quotation format in Excel-ready CSV, with a filled 2BHK wiring example, CGST/SGST vs IGST lines and a checklist before you send."
+market: in
 slug: quotation-format-for-electrical-work
 primaryKeyword: quotation format for electrical work
 secondaryKeywords:
