@@ -19,6 +19,17 @@ that are not in the brief's verified facts table. Skip anything marked `UNVERIFI
 4. **At least one worked example** with real numbers in the market's currency and format
    (e.g. a US electrician's estimate with labor, materials, sales tax line; an India quotation
    with CGST+SGST vs IGST split). Show the arithmetic.
+4b. **Show the worked example as a real quote image.** If the example is a quote, estimate or quotation,
+   write it as `site/public/examples/<market>/<slug>.json` in the quote maker's format (copy the shape of
+   `site/public/examples/in/quotation-format-for-electrical-work.json`: country, docTitle, number, currency,
+   placeholder business/client names, items `{d, q, p}`, discount, discountType `pct|flat`, taxMode
+   `single:<name>` | `split:CGST:SGST` | `double:GST:PST` | `none`, rate1, rate2, inclusive, notes, and an
+   `alt` sentence describing the quote with its total). The numbers must match your worked example exactly.
+   Directly after the example, add:
+   `![<the alt text>](/images/examples/<market>/<slug>.png)` and on the next line
+   `[Open this example in the free quote maker](/tools/quote-maker/?example=<market>/<slug>) and change the numbers to yours, then download the PDF.`
+   The pipeline renders the image after you finish (scripts/make-images); don't create the PNG yourself.
+   No stock photos or AI pictures: an image must show something real (the example, a filled template).
 5. The asset promised in the brief (template table, checklist, or link to a `/tools/` page).
    If it's a downloadable template, also create it in `site/public/templates/<market>/`
    (Markdown/CSV/HTML-printable; PDFs later).

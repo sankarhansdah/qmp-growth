@@ -26,6 +26,7 @@ const jsonLd = [
     <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free quote maker</h1>
     <p class="mt-3 max-w-3xl text-lg text-[var(--muted)]">Fill in your details and items. The quote on the right updates as you type, with the tax lines your country uses. Download it as a PDF, or have it emailed to you. No sign-up.</p>
 
+    <p id="qm-example" class="qm-example" hidden>You're looking at an example from one of our guides. Your own saved details are untouched. <a href="/tools/quote-maker/" onclick="location.hash='';">Start your own quote</a></p>
     <div class="qm-grid mt-8">
       <form id="qm-form" class="qm-form" autocomplete="on" novalidate>
         <fieldset class="card qm-fs">
@@ -272,7 +273,18 @@ const jsonLd = [
         <footer class="qm-foot">Made with Quotation Maker Pro · quotationmaker.pro</footer>`;
     }
 
+    // An example opened from an article (#q=<base64url JSON>) is shown but never saved over the visitor's own details.
+    let exampleMode = false;
+    function readExample(): any {
+      const m = location.hash.match(/^#q=([A-Za-z0-9_-]+)/);
+      if (!m) return null;
+      try {
+        const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(decodeURIComponent(escape(atob(b64))));
+      } catch { return null; }
+    }
     function save() {
+      if (exampleMode) return;
       const data: Record<string, unknown> = { items: items() };
       for (const el of Array.from(form.elements) as HTMLInputElement[]) {
         if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
@@ -297,7 +309,9 @@ const jsonLd = [
 
     function load() {
       let d: any = null;
-      try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+      const ex = readExample();
+      if (ex) { exampleMode = true; d = ex; document.getElementById('qm-example')!.hidden = false; }
+      else { try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {} }
       const country = d?.country || guessCountry();
       f('country').value = country;
       setCountry(country);
@@ -342,6 +356,17 @@ const jsonLd = [
       form.reset(); load();
     });
     load();
+    // /tools/quote-maker/?example=in/some-guide loads /examples/in/some-guide.json (linked from articles)
+    const exParam = new URLSearchParams(location.search).get('example');
+    if (exParam && /^[a-z]{2,6}\/[a-z0-9-]+$/.test(exParam) && !location.hash) {
+      fetch(`/examples/${exParam}.json`).then((r) => (r.ok ? r.json() : null)).then((ex) => {
+        if (!ex) return;
+        delete ex.alt;
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(ex)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        history.replaceState(null, '', `${location.pathname}#q=${b64}`);
+        form.reset(); load();
+      }).catch(() => {});
+    }
 
     // ---------- email me this PDF (shown only when the server side is configured) ----------
     const mail = document.getElementById('qm-mail')!;
@@ -434,6 +459,7 @@ const jsonLd = [
     .qm-del { min-height: 44px; min-width: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 8px; font-size: 1.25rem; cursor: pointer; }
     .qm-btn-ghost { min-height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .5rem 1rem; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
     .qm-mail { margin-top: 1rem; }
+    .qm-example { margin-top: 1rem; padding: .75rem 1rem; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--link); }
     .qm-lab { display: grid; gap: .25rem; font-size: .875rem; font-weight: 600; }
     .qm-mail input[type=email] { font: inherit; font-size: 1rem; width: 100%; box-sizing: border-box; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .55rem .65rem; min-height: 44px; }
     .qm-mail .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }

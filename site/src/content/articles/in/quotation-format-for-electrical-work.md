@@ -103,6 +103,10 @@ The arithmetic: 11,900 + 4,500 + 12,800 + 4,800 = 34,000 for the points. Add 6,5
 
 The 40% advance, the 2% discount and the validity period are examples of terms, not rules.
 
+![Filled-in electrical quotation for 2BHK house wiring: 39 points, distribution board, earthing and testing, 2% discount, CGST and SGST at a placeholder 9% each, total ₹53,772.60](/images/examples/in/quotation-format-for-electrical-work.png)
+
+[Open this example in the free quote maker](/tools/quote-maker/?example=in/quotation-format-for-electrical-work) and replace the rates with yours, then download the PDF.
+
 ## Showing GST on an electrical quotation
 
 The GST Council's flyer on works contracts quotes the definition in Section 2(119) of the CGST Act: a contract for "building, construction, fabrication, completion, erection, installation, fitting out, improvement, modification, repair, maintenance, renovation" of immovable property, where property in goods is transferred in the execution of the contract ([GST Council flyer](https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Work%20Contracts%20in%20GST.pdf)). The same flyer says works contracts are treated as a supply of services, and that the rate is set in serial number 3 of Notification No. 11/2017-Central Tax (Rate). The flyer is older, so check the current text of the Act and notification.

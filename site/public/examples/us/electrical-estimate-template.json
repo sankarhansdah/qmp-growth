@@ -1,0 +1,16 @@
+{
+  "alt": "Filled-in electrical estimate for a 200A panel upgrade: materials, 20% markup, 10 hours labor and an 8% example sales tax, total $1,660.61",
+  "country": "us", "docTitle": "Estimate", "number": "E-1042", "currency": "USD",
+  "bizName": "Your Electrical Co.", "bizAddress": "Your address", "bizContact": "you@example.com",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "200A main breaker panel", "q": "1", "p": "420" },
+    { "d": "20A single-pole breaker", "q": "2", "p": "14" },
+    { "d": "12/2 cable (feet)", "q": "100", "p": "0.80" },
+    { "d": "Connectors, straps, labels (allowance)", "q": "1", "p": "45" },
+    { "d": "Materials markup 20%", "q": "1", "p": "114.60" },
+    { "d": "Labor (hours)", "q": "10", "p": "85" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:Sales tax", "rate1": "8", "rate2": "", "inclusive": false,
+  "notes": "Example rate of 8% on materials and labor. 25% deposit to book, balance on completion. Prices valid 30 days."
+}

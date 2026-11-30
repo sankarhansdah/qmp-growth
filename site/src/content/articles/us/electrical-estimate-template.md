@@ -74,6 +74,10 @@ Now the tax line. The rate and what it applies to depend on your state and the t
 
 Deposit of 25% on the first case: $1,660.61 × 0.25 = $415.15 (rounded). Balance due on completion: $1,660.61 − $415.15 = **$1,245.46**.
 
+![Filled-in electrical estimate for a 200A panel upgrade: materials, 20% markup, 10 hours labor and an 8% example sales tax, total $1,660.61](/images/examples/us/electrical-estimate-template.png)
+
+[Open this example in the free quote maker](/tools/quote-maker/?example=us/electrical-estimate-template) and change the numbers to your own, then download the PDF.
+
 The template's tax row applies one rate to the whole subtotal. If only materials are taxable where you work, type the tax amount on that row yourself.
 
 ## Sales tax on an electrical estimate: it depends on the job and the state

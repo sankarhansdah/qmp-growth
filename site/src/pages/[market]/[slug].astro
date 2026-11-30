@@ -27,6 +27,10 @@ if (d.hreflangGroup) {
   if (dflt) alternates.push({ hreflang: 'x-default', href: abs(articleUrl(dflt.data.market, dflt.data.slug)) });
 }
 const iso = (x: Date) => x.toISOString().slice(0, 10);
+// Social card made by scripts/make-images (falls back to the site default until it exists)
+import { existsSync } from 'node:fs';
+const ogPath = `/og/${d.market}/${d.slug}.png`;
+const ogImage = existsSync(`${process.cwd()}/public${ogPath}`) ? ogPath : '/og/default.png';
 const jsonLd: object[] = [
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
@@ -49,7 +53,7 @@ if (d.faq.length > 0) {
   });
 }
 ---
-<Base title={d.title} description={d.description} lang={info.lang} canonicalPath={path} alternates={alternates} ogType="article" jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} lang={info.lang} canonicalPath={path} alternates={alternates} ogType="article" jsonLd={jsonLd} ogImage={ogImage}>
   <div class="container-x py-8 lg:grid lg:grid-cols-[minmax(0,70ch)_16rem] lg:justify-center lg:gap-12">
     <article class="prose-qmp">
       <nav class="mb-4 text-sm text-[var(--muted)]" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/${info.path}/`}>{info.name}</a></nav>
