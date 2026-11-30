@@ -15,6 +15,7 @@ $PATH_LINE
 0 8 1 * *   cd $REPO && scripts/run-agent.sh 01-keyword-research >> logs/cron.log 2>&1
 0 8 15 * *  cd $REPO && scripts/run-agent.sh 07-aso >> logs/cron.log 2>&1
 */30 * * * * cd $REPO && python3 scripts/auto-merge.py >> logs/auto-merge.log 2>&1
+@reboot     sleep 240 && cd $REPO && python3 scripts/catch-up.py >> logs/cron.log 2>&1
 # <<< QMP growth agents <<<"
 
 ( { crontab -l 2>/dev/null || true; } | sed '/# >>> QMP growth agents >>>/,/# <<< QMP growth agents <<</d'; echo "$BLOCK" ) | crontab -
