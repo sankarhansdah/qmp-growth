@@ -4,6 +4,11 @@
 set -euo pipefail
 EMAILS="${1:?usage: install-dashboard.sh your@email.com}"
 REPO=/home/agent/qmp-growth
+APP=/home/agent/.qmp-dashboard
+# Install the dashboard code from GitHub's main into its own folder, so updating it never
+# switches the repo folder under a running agent.
+runuser -u agent -- git -C "$REPO" fetch -q origin main
+runuser -u agent -- bash -c "rm -rf '$APP.new' && mkdir -p '$APP.new' && git -C '$REPO' archive origin/main dashboard | tar -x -C '$APP.new' && rm -rf '$APP' && mv '$APP.new' '$APP'"
 
 cat > /etc/systemd/system/qmp-dashboard.service <<UNIT
 [Unit]
@@ -17,7 +22,7 @@ Environment=QMP_REPO=$REPO
 EnvironmentFile=-/home/agent/.config/qmp/telegram.env
 Environment=QMP_DASH_EMAILS=$EMAILS
 Environment=PATH=/home/agent/.npm-global/bin:/home/agent/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 $REPO/dashboard/server.py
+ExecStart=/usr/bin/python3 $APP/dashboard/server.py
 Restart=always
 RestartSec=3
 # Agent runs started from the dashboard must survive a dashboard restart

@@ -6,6 +6,8 @@ no webhook or open port. Only the one configured chat can use it; every action i
 """
 import json
 import os
+import re
+import subprocess
 import threading
 import time
 import urllib.parse
@@ -38,6 +40,8 @@ HELP = """<b>QMP command center</b>
 /stop: stop the current run
 /pause article · /resume article (also gsc, keywords, aso, refresh)
 /merge 12 · /close 12: a pull request
+
+Or just write normally ("how did last week go?", "why did the run fail?", "write about plumbing quotes next"). I'll answer from the repo, reports and run logs, and suggest the command to send for anything that changes things.
 
 You also get messages when a run starts, finishes or fails, a PR needs you, an article goes live, or Google indexes a page."""
 
@@ -73,6 +77,8 @@ class Bot:
         self.token = token
         self.chat = str(chat_id)
         self.offset = 0
+        self.convo = []
+        self.ai_busy = threading.Event()
         self.pending = {}  # chat confirmation: action -> (fn, expires)
         self.state_path = srv.rp("state", "bot.json")
 
@@ -274,10 +280,94 @@ class Bot:
     def cmd_help(self, args):
         return HELP
 
+
+    # ---------- plain-language chat (read-only Claude) ----------
+    def claude_env(self):
+        env = os.environ.copy()
+        for f in ("~/.config/qmp/env",):
+            try:
+                for line in open(os.path.expanduser(f)):
+                    m = re.match(r"\s*(?:export\s+)?([A-Z_][A-Z0-9_]*)=(.*)", line)
+                    if m:
+                        env[m.group(1)] = m.group(2).strip().strip('"\'')
+            except OSError:
+                pass
+        home = os.path.expanduser("~")
+        env["PATH"] = f"{home}/.local/bin:{home}/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+        return env
+
+    def chat_ai(self, text):
+        try:
+            self.call("sendChatAction", chat_id=self.chat, action="typing", timeout=10)
+        except Exception:
+            pass
+        try:
+            snap = {
+                "now": time.strftime("%Y-%m-%d %H:%M %Z"),
+                "current_run": {k: v for k, v in (self.s.current() or {}).items() if k in ("kind", "stage", "started", "stages_done")} or None,
+                "recent_runs": [{"kind": r["kind"], "ok": r["ok"], "started": r["started"], "pr": r.get("pr"),
+                                 "failed_stage_summary": next((x.get("summary", "")[:400] for x in r["stages"] if not x.get("ok")), None)}
+                                for r in self.s.history(8)],
+                "schedule": [{"agent": a["name"], "key": a["key"], "next": a.get("next"), "paused": a.get("paused")} for a in self.s.agents_view()],
+                "open_prs": [{"n": x["number"], "title": x["title"], "draft": x.get("isDraft"), "checks": x.get("checks")} for x in self.s.prs().get("open", [])],
+                "articles": [{"title": a["title"], "url": a["url"], "market": a["market"],
+                              "google": (self.s.gsc_state().get("urls", {}).get(a["url"] or "", {}) or {}).get("coverage")} for a in self.s.articles()],
+            }
+        except Exception as e:
+            snap = {"error": f"status unavailable: {e}"}
+        history = "\n".join(f"{who}: {msg}" for who, msg in self.convo[-8:])
+        prompt = f"""You are the Telegram assistant for Sankar's QMP growth agents (this repo). Answer his message.
+
+Live status (JSON, timestamps are unix seconds):
+{json.dumps(snap, default=str)[:12000]}
+
+Recent conversation:
+{history or "(none)"}
+
+Sankar: {text}
+
+Rules:
+- Read-only. You can read files here (reports/, data/keywords.csv, briefs/, site/src/content/articles/,
+  logs/runs/<run_id>/<stage>.jsonl, state/history.jsonl, CLAUDE.md, agents/). You cannot change anything.
+- If he wants something done, give the exact command for him to send, on its own line. Commands:
+  /run article [keyword_id] · /run refresh|gsc|keywords|aso|design [extra instructions] · /stop ·
+  /pause <article|refresh|gsc|keywords|aso> · /resume <...> · /merge N · /close N · /google check.
+  To change what gets written next, point him to the keyword id in data/keywords.csv for /run article <id>.
+- Reply for a phone screen: short, plain text, no markdown tables or headers, max ~12 lines.
+  Use real numbers from files. If you don't know, say so; never invent data.
+"""
+        try:
+            r = subprocess.run(
+                ["claude", "-p", prompt, "--model", "sonnet", "--output-format", "text",
+                 "--allowedTools", "Read", "Grep", "Glob",
+                 "--disallowedTools", "Bash", "Edit", "Write", "WebFetch", "WebSearch", "NotebookEdit"],
+                cwd=self.s.REPO, env=self.claude_env(), capture_output=True, text=True, timeout=240)
+            reply = (r.stdout or "").strip() or ("Claude didn't answer: " + (r.stderr or "").strip()[-300:])
+        except subprocess.TimeoutExpired:
+            reply = "That took too long. Try a narrower question, or use /status, /runs, /articles."
+        except Exception as e:
+            reply = f"Couldn't reach Claude: {e}"
+        self.convo.append(("Sankar", text[:800]))
+        self.convo.append(("You", reply[:800]))
+        self.convo = self.convo[-12:]
+        self.s.audit("telegram", "chat", text[:120])
+        self.say(esc(reply))
+
     def handle(self, text):
         parts = text.strip().split()
         if not parts:
             return HELP
+        if not parts[0].startswith("/") and parts[0].lower() not in ("yes", "y"):
+            if self.ai_busy.is_set():
+                return "Still working on your last message, one moment."
+            def run():
+                self.ai_busy.set()
+                try:
+                    self.chat_ai(text)
+                finally:
+                    self.ai_busy.clear()
+            threading.Thread(target=run, daemon=True).start()
+            return None
         cmd = parts[0].split("@")[0].lstrip("/").lower()
         fn = getattr(self, "cmd_" + {"start": "help", "y": "yes", "confirm": "yes", "index": "google",
                                      "gsc": "google", "pr": "prs", "history": "runs"}.get(cmd, cmd), None)
@@ -299,7 +389,8 @@ class Bot:
                         reply = self.handle(text)
                     except Exception as e:
                         reply = f"Something went wrong: {esc(type(e).__name__)}: {esc(e)}"
-                    self.say(reply)
+                    if reply:
+                        self.say(reply)
             except Exception as e:
                 print("telegram poll:", e)
                 time.sleep(10)
