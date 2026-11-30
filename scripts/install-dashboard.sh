@@ -14,6 +14,7 @@ After=network-online.target
 User=agent
 WorkingDirectory=$REPO
 Environment=QMP_REPO=$REPO
+EnvironmentFile=-/home/agent/.config/qmp/telegram.env
 Environment=QMP_DASH_EMAILS=$EMAILS
 Environment=PATH=/home/agent/.npm-global/bin:/home/agent/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/python3 $REPO/dashboard/server.py

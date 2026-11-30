@@ -20,6 +20,7 @@ import os
 import re
 import shutil
 import signal
+import sys
 import subprocess
 import threading
 import time
@@ -936,6 +937,12 @@ if __name__ == "__main__":
                 print("gsc ticker:", e)
             time.sleep(1800)
     threading.Thread(target=ticker, daemon=True).start()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import bot
+        bot.start(sys.modules[__name__])
+    except Exception as e:
+        print("telegram bot failed to start:", e)
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
     print(f"QMP dashboard on http://127.0.0.1:{PORT}  repo={REPO}  allowed={sorted(ALLOWED) or 'any Access user'}")
     srv.serve_forever()

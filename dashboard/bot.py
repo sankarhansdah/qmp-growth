@@ -1,0 +1,386 @@
+"""Telegram command center for the QMP growth agents.
+
+Started by dashboard/server.py when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set
+(~/.config/qmp/telegram.env, written by scripts/telegram-setup). Uses long polling, so it needs
+no webhook or open port. Only the one configured chat can use it; every action is audited.
+"""
+import json
+import os
+import threading
+import time
+import urllib.parse
+import urllib.request
+
+API = "https://api.telegram.org/bot{token}/{method}"
+
+ALIASES = {
+    "article": "pipeline-next", "articles": "pipeline-next", "pipeline": "pipeline-next", "next": "pipeline-next",
+    "refresh": "pipeline-refresh",
+    "gsc": "06-search-console-monitor", "searchconsole": "06-search-console-monitor", "monitor": "06-search-console-monitor",
+    "keywords": "01-keyword-research", "keyword": "01-keyword-research",
+    "aso": "07-aso", "playstore": "07-aso", "listing": "07-aso",
+    "design": "08-site-design",
+}
+
+HELP = """<b>QMP command center</b>
+
+<b>See</b>
+/status: what's running, what's next
+/articles: published articles + Google status
+/prs: open pull requests
+/runs: last runs and results
+/google: index + sitemap status (add <code>check</code> to re-check now)
+
+<b>Do</b>
+/run article [keyword id]: write an article
+/run refresh | gsc | keywords | aso | design
+/run gsc focus on UK: extra instructions after the name
+/stop: stop the current run
+/pause article · /resume article (also gsc, keywords, aso, refresh)
+/merge 12 · /close 12: a pull request
+
+You also get messages when a run starts, finishes or fails, a PR needs you, an article goes live, or Google indexes a page."""
+
+
+def esc(s):
+    return str(s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def ago(ts):
+    if not ts:
+        return "never"
+    s = max(0, int(time.time() - ts))
+    if s < 3600:
+        return f"{s // 60}m ago"
+    if s < 86400:
+        return f"{s // 3600}h ago"
+    return f"{s // 86400}d ago"
+
+
+def until(ts):
+    if not ts:
+        return "-"
+    s = int(ts - time.time())
+    if s <= 0:
+        return "now"
+    d, h, m = s // 86400, s % 86400 // 3600, s % 3600 // 60
+    return f"in {d}d {h}h" if d else f"in {h}h {m}m" if h else f"in {m}m"
+
+
+class Bot:
+    def __init__(self, srv, token, chat_id):
+        self.s = srv
+        self.token = token
+        self.chat = str(chat_id)
+        self.offset = 0
+        self.pending = {}  # chat confirmation: action -> (fn, expires)
+        self.state_path = srv.rp("state", "bot.json")
+
+    # ---------- telegram ----------
+    def call(self, method, timeout=40, **params):
+        data = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}).encode()
+        req = urllib.request.Request(API.format(token=self.token, method=method), data=data)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+
+    def say(self, text):
+        for i in range(0, len(text), 3900):
+            try:
+                self.call("sendMessage", chat_id=self.chat, text=text[i:i + 3900], parse_mode="HTML",
+                          disable_web_page_preview="true", timeout=20)
+            except Exception as e:
+                print("telegram send failed:", e)
+
+    # ---------- commands ----------
+    def name(self, key):
+        return self.s.AGENTS.get(key, (key,))[0]
+
+    def cmd_status(self, args):
+        c = self.s.current()
+        lines = []
+        if c:
+            stage = dict(self.s.STAGES).get(c.get("stage"), c.get("stage"))
+            lines.append(f"<b>Running:</b> {esc(self.name(c.get('kind')))}, stage {esc(stage)}, started {ago(c.get('started'))}")
+        else:
+            lines.append("<b>Idle.</b> No agent is running.")
+        ag = [a for a in self.s.agents_view() if a.get("next")]
+        ag.sort(key=lambda a: a["next"])
+        if ag:
+            lines.append("\n<b>Next up</b>")
+            for a in ag[:4]:
+                lines.append(f"• {esc(a['name'])} {until(a['next'])}")
+        paused = [a["name"] for a in self.s.agents_view() if a.get("paused")]
+        if paused:
+            lines.append("\n<b>Paused:</b> " + esc(", ".join(paused)))
+        p = self.s.prs()
+        if p.get("open"):
+            lines.append(f"\n<b>Open PRs:</b> {len(p['open'])} (/prs)")
+        arts = [a for a in self.s.articles() if a.get("url")]
+        lines.append(f"<b>Articles live:</b> {len(arts)} (/articles)")
+        return "\n".join(lines)
+
+    def cmd_articles(self, args):
+        arts = self.s.articles()
+        urls = self.s.gsc_state().get("urls", {})
+        if not arts:
+            return "No articles on the site yet."
+        out = [f"<b>Articles ({len(arts)})</b>"]
+        for a in arts[:25]:
+            if not a.get("url"):
+                out.append(f"• {esc(a['title'])} ({a['market'].upper()}), not live: draft")
+                continue
+            r = urls.get(a["url"]) or {}
+            g = "indexed" if r.get("verdict") == "PASS" else (r.get("coverage") or "not checked")
+            out.append(f"• <a href=\"{esc(a['url'])}\">{esc(a['title'])}</a> ({a['market'].upper()})\n  Google: {esc(g)}")
+        return "\n".join(out)
+
+    def cmd_prs(self, args):
+        p = self.s.prs()
+        if not p.get("ok"):
+            return "Couldn't reach GitHub."
+        if not p["open"]:
+            return "No open pull requests."
+        out = ["<b>Open pull requests</b>"]
+        for x in p["open"]:
+            tag = " (draft, needs you)" if x.get("isDraft") else ""
+            ck = {"pass": "checks ✓", "fail": "checks ✗", "pending": "checks running"}.get(x.get("checks"), "")
+            out.append(f"• <a href=\"{esc(x['url'])}\">#{x['number']} {esc(x['title'])}</a>{tag} {ck}")
+        out.append("\n/merge N or /close N")
+        return "\n".join(out)
+
+    def cmd_runs(self, args):
+        h = self.s.history(6)
+        if not h:
+            return "No runs yet."
+        out = ["<b>Last runs</b>"]
+        for r in h:
+            res = "OK" if r["ok"] else "FAILED"
+            pr = f" · <a href=\"{esc(r['pr'])}\">PR</a>" if r.get("pr") else ""
+            out.append(f"• {esc(self.name(r['kind']))}: <b>{res}</b>, {ago(r['started'])}{pr}")
+            if not r["ok"]:
+                bad = next((s for s in r["stages"] if not s.get("ok")), None)
+                if bad and bad.get("summary"):
+                    out.append(f"  <i>{esc(bad['summary'][:300])}</i>")
+        return "\n".join(out)
+
+    def cmd_google(self, args):
+        if args and args[0].lower() in ("check", "recheck", "now"):
+            started = self.s.gsc_refresh(force=True)
+            return "Checking Google now. I'll message you when it changes." if started else "A check is already running."
+        g = self.s.gsc_state()
+        urls = g.get("urls", {})
+        home = urls.get(self.s.SITE_URL + "/") or {}
+        sm = (g.get("sitemaps") or [{}])[0]
+        idx = sum(1 for r in urls.values() if r.get("verdict") == "PASS")
+        lines = [f"<b>Google</b> (checked {ago(g.get('checked'))})",
+                 f"Indexed pages checked: {idx} of {len(urls)}",
+                 f"Home page: {esc(home.get('coverage') or 'not checked')}"]
+        if sm:
+            lines.append(f"Sitemap: {sm.get('errors', '0')} errors, last read {esc((sm.get('lastDownloaded') or '-')[:10])}")
+        lines.append("\n/google check to re-check now")
+        return "\n".join(lines)
+
+    def resolve(self, word):
+        w = (word or "").lower().strip("/")
+        if w in self.s.RUNNABLE or w in self.s.AGENTS:
+            return w
+        return ALIASES.get(w)
+
+    def cmd_run(self, args):
+        if not args:
+            return "Which one? /run article, /run gsc, /run keywords, /run aso, /run design, /run refresh"
+        key = self.resolve(args[0])
+        if not key or key not in self.s.RUNNABLE:
+            return f"I don't know the agent '{esc(args[0])}'. Try /help."
+        arg = extra = None
+        rest = args[1:]
+        if key == "pipeline-next" and rest and rest[0].isdigit():
+            arg = rest.pop(0)
+        if rest and key not in ("pipeline-next", "pipeline-refresh"):
+            extra = " ".join(rest)
+        try:
+            self.s.run_agent(key, arg, extra)
+        except Exception as e:
+            return f"Couldn't start: {esc(e)}"
+        self.s.audit("telegram", "run", f"{key} {arg or ''} {extra or ''}".strip())
+        return f"Started <b>{esc(self.name(key))}</b>{' for keyword ' + arg if arg else ''}. I'll message you when it finishes."
+
+    def confirm(self, action, text, fn):
+        self.pending = {action: (fn, time.time() + 120)}
+        return f"{text}\nReply <b>/yes</b> within 2 minutes to confirm."
+
+    def cmd_yes(self, args):
+        now = time.time()
+        for action, (fn, exp) in list(self.pending.items()):
+            self.pending = {}
+            if exp < now:
+                return "That confirmation expired. Send the command again."
+            try:
+                return fn()
+            except Exception as e:
+                return f"Failed: {esc(e)}"
+        return "Nothing to confirm."
+
+    def cmd_stop(self, args):
+        c = self.s.current()
+        if not c and not self.s.busy():
+            return "Nothing is running."
+        def go():
+            self.s.stop_run()
+            self.s.audit("telegram", "stop", c.get("kind") if c else "")
+            return "Stopped."
+        return self.confirm("stop", f"Stop <b>{esc(self.name(c.get('kind')) if c else 'the current run')}</b>? Unpushed work is lost.", go)
+
+    def _sched(self, args, enabled):
+        if not args:
+            return "Which one? e.g. /pause article"
+        key = self.resolve(args[0])
+        if not key:
+            return f"I don't know '{esc(args[0])}'."
+        try:
+            self.s.set_schedule(key, enabled)
+        except Exception as e:
+            return f"Couldn't change the schedule: {esc(e)}"
+        self.s.audit("telegram", "resume" if enabled else "pause", key)
+        return f"{esc(self.name(key))} schedule {'resumed' if enabled else 'paused'}."
+
+    def cmd_pause(self, args):
+        return self._sched(args, False)
+
+    def cmd_resume(self, args):
+        return self._sched(args, True)
+
+    def _pr(self, args, action):
+        if not args or not args[0].lstrip("#").isdigit():
+            return f"Which PR? e.g. /{action} 12"
+        n = int(args[0].lstrip("#"))
+        pr = next((p for p in self.s.prs().get("open", []) if p["number"] == n), None)
+        if not pr:
+            return f"PR #{n} isn't open."
+        def go():
+            msg = self.s.pr_action(n, action)
+            self.s.audit("telegram", "pr", msg)
+            return f"PR {esc(msg)}." + (" It goes live in a minute or two." if action == "merge" else "")
+        verb = "Merge (publishes it)" if action == "merge" else "Close without merging"
+        warn = "\nChecks are failing on this PR." if pr.get("checks") == "fail" else ""
+        return self.confirm(action, f"{verb}: <b>#{n} {esc(pr['title'])}</b>?{warn}", go)
+
+    def cmd_merge(self, args):
+        return self._pr(args, "merge")
+
+    def cmd_close(self, args):
+        return self._pr(args, "close")
+
+    def cmd_help(self, args):
+        return HELP
+
+    def handle(self, text):
+        parts = text.strip().split()
+        if not parts:
+            return HELP
+        cmd = parts[0].split("@")[0].lstrip("/").lower()
+        fn = getattr(self, "cmd_" + {"start": "help", "y": "yes", "confirm": "yes", "index": "google",
+                                     "gsc": "google", "pr": "prs", "history": "runs"}.get(cmd, cmd), None)
+        if not fn:
+            return "I didn't get that. /help lists what I can do."
+        return fn(parts[1:])
+
+    def poll(self):
+        while True:
+            try:
+                res = self.call("getUpdates", offset=self.offset, timeout=50, allowed_updates='["message"]')
+                for u in res.get("result", []):
+                    self.offset = u["update_id"] + 1
+                    m = u.get("message") or {}
+                    if str((m.get("chat") or {}).get("id")) != self.chat:
+                        continue  # ignore everyone else
+                    text = m.get("text") or ""
+                    try:
+                        reply = self.handle(text)
+                    except Exception as e:
+                        reply = f"Something went wrong: {esc(type(e).__name__)}: {esc(e)}"
+                    self.say(reply)
+            except Exception as e:
+                print("telegram poll:", e)
+                time.sleep(10)
+
+    # ---------- alerts ----------
+    def load_state(self):
+        try:
+            with open(self.state_path) as f:
+                return json.load(f)
+        except Exception:
+            return None
+
+    def save_state(self, st):
+        tmp = self.state_path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(st, f)
+        os.replace(tmp, self.state_path)
+
+    def snapshot(self):
+        cur = self.s.current()
+        runs = self.s.history(15)
+        p = self.s.prs()
+        urls = self.s.gsc_state().get("urls", {})
+        return {
+            "current": cur.get("run_id") if cur else None,
+            "current_kind": cur.get("kind") if cur else None,
+            "runs": {r["run_id"]: r["ok"] for r in runs if r.get("ended")},
+            "open": {str(x["number"]): {"title": x["title"], "url": x["url"], "draft": x.get("isDraft")} for x in p.get("open", [])} if p.get("ok") else None,
+            "merged": [x["number"] for x in p.get("merged", [])] if p.get("ok") else None,
+            "indexed": sorted(u for u, r in urls.items() if r.get("verdict") == "PASS"),
+        }
+
+    def watch(self):
+        prev = self.load_state()
+        while True:
+            try:
+                now = self.snapshot()
+                if prev:
+                    self.diff(prev, now)
+                if now.get("open") is None and prev:
+                    now["open"], now["merged"] = prev.get("open"), prev.get("merged")
+                self.save_state(now)
+                prev = now
+            except Exception as e:
+                print("telegram watch:", e)
+            time.sleep(60)
+
+    def diff(self, a, b):
+        if b["current"] and b["current"] != a.get("current"):
+            self.say(f"▶️ Started: <b>{esc(self.name(b['current_kind']))}</b>")
+        if a.get("current") and a["current"] != b["current"]:
+            r = next((r for r in self.s.history(15) if r["run_id"] == a["current"]), None)
+            if r:
+                if r["ok"]:
+                    pr = f"\n<a href=\"{esc(r['pr'])}\">Pull request</a>" if r.get("pr") else ""
+                    self.say(f"✅ Finished: <b>{esc(self.name(r['kind']))}</b> in {int(((r.get('ended') or 0) - (r.get('started') or 0)) / 60)} min{pr}")
+                else:
+                    bad = next((s for s in r["stages"] if not s.get("ok")), r["stages"][-1] if r["stages"] else {})
+                    self.say(f"❌ Failed: <b>{esc(self.name(r['kind']))}</b>\n<i>{esc((bad.get('summary') or 'no summary')[:500])}</i>")
+        if a.get("open") is not None and b.get("open") is not None:
+            for n, pr in b["open"].items():
+                if n not in a["open"]:
+                    need = " It's a draft and needs you." if pr.get("draft") else " Auto-merge will publish it if checks pass."
+                    self.say(f"📝 New PR <a href=\"{esc(pr['url'])}\">#{n} {esc(pr['title'])}</a>.{need}")
+            merged_new = set(b.get("merged") or []) - set(a.get("merged") or [])
+            for n in merged_new:
+                pr = (a["open"] or {}).get(str(n))
+                if pr:
+                    self.say(f"🚀 Merged and going live: <b>#{n} {esc(pr['title'])}</b>")
+        for u in set(b["indexed"]) - set(a.get("indexed") or []):
+            self.say(f"🔎 Google indexed <a href=\"{esc(u)}\">{esc(u.replace('https://', ''))}</a>")
+
+
+def start(srv):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("telegram: not configured (run scripts/telegram-setup)")
+        return None
+    b = Bot(srv, token, chat)
+    threading.Thread(target=b.poll, daemon=True).start()
+    threading.Thread(target=b.watch, daemon=True).start()
+    print("telegram: command center on")
+    return b
