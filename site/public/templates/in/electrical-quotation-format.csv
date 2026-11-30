@@ -1,0 +1,30 @@
+Electrical work quotation,,,,
+Business name / GSTIN (if registered) / phone / email,,,,
+Quotation no. / date / valid until,,,,
+Client name / site address,,,,
+Scope of work (what you will do),,,,
+Included (cable make and size; switch and plate make; MCB make),,,,
+Excluded (civil chipping and making good; painting; false ceiling; statutory approvals; utility connection),,,,
+Description and specification,Unit,Qty,Rate (INR),Amount (INR)
+,,,,=C9*D9
+,,,,=C10*D10
+,,,,=C11*D11
+,,,,=C12*D12
+,,,,=C13*D13
+,,,,=C14*D14
+Subtotal,,,,=SUM(E9:E14)
+Discount % (enter a number such as 2),,,,
+Discount,,,,=ROUND(E15*E16/100,2)
+Taxable value,,,,=E15-E17
+GST rate % (confirm for your work; see the guide),,,,
+CGST (half the rate; if CGST and SGST apply),,,,=ROUND(E18*E19/200,2)
+SGST (half the rate; if CGST and SGST apply),,,,=ROUND(E18*E19/200,2)
+IGST (full rate; if IGST applies, use instead of CGST and SGST),,,,
+Total (with CGST and SGST; if IGST applies, use taxable value + IGST),,,,=E18+E20+E21
+Advance,,,,
+Balance,,,,=E23-E24
+Payment terms (advance / on completion),,,,
+Testing and commissioning (what is covered),,,,
+Warranty (workmanship; materials as per maker),,,,
+Accepted by (name / signature / date),,,,
+Made with Quotation Maker Pro,,,,
