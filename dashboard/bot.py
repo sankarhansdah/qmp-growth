@@ -327,6 +327,10 @@ Recent conversation:
 Sankar: {text}
 
 Rules:
+- Live data: `scripts/ga4 pages|actions|sources|countries [--days N] [--prev]` (Google Analytics: views,
+  engagement, app-box views/clicks, template downloads; data starts 2026-11-30) and
+  `scripts/gsc query --days N [--dims page,query]` / `scripts/gsc inspect --url URL` (Google Search).
+  Run these when he asks about traffic, rankings or what converts; those are the only commands you can run.
 - Read-only. You can read files here (reports/, data/keywords.csv, briefs/, site/src/content/articles/,
   logs/runs/<run_id>/<stage>.jsonl, state/history.jsonl, CLAUDE.md, agents/). You cannot change anything.
 - If he wants something done, give the exact command for him to send, on its own line. Commands:
@@ -339,9 +343,11 @@ Rules:
         try:
             r = subprocess.run(
                 ["claude", "-p", prompt, "--model", "sonnet", "--output-format", "text",
-                 "--allowedTools", "Read", "Grep", "Glob",
-                 "--disallowedTools", "Bash", "Edit", "Write", "WebFetch", "WebSearch", "NotebookEdit"],
-                cwd=self.s.REPO, env=self.claude_env(), capture_output=True, text=True, timeout=240)
+                 "--setting-sources", "user", "--strict-mcp-config",
+                 "--allowedTools", "Read", "Grep", "Glob", "Bash(scripts/ga4:*)", "Bash(scripts/gsc query:*)",
+                 "Bash(scripts/gsc inspect:*)", "Bash(scripts/gsc sitemaps:*)",
+                 "--disallowedTools", "Edit", "Write", "WebFetch", "WebSearch", "NotebookEdit"],
+                cwd=self.s.REPO, env=self.claude_env(), capture_output=True, text=True, timeout=300)
             reply = (r.stdout or "").strip() or ("Claude didn't answer: " + (r.stderr or "").strip()[-300:])
         except subprocess.TimeoutExpired:
             reply = "That took too long. Try a narrower question, or use /status, /runs, /articles."
