@@ -48,6 +48,8 @@ a { color: var(--link); }
 .container-x { max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--btn-bg); color: var(--btn-fg); padding: .65rem 1.1rem; border-radius: 8px; font-weight: 600; text-decoration: none; min-height: 44px; }
 .btn:hover { filter: brightness(1.08); }
+.qm-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1.1rem; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); font-weight: 600; text-decoration: none; background: var(--bg); }
+.qm-btn-outline:hover { border-color: var(--link); }
 .card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1.25rem; }
 .eyebrow { color: var(--link); font-weight: 600; font-size: .875rem; letter-spacing: .02em; }
 
@@ -68,3 +70,25 @@ a { color: var(--link); }
 .prose-qmp code { background: var(--bg-soft); padding: .1rem .3rem; border-radius: 4px; font-size: .9em; }
 .prose-qmp pre { background: var(--bg-soft); padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 0 0 1.1rem; }
 .prose-qmp img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Quote document (quote maker preview, sample on the home page). Always paper-white. */
+/* The document always looks like paper, in light and dark mode */
+.qm-doc { background: #fff; color: #1b2421; border: 1px solid var(--line); border-radius: 10px; padding: 28px; font-size: 13px; line-height: 1.5;
+  box-shadow: 0 6px 24px rgba(0,0,0,.08); overflow-x: auto; }
+.qm-dh { display: flex; justify-content: space-between; gap: 16px; border-bottom: 3px solid #0b7a5c; padding-bottom: 14px; }
+.qm-biz { font-size: 17px; font-weight: 700; }
+.qm-title { font-size: 20px; font-weight: 800; letter-spacing: .06em; color: #0b7a5c; }
+.qm-tr { text-align: right; }
+.qm-sm { color: #55635e; font-size: 12px; }
+.qm-to { margin: 16px 0; }
+.qm-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #55635e; font-weight: 700; }
+.qm-t, .qm-sum { width: 100%; border-collapse: collapse; }
+.qm-t th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #55635e; border-bottom: 1px solid #cfd8d4; padding: 6px 4px; }
+.qm-t td { border-bottom: 1px solid #edf1ef; padding: 7px 4px; vertical-align: top; }
+.qm-t .n, .qm-sum .n { text-align: right; white-space: nowrap; }
+.qm-empty { color: #8a9893; text-align: center; padding: 18px !important; }
+.qm-sum { width: auto; min-width: 55%; margin: 12px 0 0 auto; }
+.qm-sum td { padding: 4px; }
+.qm-total td { border-top: 2px solid #1b2421; font-weight: 800; font-size: 15px; padding-top: 8px; }
+.qm-notes { margin-top: 18px; font-size: 12px; }
+.qm-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #edf1ef; color: #8a9893; font-size: 10px; text-align: center; }
