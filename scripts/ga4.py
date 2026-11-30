@@ -23,7 +23,7 @@ KEY = os.path.expanduser(os.environ.get("GSC_KEY", "~/.config/qmp/sa-searchconso
 PROPERTY = os.environ.get("GA4_PROPERTY", "566293824")
 API = "https://analyticsdata.googleapis.com/v1beta"
 SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
-ACTIONS = ["cta_view", "cta_click", "template_download"]
+ACTIONS = ["cta_view", "cta_click", "template_download", "quote_tool_start", "quote_tool_pdf"]
 
 
 def window(days, prev):
