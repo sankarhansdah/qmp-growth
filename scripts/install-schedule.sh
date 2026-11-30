@@ -8,12 +8,12 @@ PATH_LINE="PATH=$(dirname "$CLAUDE_BIN"):$(dirname "$GUM_BIN"):/usr/local/bin:/o
 
 BLOCK="# >>> QMP growth agents >>>
 $PATH_LINE
-0 9 * * 1   cd $REPO && scripts/run-agent.sh 06-search-console-monitor
-0 10 * * 2  cd $REPO && scripts/pipeline.sh next
-0 10 * * 3  cd $REPO && scripts/pipeline.sh refresh
-0 10 * * 5  cd $REPO && scripts/pipeline.sh next
-0 8 1 * *   cd $REPO && scripts/run-agent.sh 01-keyword-research
-0 8 15 * *  cd $REPO && scripts/run-agent.sh 07-aso
+0 9 * * 1   cd $REPO && scripts/run-agent.sh 06-search-console-monitor >> logs/cron.log 2>&1
+0 10 * * 2  cd $REPO && scripts/pipeline.sh next >> logs/cron.log 2>&1
+0 10 * * 3  cd $REPO && scripts/pipeline.sh refresh >> logs/cron.log 2>&1
+0 10 * * 5  cd $REPO && scripts/pipeline.sh next >> logs/cron.log 2>&1
+0 8 1 * *   cd $REPO && scripts/run-agent.sh 01-keyword-research >> logs/cron.log 2>&1
+0 8 15 * *  cd $REPO && scripts/run-agent.sh 07-aso >> logs/cron.log 2>&1
 */30 * * * * cd $REPO && python3 scripts/auto-merge.py >> logs/auto-merge.log 2>&1
 # <<< QMP growth agents <<<"
 
