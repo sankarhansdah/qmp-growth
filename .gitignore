@@ -6,3 +6,5 @@ site/dist/
 .DS_Store
 state/
 ._*
+__pycache__/
+*.pyc
