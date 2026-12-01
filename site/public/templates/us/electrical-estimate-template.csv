@@ -20,7 +20,7 @@ LABOR (qty = hours; unit cost = hourly rate),,,
 Labor subtotal,,,=SUM(D18:D19)
 Subtotal,,,=D16+D20
 Sales tax rate % (check your state revenue department),,,
-Sales tax,,,=ROUND(D21*D22/100,2)
+Sales tax,,,"=ROUND(D21*D22/100,2)"
 Total,,,=D21+D23
 Deposit,,,
 Balance due,,,=D24-D25
