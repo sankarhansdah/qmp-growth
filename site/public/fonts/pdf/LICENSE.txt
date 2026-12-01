@@ -1,0 +1,1 @@
+Noto Sans (Latin + currency subset) for PDF export. SIL Open Font License 1.1, https://openfontlicense.org

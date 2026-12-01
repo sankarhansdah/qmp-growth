@@ -1,0 +1,810 @@
+{
+  "version": 1,
+  "spec": "shared/README.md#calculatetotalsinput-taxprofile",
+  "vectors": [
+    {
+      "name": "in_intra_state_two_lines",
+      "taxProfileId": "in-gst",
+      "input": {
+        "lines": [
+          {
+            "qty": 2,
+            "unitPrice": 125000,
+            "taxRate": 18
+          },
+          {
+            "qty": 1,
+            "unitPrice": 49999,
+            "taxRate": 18
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "INR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 299999,
+        "discount": 0,
+        "taxableTotal": 299999,
+        "taxBreakdown": [
+          {
+            "key": "CGST",
+            "rate": 9,
+            "taxable": 299999,
+            "amount": 27000
+          },
+          {
+            "key": "SGST",
+            "rate": 9,
+            "taxable": 299999,
+            "amount": 27000
+          }
+        ],
+        "taxTotal": 54000,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 353999
+      }
+    },
+    {
+      "name": "in_inter_state_mixed_rates_discount_roundoff",
+      "taxProfileId": "in-gst",
+      "input": {
+        "lines": [
+          {
+            "qty": 3,
+            "unitPrice": 249900,
+            "taxRate": 18
+          },
+          {
+            "qty": 5,
+            "unitPrice": 150000,
+            "taxRate": 5
+          },
+          {
+            "qty": 1,
+            "unitPrice": 9999,
+            "taxRate": 0
+          }
+        ],
+        "charges": [],
+        "discount": {
+          "type": "PERCENT",
+          "value": 10
+        },
+        "sameRegion": false,
+        "roundTotal": true,
+        "currency": "INR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 1509699,
+        "discount": 150970,
+        "taxableTotal": 1358729,
+        "taxBreakdown": [
+          {
+            "key": "IGST",
+            "rate": 5,
+            "taxable": 675000,
+            "amount": 33750
+          },
+          {
+            "key": "IGST",
+            "rate": 18,
+            "taxable": 674730,
+            "amount": 121451
+          }
+        ],
+        "taxTotal": 155201,
+        "nonTaxableCharges": 0,
+        "roundOff": -30,
+        "grandTotal": 1513900
+      }
+    },
+    {
+      "name": "in_inclusive_odd_paise_equal_halves",
+      "taxProfileId": "in-gst",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 100001,
+            "taxRate": 18
+          },
+          {
+            "qty": 7,
+            "unitPrice": 3333,
+            "taxRate": 5
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "INR",
+        "pricesIncludeTax": true
+      },
+      "expected": {
+        "subtotal": 123332,
+        "discount": 0,
+        "taxableTotal": 106966,
+        "taxBreakdown": [
+          {
+            "key": "CGST",
+            "rate": 2.5,
+            "taxable": 22219,
+            "amount": 556
+          },
+          {
+            "key": "SGST",
+            "rate": 2.5,
+            "taxable": 22219,
+            "amount": 556
+          },
+          {
+            "key": "CGST",
+            "rate": 9,
+            "taxable": 84747,
+            "amount": 7627
+          },
+          {
+            "key": "SGST",
+            "rate": 9,
+            "taxable": 84747,
+            "amount": 7627
+          }
+        ],
+        "taxTotal": 16366,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 123332
+      }
+    },
+    {
+      "name": "in_taxable_shipping_charge",
+      "taxProfileId": "in-gst",
+      "input": {
+        "lines": [
+          {
+            "qty": 10,
+            "unitPrice": 45050,
+            "taxRate": 18
+          }
+        ],
+        "charges": [
+          {
+            "label": "Transport",
+            "amount": 120000,
+            "taxable": true,
+            "taxRate": 18
+          },
+          {
+            "label": "Packing",
+            "amount": 5000,
+            "taxable": false,
+            "taxRate": 0
+          }
+        ],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": true,
+        "currency": "INR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 450500,
+        "discount": 0,
+        "taxableTotal": 570500,
+        "taxBreakdown": [
+          {
+            "key": "CGST",
+            "rate": 9,
+            "taxable": 570500,
+            "amount": 51345
+          },
+          {
+            "key": "SGST",
+            "rate": 9,
+            "taxable": 570500,
+            "amount": 51345
+          }
+        ],
+        "taxTotal": 102690,
+        "nonTaxableCharges": 5000,
+        "roundOff": 10,
+        "grandTotal": 678200
+      }
+    },
+    {
+      "name": "gb_flat_discount_untaxed_delivery",
+      "taxProfileId": "gb-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 4,
+            "unitPrice": 8995,
+            "taxRate": 20
+          },
+          {
+            "qty": 1,
+            "unitPrice": 12000,
+            "taxRate": 5
+          }
+        ],
+        "charges": [
+          {
+            "label": "Delivery",
+            "amount": 1500,
+            "taxable": false,
+            "taxRate": 0
+          }
+        ],
+        "discount": {
+          "type": "FLAT",
+          "value": 2500
+        },
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "GBP",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 47980,
+        "discount": 2500,
+        "taxableTotal": 45480,
+        "taxBreakdown": [
+          {
+            "key": "VAT",
+            "rate": 5,
+            "taxable": 11375,
+            "amount": 569
+          },
+          {
+            "key": "VAT",
+            "rate": 20,
+            "taxable": 34105,
+            "amount": 6821
+          }
+        ],
+        "taxTotal": 7390,
+        "nonTaxableCharges": 1500,
+        "roundOff": 0,
+        "grandTotal": 54370
+      }
+    },
+    {
+      "name": "au_inclusive_gst",
+      "taxProfileId": "au-gst",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 165000,
+            "taxRate": 10
+          },
+          {
+            "qty": 3,
+            "unitPrice": 1999,
+            "taxRate": 10
+          },
+          {
+            "qty": 1,
+            "unitPrice": 5000,
+            "taxRate": 0
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "AUD",
+        "pricesIncludeTax": true
+      },
+      "expected": {
+        "subtotal": 175997,
+        "discount": 0,
+        "taxableTotal": 160452,
+        "taxBreakdown": [
+          {
+            "key": "GST",
+            "rate": 10,
+            "taxable": 155452,
+            "amount": 15545
+          }
+        ],
+        "taxTotal": 15545,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 175997
+      }
+    },
+    {
+      "name": "ca_bc_and_mb_same_combined_rate",
+      "taxProfileId": "ca-gst-hst",
+      "input": {
+        "lines": [
+          {
+            "qty": 2,
+            "unitPrice": 47550,
+            "taxRate": 12,
+            "taxCode": "ca-bc"
+          },
+          {
+            "qty": 1,
+            "unitPrice": 10000,
+            "taxRate": 12,
+            "taxCode": "ca-mb"
+          },
+          {
+            "qty": 1,
+            "unitPrice": 20000,
+            "taxRate": 13,
+            "taxCode": "ca-on"
+          },
+          {
+            "qty": 1,
+            "unitPrice": 999,
+            "taxRate": 5
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "CAD",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 126099,
+        "discount": 0,
+        "taxableTotal": 126099,
+        "taxBreakdown": [
+          {
+            "key": "GST",
+            "rate": 5,
+            "taxable": 106099,
+            "amount": 5305
+          },
+          {
+            "key": "PST",
+            "rate": 7,
+            "taxable": 95100,
+            "amount": 6657
+          },
+          {
+            "key": "RST",
+            "rate": 7,
+            "taxable": 10000,
+            "amount": 700
+          },
+          {
+            "key": "HST",
+            "rate": 13,
+            "taxable": 20000,
+            "amount": 2600
+          }
+        ],
+        "taxTotal": 15262,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 141361
+      }
+    },
+    {
+      "name": "ca_qc_qst_decimal_rate",
+      "taxProfileId": "ca-gst-hst",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 123456,
+            "taxRate": 14.975,
+            "taxCode": "ca-qc"
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "CAD",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 123456,
+        "discount": 0,
+        "taxableTotal": 123456,
+        "taxBreakdown": [
+          {
+            "key": "GST",
+            "rate": 5,
+            "taxable": 123456,
+            "amount": 6173
+          },
+          {
+            "key": "QST",
+            "rate": 9.975,
+            "taxable": 123456,
+            "amount": 12315
+          }
+        ],
+        "taxTotal": 18488,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 141944
+      }
+    },
+    {
+      "name": "us_custom_rate_decimal_qty",
+      "taxProfileId": "us-sales",
+      "input": {
+        "lines": [
+          {
+            "qty": 2.5,
+            "unitPrice": 8500,
+            "taxRate": 8.875
+          },
+          {
+            "qty": 1,
+            "unitPrice": 34999,
+            "taxRate": 8.875
+          },
+          {
+            "qty": 1,
+            "unitPrice": 15000,
+            "taxRate": 0
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "USD",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 71249,
+        "discount": 0,
+        "taxableTotal": 71249,
+        "taxBreakdown": [
+          {
+            "key": "Sales tax",
+            "rate": 8.875,
+            "taxable": 56249,
+            "amount": 4992
+          }
+        ],
+        "taxTotal": 4992,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 76241
+      }
+    },
+    {
+      "name": "sa_line_rounding",
+      "taxProfileId": "sa-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 103,
+            "taxRate": 15
+          },
+          {
+            "qty": 1,
+            "unitPrice": 103,
+            "taxRate": 15
+          },
+          {
+            "qty": 1,
+            "unitPrice": 103,
+            "taxRate": 15
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "SAR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 309,
+        "discount": 0,
+        "taxableTotal": 309,
+        "taxBreakdown": [
+          {
+            "key": "VAT",
+            "rate": 15,
+            "taxable": 309,
+            "amount": 45
+          }
+        ],
+        "taxTotal": 45,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 354
+      }
+    },
+    {
+      "name": "sa_line_rounding_inclusive",
+      "taxProfileId": "sa-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 1001,
+            "taxRate": 15
+          },
+          {
+            "qty": 3,
+            "unitPrice": 777,
+            "taxRate": 15
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "SAR",
+        "pricesIncludeTax": true
+      },
+      "expected": {
+        "subtotal": 3332,
+        "discount": 0,
+        "taxableTotal": 2897,
+        "taxBreakdown": [
+          {
+            "key": "VAT",
+            "rate": 15,
+            "taxable": 2897,
+            "amount": 435
+          }
+        ],
+        "taxTotal": 435,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 3332
+      }
+    },
+    {
+      "name": "jpy_zero_digits",
+      "taxProfileId": "generic-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 3,
+            "unitPrice": 1980,
+            "taxRate": 10
+          },
+          {
+            "qty": 1,
+            "unitPrice": 550,
+            "taxRate": 8
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": true,
+        "currency": "JPY",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 6490,
+        "discount": 0,
+        "taxableTotal": 6490,
+        "taxBreakdown": [
+          {
+            "key": "Tax",
+            "rate": 8,
+            "taxable": 550,
+            "amount": 44
+          },
+          {
+            "key": "Tax",
+            "rate": 10,
+            "taxable": 5940,
+            "amount": 594
+          }
+        ],
+        "taxTotal": 638,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 7128
+      }
+    },
+    {
+      "name": "discount_ties_largest_remainder",
+      "taxProfileId": "gb-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 1000,
+            "taxRate": 20
+          },
+          {
+            "qty": 1,
+            "unitPrice": 1000,
+            "taxRate": 20
+          },
+          {
+            "qty": 1,
+            "unitPrice": 1000,
+            "taxRate": 0
+          }
+        ],
+        "charges": [],
+        "discount": {
+          "type": "FLAT",
+          "value": 100
+        },
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "GBP",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 3000,
+        "discount": 100,
+        "taxableTotal": 2900,
+        "taxBreakdown": [
+          {
+            "key": "VAT",
+            "rate": 20,
+            "taxable": 1933,
+            "amount": 387
+          }
+        ],
+        "taxTotal": 387,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 3287
+      }
+    },
+    {
+      "name": "flat_discount_clamped_to_subtotal",
+      "taxProfileId": "gb-vat",
+      "input": {
+        "lines": [
+          {
+            "qty": 1,
+            "unitPrice": 5000,
+            "taxRate": 20
+          }
+        ],
+        "charges": [],
+        "discount": {
+          "type": "FLAT",
+          "value": 999999
+        },
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "GBP",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 5000,
+        "discount": 5000,
+        "taxableTotal": 0,
+        "taxBreakdown": [
+          {
+            "key": "VAT",
+            "rate": 20,
+            "taxable": 0,
+            "amount": 0
+          }
+        ],
+        "taxTotal": 0,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 0
+      }
+    },
+    {
+      "name": "no_tax_profile_roundoff",
+      "taxProfileId": "none",
+      "input": {
+        "lines": [
+          {
+            "qty": 1.5,
+            "unitPrice": 33333,
+            "taxRate": 0
+          }
+        ],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": true,
+        "currency": "INR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 50000,
+        "discount": 0,
+        "taxableTotal": 50000,
+        "taxBreakdown": [],
+        "taxTotal": 0,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 50000
+      }
+    },
+    {
+      "name": "empty_document",
+      "taxProfileId": "in-gst",
+      "input": {
+        "lines": [],
+        "charges": [],
+        "discount": null,
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "INR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 0,
+        "discount": 0,
+        "taxableTotal": 0,
+        "taxBreakdown": [],
+        "taxTotal": 0,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 0
+      }
+    },
+    {
+      "name": "de_mixed_19_7_percent_discount",
+      "taxProfileId": "eu-vat-de",
+      "input": {
+        "lines": [
+          {
+            "qty": 12,
+            "unitPrice": 1249,
+            "taxRate": 19
+          },
+          {
+            "qty": 4,
+            "unitPrice": 799,
+            "taxRate": 7
+          }
+        ],
+        "charges": [],
+        "discount": {
+          "type": "PERCENT",
+          "value": 3
+        },
+        "sameRegion": true,
+        "roundTotal": false,
+        "currency": "EUR",
+        "pricesIncludeTax": false
+      },
+      "expected": {
+        "subtotal": 18184,
+        "discount": 546,
+        "taxableTotal": 17638,
+        "taxBreakdown": [
+          {
+            "key": "USt",
+            "rate": 7,
+            "taxable": 3100,
+            "amount": 217
+          },
+          {
+            "key": "USt",
+            "rate": 19,
+            "taxable": 14538,
+            "amount": 2762
+          }
+        ],
+        "taxTotal": 2979,
+        "nonTaxableCharges": 0,
+        "roundOff": 0,
+        "grandTotal": 20617
+      }
+    }
+  ]
+}

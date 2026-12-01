@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-01",
+  "profiles": [
+    {
+      "id": "none",
+      "displayName": "No tax",
+      "country": null,
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 0,
+      "rates": [
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": false,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": []
+    },
+    {
+      "id": "in-gst",
+      "displayName": "GST (India)",
+      "country": "IN",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": true,
+      "defaultRate": 18,
+      "rates": [
+        {
+          "label": "0%",
+          "value": 0
+        },
+        {
+          "label": "0.25%",
+          "value": 0.25
+        },
+        {
+          "label": "3%",
+          "value": 3
+        },
+        {
+          "label": "5%",
+          "value": 5
+        },
+        {
+          "label": "18%",
+          "value": 18
+        },
+        {
+          "label": "40%",
+          "value": 40
+        }
+      ],
+      "components": [
+        {
+          "key": "CGST",
+          "share": 0.5,
+          "when": "SAME_REGION"
+        },
+        {
+          "key": "SGST",
+          "share": 0.5,
+          "when": "SAME_REGION"
+        },
+        {
+          "key": "IGST",
+          "share": 1.0,
+          "when": "OTHER_REGION"
+        }
+      ],
+      "regionField": "state",
+      "itemCodeLabel": "HSN/SAC",
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": true,
+      "requiredDocFields": [
+        "sellerBusinessId",
+        "placeOfSupply"
+      ],
+      "sourceUrl": "https://cbic-gst.gov.in/gst-goods-services-rates.html",
+      "note": "GST 2.0 slabs from 22 Sep 2025: 5% and 18% main, 40% special, 0% nil; 0.25% and 3% for stones/gold."
+    },
+    {
+      "id": "us-sales",
+      "displayName": "Sales tax (US)",
+      "country": "US",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": true,
+      "defaultRate": 0,
+      "rates": [],
+      "components": [
+        {
+          "key": "Sales tax",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": "state",
+      "itemCodeLabel": null,
+      "reverseChargeSupported": false,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [],
+      "note": "Rates depend on state, county and city; the user enters theirs."
+    },
+    {
+      "id": "gb-vat",
+      "displayName": "VAT (UK)",
+      "country": "GB",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 20,
+      "rates": [
+        {
+          "label": "20%",
+          "value": 20
+        },
+        {
+          "label": "5%",
+          "value": 5
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "VAT",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ],
+      "sourceUrl": "https://www.gov.uk/vat-rates"
+    },
+    {
+      "id": "au-gst",
+      "displayName": "GST (Australia)",
+      "country": "AU",
+      "pricesIncludeTaxDefault": true,
+      "customRateAllowed": false,
+      "defaultRate": 10,
+      "rates": [
+        {
+          "label": "10%",
+          "value": 10
+        },
+        {
+          "label": "GST-free",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "GST",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": false,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ],
+      "sourceUrl": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst"
+    },
+    {
+      "id": "ca-gst-hst",
+      "displayName": "GST/HST (Canada)",
+      "country": "CA",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": true,
+      "defaultRate": 5,
+      "rates": [
+        {
+          "label": "GST 5% (AB, NT, NU, YT)",
+          "value": 5
+        },
+        {
+          "label": "HST 13% (ON)",
+          "value": 13,
+          "parts": [
+            {
+              "key": "HST",
+              "rate": 13
+            }
+          ],
+          "code": "ca-on"
+        },
+        {
+          "label": "HST 14% (NS)",
+          "value": 14,
+          "parts": [
+            {
+              "key": "HST",
+              "rate": 14
+            }
+          ],
+          "code": "ca-ns"
+        },
+        {
+          "label": "HST 15% (NB, NL, PE)",
+          "value": 15,
+          "parts": [
+            {
+              "key": "HST",
+              "rate": 15
+            }
+          ],
+          "code": "ca-nb"
+        },
+        {
+          "label": "GST 5% + PST 7% (BC)",
+          "value": 12,
+          "parts": [
+            {
+              "key": "GST",
+              "rate": 5
+            },
+            {
+              "key": "PST",
+              "rate": 7
+            }
+          ],
+          "code": "ca-bc"
+        },
+        {
+          "label": "GST 5% + PST 6% (SK)",
+          "value": 11,
+          "parts": [
+            {
+              "key": "GST",
+              "rate": 5
+            },
+            {
+              "key": "PST",
+              "rate": 6
+            }
+          ],
+          "code": "ca-sk"
+        },
+        {
+          "label": "GST 5% + RST 7% (MB)",
+          "value": 12,
+          "parts": [
+            {
+              "key": "GST",
+              "rate": 5
+            },
+            {
+              "key": "RST",
+              "rate": 7
+            }
+          ],
+          "code": "ca-mb"
+        },
+        {
+          "label": "GST 5% + QST 9.975% (QC)",
+          "value": 14.975,
+          "parts": [
+            {
+              "key": "GST",
+              "rate": 5
+            },
+            {
+              "key": "QST",
+              "rate": 9.975
+            }
+          ],
+          "code": "ca-qc"
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "GST",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": "province",
+      "itemCodeLabel": null,
+      "reverseChargeSupported": false,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ],
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+      "note": "Lines store the rate's `code` (e.g. ca-bc) so BC 12% and MB 12% stay distinct; the printed rows come from parts."
+    },
+    {
+      "id": "ae-vat",
+      "displayName": "VAT (UAE)",
+      "country": "AE",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 5,
+      "rates": [
+        {
+          "label": "5%",
+          "value": 5
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "VAT",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ],
+      "sourceUrl": "https://tax.gov.ae"
+    },
+    {
+      "id": "sa-vat",
+      "displayName": "VAT (Saudi Arabia)",
+      "country": "SA",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 15,
+      "rates": [
+        {
+          "label": "15%",
+          "value": 15
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "VAT",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "LINE",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ],
+      "note": "ZATCA e-invoicing (QR/XML) is out of scope for v1."
+    },
+    {
+      "id": "eu-vat-de",
+      "displayName": "USt (Germany)",
+      "country": "DE",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 19,
+      "rates": [
+        {
+          "label": "19%",
+          "value": 19
+        },
+        {
+          "label": "7%",
+          "value": 7
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "USt",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ]
+    },
+    {
+      "id": "eu-vat-fr",
+      "displayName": "TVA (France)",
+      "country": "FR",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 20,
+      "rates": [
+        {
+          "label": "20%",
+          "value": 20
+        },
+        {
+          "label": "10%",
+          "value": 10
+        },
+        {
+          "label": "5.5%",
+          "value": 5.5
+        },
+        {
+          "label": "2.1%",
+          "value": 2.1
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "TVA",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ]
+    },
+    {
+      "id": "eu-vat-es",
+      "displayName": "IVA (Spain)",
+      "country": "ES",
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": false,
+      "defaultRate": 21,
+      "rates": [
+        {
+          "label": "21%",
+          "value": 21
+        },
+        {
+          "label": "10%",
+          "value": 10
+        },
+        {
+          "label": "4%",
+          "value": 4
+        },
+        {
+          "label": "0%",
+          "value": 0
+        }
+      ],
+      "components": [
+        {
+          "key": "IVA",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": true,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": [
+        "sellerBusinessId"
+      ]
+    },
+    {
+      "id": "generic-vat",
+      "displayName": "VAT / sales tax (other)",
+      "country": null,
+      "pricesIncludeTaxDefault": false,
+      "customRateAllowed": true,
+      "defaultRate": 0,
+      "rates": [],
+      "components": [
+        {
+          "key": "Tax",
+          "share": 1.0,
+          "when": "ALWAYS"
+        }
+      ],
+      "regionField": null,
+      "itemCodeLabel": null,
+      "reverseChargeSupported": false,
+      "roundingMode": "TOTAL",
+      "roundTotalDefault": false,
+      "requiredDocFields": []
+    }
+  ]
+}
