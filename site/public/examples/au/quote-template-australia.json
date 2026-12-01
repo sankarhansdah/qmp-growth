@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in Australian quote for a small trade job: labour 6 hours at $95, materials $412, call-out $80, subtotal $1,062.00, GST 10% $106.20, total $1,168.20",
+  "country": "au", "docTitle": "Quote", "number": "Q-2026-031", "currency": "AUD",
+  "bizName": "Your Trade Business", "bizAddress": "Your address", "bizContact": "0400 000 000", "bizTaxId": "Your ABN",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Labour (hours)", "q": "6", "p": "95" },
+    { "d": "Materials, supplied at cost", "q": "1", "p": "412" },
+    { "d": "Call-out fee", "q": "1", "p": "80" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:GST", "rate1": "10", "rate2": "", "inclusive": false,
+  "notes": "Example figures only. Valid for 30 days. 30% deposit ($350.46) to book, balance $817.74 on completion."
+}

@@ -4,6 +4,11 @@
     "links_out": ["/us/"],
     "links_in": []
   },
+  "au/quote-template-australia": {
+    "cluster": "quote template au",
+    "links_out": ["/au/", "/tools/quote-maker/", "/templates/"],
+    "links_in": []
+  },
   "in/quotation-format-for-electrical-work": {
     "cluster": "quotation format",
     "links_out": ["/in/"],
