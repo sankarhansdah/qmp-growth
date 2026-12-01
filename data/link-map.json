@@ -8,5 +8,10 @@
     "cluster": "quotation format",
     "links_out": ["/in/"],
     "links_in": []
+  },
+  "global/how-to-make-a-quotation": {
+    "cluster": "How to make a quotation",
+    "links_out": ["/tools/quote-maker/", "/templates/global/quotation-template.csv"],
+    "links_in": ["/", "/tools/quote-maker/"]
   }
 }

@@ -2,8 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import AppCta from '../../../components/AppCta.astro';
 
-const title = 'Free quote maker: create a quotation PDF online';
-const description = 'Make a professional quote, estimate or quotation in your browser and download it as a PDF. Country tax lines (GST, VAT, sales tax), no sign-up, nothing uploaded.';
+const title = 'Free Quote Generator: Make a Quotation PDF Online';
+const description = 'Free online quotation maker: create a quote, estimate or quotation in your browser and download the PDF. GST, VAT and sales tax lines, no sign-up, nothing uploaded.';
 const lastReviewed = '2026-11-30';
 const faq = [
   { q: 'Is this quote maker really free?', a: 'Yes. There is no sign-up, no watermark on your numbers and no limit on how many quotes you make here. A small "Made with Quotation Maker Pro" line appears at the bottom of the PDF.' },
@@ -23,7 +23,7 @@ const jsonLd = [
 <Base title={title} description={description} canonicalPath="/tools/quote-maker/" jsonLd={jsonLd}>
   <div class="container-x py-8 md:py-12 qm-page">
     <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a></nav>
-    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free quote maker</h1>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free quote and quotation generator</h1>
     <p class="mt-3 max-w-3xl text-lg text-[var(--muted)]">Fill in your details and items. The quote on the right updates as you type, with the tax lines your country uses. Download it as a PDF, or have it emailed to you. No sign-up.</p>
 
     <p id="qm-example" class="qm-example" hidden>You're looking at an example from one of our guides. Your own saved details are untouched. <a href="/tools/quote-maker/" onclick="location.hash='';">Start your own quote</a></p>
@@ -136,6 +136,7 @@ const jsonLd = [
         <li><strong>Tax shown the way your country expects:</strong> for example CGST and SGST as two lines in India for a client in your state, or a single sales tax line in most of the US.</li>
         <li><strong>What happens next:</strong> deposit, payment terms and how the client accepts.</li>
       </ul>
+      <p class="mt-3">For a step-by-step walkthrough with a filled-in example, see <a href="/how-to-make-a-quotation/">how to make a quotation</a>.</p>
 
       <h2 class="mt-10 text-2xl font-bold">Questions</h2>
       <div class="mt-4 divide-y divide-[var(--line)]">

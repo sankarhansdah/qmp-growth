@@ -40,11 +40,11 @@ const guides = (await getCollection('articles'))
   .sort((a, b) => +b.data.published - +a.data.published)
   .slice(0, 6);
 ---
-<Base title="Free quote maker and quotation app | Quotation Maker Pro" description="Make a professional quote, estimate or quotation and download the PDF, free and without sign-up. Country tax lines, free templates and an Android app." canonicalPath="/" jsonLd={jsonLd}>
+<Base title="Quotation Maker: Free Online Quote Maker and Android App" description="Free quotation maker: create a professional quote, estimate or quotation and download the PDF, no sign-up. GST, VAT and sales tax lines, free templates and an Android app." canonicalPath="/" jsonLd={jsonLd}>
   <section>
   <div class="container-x grid items-center gap-12 py-14 md:grid-cols-[1.05fr_1fr] md:py-24">
     <div>
-      <h1 class="text-[2.6rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-6xl">Make a professional quote and download the PDF</h1>
+      <h1 class="text-[2.6rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-6xl">Quotation maker: make a professional quote and download the PDF</h1>
       <p class="mt-4 max-w-xl text-lg text-[var(--muted)]">Add your details and items, and download a clean PDF with the tax lines your country uses: GST, VAT or sales tax. Free, in your browser, no sign-up.</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a class="btn" href="/tools/quote-maker/">Make a free quote</a>
@@ -71,6 +71,7 @@ const guides = (await getCollection('articles'))
         ))}
       </ol>
       <p class="mt-6"><a class="btn" href="/tools/quote-maker/">Open the quote maker</a></p>
+      <p class="mt-4 text-[var(--muted)]">New to quoting? Read <a href="/how-to-make-a-quotation/">how to make a quotation</a>, with a filled-in example.</p>
     </div>
   </section>
 

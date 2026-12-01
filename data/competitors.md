@@ -24,6 +24,14 @@ Inference (not fact):
 - They win on the brand name and store presence, not on search content. Our opening is content:
   country guides, free templates and the free browser quote maker (/tools/quote-maker/).
 - Their free plan is bigger than ours (25 vs 5). Do not compare plans on our pages; never name them.
+Semrush snapshot, 2026-12-01 (details in `data/semrush/`):
+- US: 97 keywords, ~582 organic visits/month. Worldwide: ~460 keywords, ~5,100 visits/month.
+- 68% of US traffic comes from "quotation maker" (1,600/mo, KD 25, position 1).
+- Weak positions we can take with dedicated pages: quotation generator #21 (720/mo),
+  free online quote generator #32 (210), free quote maker #46 (590), quotation creator #13 (170).
+- 331 referring domains, but only ~13 are real (Play/App Store, AppBrain, JustUseApp, UpdateStar,
+  app directories). The rest are link farms. Do not copy them.
+- No page targets quotation template (1,600/mo) or how to make a quotation (170/mo).
 - Do not copy their layout or wording. Use them for gap analysis only.
 
 ## Sites that rank for templates

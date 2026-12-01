@@ -1,0 +1,25 @@
+Quotation,,,,
+Your business name / address / phone / email / tax number (if registered),,,,
+Quotation no. / date issued / valid until,,,,
+Client name / company / address,,,,
+Scope (what the client asked for in one or two sentences),,,,
+Description,Qty,Unit,Unit price,Line total
+,,,,=B7*D7
+,,,,=B8*D8
+,,,,=B9*D9
+,,,,=B10*D10
+,,,,=B11*D11
+,,,,=B12*D12
+Subtotal,,,,=SUM(E7:E12)
+Discount % (enter a number such as 5),,,,
+Discount,,,,"=ROUND(E13*E14/100,2)"
+Subtotal after discount,,,,=E13-E15
+Tax rate % (use your local rate; leave blank if you do not charge tax),,,,
+Tax,,,,"=ROUND(E16*E17/100,2)"
+Total,,,,=E16+E18
+Not included (list exclusions),,,,
+Payment terms (deposit / balance / methods),,,,
+Timeline,,,,
+To accept: sign and date below or reply Approved,,,,
+Signature / date,,,,
+Made with Quotation Maker Pro - quotationmaker.pro,,,,

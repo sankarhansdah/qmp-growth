@@ -1,0 +1,14 @@
+---
+// Global (no-market) guides live at the site root, e.g. /how-to-make-a-quotation/.
+import ArticlePage from '../components/ArticlePage.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all
+    .filter((a) => a.data.market === 'global')
+    .map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+---
+<ArticlePage entry={entry} all={all} />
