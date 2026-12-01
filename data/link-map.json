@@ -6,7 +6,7 @@
   },
   "au/quote-template-australia": {
     "cluster": "quote template au",
-    "links_out": ["/au/", "/tools/quote-maker/"],
+    "links_out": ["/au/", "/tools/quote-maker/", "/templates/"],
     "links_in": []
   },
   "in/quotation-format-for-electrical-work": {

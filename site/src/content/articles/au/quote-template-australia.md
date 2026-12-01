@@ -105,7 +105,7 @@ The 30% deposit and 30-day validity are example terms, not rules.
 
 ![Filled-in Australian quote for a small trade job: labour 6 hours at $95, materials $412, call-out $80, subtotal $1,062.00, GST 10% $106.20, total $1,168.20](/images/examples/au/quote-template-australia.png)
 
-[Open this example in the free quote maker](/tools/quote-maker/?example=au/quote-template-australia) and change the numbers to yours, then download the PDF.
+Prefer a form to a spreadsheet? [Open this example in the free quote maker](/tools/quote-maker/?example=au/quote-template-australia), change the numbers to yours and download the PDF. More free files are on the [templates page](/templates/).
 
 ## Deposits, expiry and variations
 
