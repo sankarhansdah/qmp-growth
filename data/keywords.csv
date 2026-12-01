@@ -9,13 +9,13 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 8,in,proforma invoice,proforma invoice format,"proforma invoice vs tax invoice",template,template+guide,,,,,3,,backlog,,seed
 9,au,quote template au,quote template australia,"tradie quote template;gst on quotes australia",template,template,,estimate,,2,3,36,backlog,,"SERP 2026-11-24: business.qld.gov.au and business.gov.au guidance, Austax generator, QuickBooks AU. ATO source needed. volume_weight=2 estimate"
 10,global,quote vs estimate,quote vs estimate,"difference between quotation and estimate",informational,guide,,,,,2,,backlog,,seed — hreflang group candidate
-11,us,change order,change order template,"change order form contractor;construction change order example",template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked - provisional winnability
+11,us,change order,change order template,"change order form contractor;construction change order example",template,template,,estimate,,1,3,18,backlog,,"SERP 2026-12-01: ServiceTitan, Smartsheet, Levelset, Housecall Pro, Houzz, Harvest all have template pages. Needs worked example with markup percentage; volume_weight=2 is an estimate"
 12,us,bid proposal,construction bid proposal template,"bid proposal example;contractor proposal",template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked - provisional winnability
-13,us,plumbing estimate,plumbing estimate template,"plumber quote template;plumbing invoice",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked
+13,us,plumbing estimate,plumbing estimate template,"plumber quote template;plumbing invoice",template,template,,estimate,,1,3,18,backlog,,"SERP 2026-12-01: very crowded (Jobber, Simpro, Housecall Pro, FreshBooks, AroFlo, Invoice Simple, Moon Invoice and many more). Deprioritise; volume_weight=2 is an estimate"
 14,us,hvac estimate,hvac estimate template,hvac quote template,template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked
 15,us,1099 invoice,how to invoice as a 1099 contractor,1099 contractor invoice template,how-to,guide+template,,estimate,,2,2,16,backlog,,seed; IRS sources
 16,us,estimate vs invoice,estimate vs invoice,difference between estimate and invoice,informational,guide,,estimate,,2,3,12,backlog,,US term set; keep separate from global quote vs estimate
-17,gb,cis,cis invoice template,"cis subcontractor invoice;cis deduction on invoice",template,template+guide,,estimate,,2,3,36,backlog,,seed; HMRC sources
+17,gb,cis,cis invoice template,"cis subcontractor invoice;cis deduction on invoice",template,template+guide,,estimate,,2,3,36,backlog,,"SERP 2026-12-01: SumUp, FreshBooks, Zoho, Enerpize; no HMRC template in results, so thinner field. Needs GOV.UK CIS rules (labour only; deduction rate set by HMRC verification); worked example labour vs materials"
 18,gb,vat threshold,vat registration threshold uk,when to register for vat,informational,guide,,estimate,,1,1,2,backlog,,seed; GOV.UK source; low product fit; check current threshold at draft time
 19,gb,electrician quote,electrician quote template uk,electrical quotation template uk,template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar detail
 20,gb,sole trader invoice,sole trader invoice template,invoice template for self employed uk,template,template,,estimate,,1,3,27,backlog,,seed; SERP unchecked - likely crowded
@@ -36,3 +36,15 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 35,global,quote validity,how long should a quote be valid,quote validity period,how-to,guide,,estimate,,2,3,24,backlog,,seed
 36,global,how to price,how to price a job,how to price a job as a freelancer,how-to,guide+calculator,,estimate,,1,3,18,backlog,,seed; calculator = free-tool candidate; crowded
 37,global,deposit,deposit on quote how much,deposit request contractor,how-to,guide,,estimate,,2,3,24,backlog,,seed; check legal limits per market before any numbers
+38,us,painting estimate,painting estimate template,"house painting quote template;painter estimate form",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked - provisional; volume_weight=2 is an estimate
+39,us,landscaping estimate,landscaping estimate template,"lawn care quote template;landscaping bid template",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked - provisional
+40,us,solar quote,solar installation estimate template,"solar quote template;solar proposal template",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar field detail
+41,gb,plumber quote,plumber quote template uk,"plumbing quotation template uk;heating engineer quote",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked
+42,in,cctv quotation,cctv installation quotation format,"cctv quotation in excel;security camera quotation india",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar detail; HSN/SAC from CBIC
+43,in,solar quotation,solar installation quotation format india,"solar rooftop quotation format;solar proposal india",template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; GST rate only from CBIC/GST notification
+44,in,purchase order,purchase order format with gst,purchase order format in excel,template,template,,estimate,,2,3,36,backlog,,product supports POs; SERP unchecked
+45,au,electrician quote,electrician quote template australia,electrical quote template au,template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar detail
+46,ca,electrician quote,electrician quote template canada,electrical estimate template canada,template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar detail
+47,ae,proforma invoice,proforma invoice format uae,proforma invoice template uae vat,template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked; FTA source
+48,global,delivery note,delivery note template,"what is a delivery note;delivery note vs invoice",template,template+guide,,estimate,,2,3,36,backlog,,product supports delivery notes; SERP unchecked; no tax
+49,global,quote terms,terms and conditions for quotes,quotation terms and conditions,template,template,,estimate,,2,3,36,backlog,,seed; no legal-advice framing; SERP unchecked
