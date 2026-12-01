@@ -1,0 +1,25 @@
+Quote,,,,
+Business name / trading name / ABN,,,,
+Phone / email / address,,,,
+Quote no. / date / valid until,,,,
+Customer name / job address,,,,
+Scope of work (what you will do),,,,
+Not included (what you will not do),,,,
+Description,Unit,Qty,Rate (AUD ex GST),Amount (AUD ex GST)
+,,,,=C9*D9
+,,,,=C10*D10
+,,,,=C11*D11
+,,,,=C12*D12
+,,,,=C13*D13
+,,,,=C14*D14
+Subtotal (ex GST),,,,=SUM(E9:E14)
+GST rate % (enter 10 if you charge GST; 0 if not),,,,
+GST,,,,=ROUND(E15*E16/100,2)
+Total price (including GST),,,,=E15+E17
+Deposit % (enter a number such as 30),,,,
+Deposit,,,,=ROUND(E18*E19/100,2)
+Balance,,,,=E18-E20
+Payment terms,,,,
+Variations (how extra work is priced and agreed),,,,
+Accepted by (name / signature / date),,,,
+Made with Quotation Maker Pro,,,,
