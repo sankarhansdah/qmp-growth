@@ -18,7 +18,7 @@ faq:
   - q: "Do you have to show GST on a quote?"
     a: "If you are registered for GST, the price you display has to be the total including GST. Showing the ex-GST amount, the GST and the total on separate lines is a clear way to do it, as long as the total is a single figure that is just as noticeable."
   - q: "Can I quote a price plus GST?"
-    a: "business.gov.au says the total price must include taxes such as GST, and that a part price must be accompanied by the total as a single figure that is as noticeable. A bare '$500 plus GST' headline does not meet that. Check the display-prices page or a tax professional for your case."
+    a: "business.gov.au says the total price must include taxes such as GST, and that a part price must be accompanied by the total as a single figure that is as noticeable. The page does not address the phrase 'plus GST' directly, so show the GST-inclusive total as well. Check the display-prices page or a tax professional for your case."
   - q: "When do I have to register for GST?"
     a: "When your GST turnover is $75,000 or more, and within 21 days of becoming aware that it will go over. Once registered, you include GST in the price of most goods and services you sell."
   - q: "What should a quote include?"
@@ -66,7 +66,7 @@ In practice: if you show an ex-GST amount, make the GST-inclusive total at least
 
 ### Ex-GST, GST and total layout
 
-A layout that works for most jobs:
+A layout that works for most jobs. The 10% rate is from the [business.gov.au GST page](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst), which describes GST as a tax of 10% on most goods, services and other items sold or consumed in Australia:
 
 1. Subtotal (ex GST)
 2. GST at 10%
@@ -76,7 +76,7 @@ The template follows this order. The total is the last, biggest line.
 
 ### If you are not registered for GST
 
-business.gov.au says you must register for GST if your GST turnover is $75,000 or more, and within 21 days of becoming aware that it will go over the threshold ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst)). Once registered, you include GST in the price of most goods and services you sell, per the same page.
+business.gov.au says you must register for GST if your GST turnover is $75,000 or more (the page gives a higher threshold for non-profits), and within 21 days of becoming aware that it will go over the threshold ([business.gov.au](https://business.gov.au/registrations/register-for-taxes/register-for-goods-and-services-tax-gst)). Once registered, you include GST in the price of most goods and services you sell, per the same page.
 
 If you are not registered, set the GST rate cell in the template to 0 and the GST line will show $0.00. Whether you need to register, or whether to register voluntarily, is a question for the Australian Taxation Office or your tax professional.
 
@@ -111,7 +111,7 @@ The 30% deposit and 30-day validity are example terms, not rules.
 
 Three lines cause most disputes, so give each its own line on the quote:
 
-- **Expiry:** "This quote is valid until 31 January 2027." A date is clearer than "30 days".
+- **Expiry:** "This quote is valid until 31 December 2026." A date is clearer than "30 days".
 - **Deposit and balance:** state the amount or percentage and when each is due.
 - **Variations:** say that extra work is quoted and agreed in writing before it starts.
 
