@@ -406,7 +406,7 @@ const jsonLd = [
       update();
       if (t.dataset.k === 'rate' && t.value === 'custom') { drawRows(); }
     });
-    form.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset.k === 'rate') { read(); drawRows(); } });
+    form.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset.k === 'rate') { read(); drawRows(); update(); } });
     form.addEventListener('submit', (e) => e.preventDefault());
     form.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest('.qm-del') as HTMLElement | null;
