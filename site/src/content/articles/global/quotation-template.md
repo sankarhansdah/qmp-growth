@@ -160,8 +160,6 @@ If you want to stop anyone typing over the formulas, protect the sheet and leave
 
 Keep a clean copy of the file with no client details and never edit it directly. For each job, save a copy named with the quotation number and client ("Q-2026-052 Client name"), fill it in, then export to PDF (File, Download, PDF in Google Sheets; Save As, PDF in Excel). Send the PDF, and keep the spreadsheet for your records.
 
-If you would rather fill in a form than a spreadsheet, the [free quote maker](/tools/quote-maker/) builds the PDF in your browser.
-
 ## Quotation or invoice template?
 
 They are different documents. A quotation is an offer before the work, with a valid-until date and a way to accept. An invoice asks for payment after the work, with a due date and payment details. You can reuse the layout, but change the title, the dates and the closing section.
