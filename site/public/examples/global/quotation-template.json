@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in quotation for a freelance website refresh: 10 hours at $60, fixed fee $250, expenses $45, subtotal $895.00, 10% discount, tax at an example 8%, total $869.94",
+  "country": "global", "docTitle": "Quotation", "number": "Q-2026-052", "currency": "USD",
+  "bizName": "Your Studio Name", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "",
+  "clientName": "Client name", "clientAddress": "Client address",
+  "items": [
+    { "d": "Website refresh: layout and copy edits (hours)", "q": "10", "p": "60" },
+    { "d": "Logo redraw and 3 file formats (fixed fee)", "q": "1", "p": "250" },
+    { "d": "Stock images and font licence, at cost", "q": "1", "p": "45" }
+  ],
+  "discount": "10", "discountType": "pct", "taxMode": "single:Tax", "rate1": "8", "rate2": "", "inclusive": false,
+  "notes": "Example figures only; the 8% tax rate is a placeholder. Valid until 31 December 2026. 50% deposit to start."
+}
