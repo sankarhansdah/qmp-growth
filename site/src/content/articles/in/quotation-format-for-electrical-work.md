@@ -105,7 +105,7 @@ The 40% advance, the 2% discount and the validity period are examples of terms, 
 
 ![Filled-in electrical quotation for 2BHK house wiring: 39 points, distribution board, earthing and testing, 2% discount, CGST and SGST at a placeholder 9% each, total ₹53,772.60](/images/examples/in/quotation-format-for-electrical-work.png)
 
-[Open this example in the free quote maker](/tools/quote-maker/?example=in/quotation-format-for-electrical-work) and replace the rates with yours, then download the PDF.
+[Open this example in the free quote maker](/tools/quote-maker/?example=in/quotation-format-for-electrical-work) and replace the rates with yours, then download the PDF. For a general layout with a field-by-field guide, see the [free quotation template](/quotation-template/).
 
 ## Showing GST on an electrical quotation
 

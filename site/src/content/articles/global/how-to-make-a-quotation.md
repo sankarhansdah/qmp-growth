@@ -139,4 +139,4 @@ Mistakes that lose jobs:
 | Browser quote maker | One-off quotes with no install | Usually no saved clients or items |
 | Quotation app | Quoting every week, on site | Free plans have limits |
 
-**In Excel or Google Sheets:** put Qty in column B and Unit price in column D, then use `=B7*D7` for each line total, `=SUM(E7:E12)` for the subtotal and `=ROUND(E16*E17/100,2)` for tax, where E17 holds the rate. The [free template](/templates/global/quotation-template.csv) has these set up, including the discount. Protect the formula cells so nobody types over them.
+**In Excel or Google Sheets:** put Qty in column B and Unit price in column D, then use `=B7*D7` for each line total, `=SUM(E7:E12)` for the subtotal and `=ROUND(E16*E17/100,2)` for tax, where E17 holds the rate. The [free quotation template](/quotation-template/) has these set up, including the discount. Protect the formula cells so nobody types over them.
