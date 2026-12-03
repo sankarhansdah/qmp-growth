@@ -41,9 +41,9 @@ sources:
 - **[quotation-template.csv](/templates/global/quotation-template.csv)** opens in Excel, Google Sheets and Numbers. Subtotal, discount, tax and total are formulas.
 - **[quotation-template.html](/templates/global/quotation-template.html)** opens in any browser. Click a field to type, then print or save as PDF.
 
-Neither needs an email address. Fill in your details, add the items, and send it as a PDF.
+Neither needs an email address.
 
-A quotation template is a pre-built layout with the fields every quotation needs, so each new quote takes minutes and the arithmetic is done by formulas. This page gives you the files, explains what to write in each field, and shows a filled-in example with every number worked out. For the full process, from pricing to follow-up, see [how to make a quotation](/how-to-make-a-quotation/).
+This page gives you the files, explains what to write in each field, and shows a filled-in example with every number worked out. For the full process, from pricing to follow-up, see [how to make a quotation](/how-to-make-a-quotation/).
 
 ## What is a quotation template?
 

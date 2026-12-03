@@ -17,7 +17,7 @@
   "global/quotation-template": {
     "cluster": "quotation template",
     "links_out": ["/how-to-make-a-quotation/", "/tools/quote-maker/", "/templates/", "/au/quote-template-australia/", "/in/quotation-format-for-electrical-work/", "/us/electrical-estimate-template/"],
-    "links_in": ["/how-to-make-a-quotation/", "/templates/"]
+    "links_in": ["/how-to-make-a-quotation/", "/templates/", "/au/quote-template-australia/", "/in/quotation-format-for-electrical-work/", "/us/electrical-estimate-template/"]
   },
   "global/how-to-make-a-quotation": {
     "cluster": "How to make a quotation",
