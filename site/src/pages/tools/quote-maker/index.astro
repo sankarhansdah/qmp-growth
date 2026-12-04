@@ -4,12 +4,13 @@ import AppCta from '../../../components/AppCta.astro';
 
 const title = 'Free Quote Generator: Make a Quotation PDF Online';
 const description = 'Free online quotation maker: create a quote, estimate or quotation in your browser and download the PDF. GST, VAT and sales tax lines, no sign-up, nothing uploaded.';
-const lastReviewed = '2026-11-30';
+const lastReviewed = '2026-12-01';
 const faq = [
   { q: 'Is this quote maker really free?', a: 'Yes. There is no sign-up, no watermark on your numbers and no limit on how many quotes you make here. A small "Made with Quotation Maker Pro" line appears at the bottom of the PDF.' },
   { q: 'Where is my data stored?', a: 'In your own browser. Your business details are remembered on this device so you don\'t retype them next time; "Clear form" removes them. Nothing is sent to us unless you choose "Email me this PDF". Then the PDF goes to our email provider to be delivered to you, and your address is only kept if you ask to hear about the app launch.' },
-  { q: 'How do I save the quote as a PDF?', a: 'Press "Download PDF". Your browser\'s print window opens. Choose "Save as PDF" as the printer (on Android, tap Print, then Save as PDF). Only the quote is printed, not the page around it. To get it in your inbox instead, use "Email me this PDF".' },
-  { q: 'Why is the tax rate empty?', a: 'Rates depend on your country, state or province, and what you sell, and they change. Enter the rate that applies to your job. Each country option links to the official rate page.' },
+  { q: 'How do I save the quote as a PDF?', a: 'Press "Download PDF". The file is made in your browser and saved straight to your downloads, with real text you can search and copy. On a phone, "Share" sends the PDF to WhatsApp, email or any app.' },
+  { q: 'Can I make an invoice too?', a: 'Yes. Switch the type to Invoice or Proforma at the top. Each type gets its own number series (Q-001, INV-001, PI-001), and "Duplicate as invoice" turns an accepted quote into an invoice with the same items.' },
+  { q: 'How is tax worked out?', a: 'Pick your country and each item\'s rate. The tool uses the same tax rules as the Quotation Maker Pro app: CGST and SGST (or IGST for another state) in India, GST and PST lines in Canada, VAT in the UK, UAE and EU, and your own sales tax rate in the US. Each country option links to the official rate page. Check the rate that applies to what you sell.' },
   { q: 'What is the difference between a quote, an estimate and a quotation?', a: 'They are the same kind of document with different names. "Estimate" is common in the US, "quote" in the UK, Australia and Canada, and "quotation" in India and the UAE. Pick the word your clients expect in the title field.' },
 ];
 const jsonLd = [
@@ -23,40 +24,44 @@ const jsonLd = [
 <Base title={title} description={description} canonicalPath="/tools/quote-maker/" jsonLd={jsonLd}>
   <div class="container-x py-8 md:py-12 qm-page">
     <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a></nav>
-    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free quote and quotation generator</h1>
-    <p class="mt-3 max-w-3xl text-lg text-[var(--muted)]">Fill in your details and items. The quote on the right updates as you type, with the tax lines your country uses. Download it as a PDF, or have it emailed to you. No sign-up.</p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free quote and invoice generator</h1>
+    <p class="mt-3 max-w-3xl text-lg text-[var(--muted)]">Fill in your details and items. The document on the right updates as you type, with the tax lines your country uses. Download a real PDF or share it from your phone. No sign-up, and nothing leaves your browser.</p>
 
-    <p id="qm-example" class="qm-example" hidden>You're looking at an example from one of our guides. Your own saved details are untouched. <a href="/tools/quote-maker/" onclick="location.hash='';">Start your own quote</a></p>
-    <div class="qm-grid mt-8">
+    <p id="qm-example" class="qm-example" hidden>You're looking at an example from one of our guides. Your own saved documents are untouched. <a href="/tools/quote-maker/" onclick="location.hash='';">Start your own</a></p>
+
+    <div class="qm-bar mt-6">
+      <div class="qm-seg" role="radiogroup" aria-label="Document type">
+        <button type="button" data-kind="QUOTE" role="radio">Quote</button>
+        <button type="button" data-kind="INVOICE" role="radio">Invoice</button>
+        <button type="button" data-kind="PROFORMA" role="radio">Proforma</button>
+      </div>
+      <label class="qm-saved">My documents
+        <select id="qm-docs" aria-label="Saved documents"></select>
+      </label>
+      <button type="button" id="qm-new" class="qm-btn-ghost">+ New</button>
+      <button type="button" id="qm-dup" class="qm-btn-ghost">Duplicate as invoice</button>
+      <button type="button" id="qm-del" class="qm-btn-ghost">Delete</button>
+    </div>
+
+    <div class="qm-grid mt-6">
       <form id="qm-form" class="qm-form" autocomplete="on" novalidate>
         <fieldset class="card qm-fs">
           <legend>Document</legend>
           <div class="qm-row">
-            <label>Country
-              <select name="country">
-                <option value="us">United States</option>
-                <option value="gb">United Kingdom</option>
-                <option value="ca">Canada</option>
-                <option value="au">Australia</option>
-                <option value="in">India</option>
-                <option value="ae">UAE</option>
-                <option value="global">Other</option>
-              </select>
-            </label>
+            <label>Country<select name="country"></select></label>
             <label>Title<input name="docTitle" /></label>
           </div>
           <div class="qm-row">
-            <label>Number<input name="number" placeholder="Q-001" /></label>
-            <label>Currency
-              <select name="currency">
-                <option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option>
-                <option>INR</option><option>AED</option><option>SGD</option><option>NZD</option><option>ZAR</option>
-              </select>
-            </label>
+            <label>Number<input name="number" /></label>
+            <label>Currency<select name="currency"></select></label>
           </div>
           <div class="qm-row">
             <label>Date<input name="date" type="date" /></label>
-            <label>Valid until<input name="validUntil" type="date" /></label>
+            <label><span id="qm-until-label">Valid until</span><input name="validUntil" type="date" /></label>
+          </div>
+          <div class="qm-row">
+            <label>Paper<select name="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+            <label>Style<select name="template"><option value="modern">Modern</option><option value="classic">Classic</option></select></label>
           </div>
         </fieldset>
 
@@ -68,52 +73,59 @@ const jsonLd = [
             <label>Phone or email<input name="bizContact" /></label>
             <label><span id="qm-id-label">Tax ID</span><input name="bizTaxId" /></label>
           </div>
+          <div class="qm-logo">
+            <img id="qm-logo-img" alt="" hidden />
+            <label class="qm-btn-ghost qm-file">Add logo<input id="qm-logo" type="file" accept="image/png,image/jpeg" /></label>
+            <button type="button" id="qm-logo-rm" class="qm-link" hidden>Remove</button>
+          </div>
         </fieldset>
 
         <fieldset class="card qm-fs">
           <legend>Client</legend>
-          <label>Client name<input name="clientName" /></label>
+          <label>Client name<input name="clientName" list="qm-clients" /></label>
+          <datalist id="qm-clients"></datalist>
           <label>Client address<textarea name="clientAddress" rows="2"></textarea></label>
+          <label><span id="qm-cid-label">Client tax ID (optional)</span><input name="clientTaxId" /></label>
+          <label class="qm-check" id="qm-igst-wrap" hidden><input type="checkbox" name="otherRegion" /> Client is in another state (IGST instead of CGST + SGST)</label>
         </fieldset>
 
         <fieldset class="card qm-fs">
           <legend>Items</legend>
           <div id="qm-items" class="qm-items"></div>
           <button type="button" id="qm-add" class="qm-btn-ghost">+ Add item</button>
-          <div class="qm-row mt-3">
-            <label>Discount
-              <span class="qm-inline"><input name="discount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" />
-                <select name="discountType" aria-label="Discount type"><option value="pct">%</option><option value="flat">flat</option></select></span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="card qm-fs">
-          <legend>Tax</legend>
-          <label id="qm-mode-wrap">How tax is shown<select name="taxMode"></select></label>
-          <div class="qm-row">
-            <label><span id="qm-rate1-label">Tax rate (%)</span><input name="rate1" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 0" /></label>
-            <label id="qm-rate2-wrap" hidden><span id="qm-rate2-label">Second rate (%)</span><input name="rate2" type="number" min="0" step="any" inputmode="decimal" /></label>
-          </div>
           <label class="qm-check"><input type="checkbox" name="inclusive" /> My prices already include tax</label>
           <p class="qm-hint" id="qm-rate-hint"></p>
         </fieldset>
 
         <fieldset class="card qm-fs">
-          <legend>Terms</legend>
-          <label>Notes and payment terms<textarea name="notes" rows="3"></textarea></label>
+          <legend>Discount and charges</legend>
+          <label>Discount
+            <span class="qm-inline"><input name="discount" type="number" min="0" step="any" inputmode="decimal" placeholder="0" />
+              <select name="discountType" aria-label="Discount type"><option value="pct">%</option><option value="flat">amount</option></select></span>
+          </label>
+          <div id="qm-charges" class="qm-items"></div>
+          <button type="button" id="qm-add-charge" class="qm-btn-ghost">+ Transport or other charge</button>
+          <label class="qm-check"><input type="checkbox" name="roundTotal" /> Round the total to a whole amount</label>
+        </fieldset>
+
+        <fieldset class="card qm-fs">
+          <legend>Getting paid</legend>
+          <label>Bank or payment details<textarea name="bank" rows="2" placeholder="Bank name, account number, sort code / IFSC, PayPal…"></textarea></label>
+          <label id="qm-upi-wrap" hidden>UPI ID<input name="upi" placeholder="name@bank" autocomplete="off" /><span class="qm-hint">Adds a scan-to-pay QR with the amount filled in.</span></label>
+          <label>Notes and terms<textarea name="notes" rows="3"></textarea></label>
         </fieldset>
       </form>
 
       <div class="qm-side">
         <div class="qm-actions">
           <button type="button" id="qm-pdf" class="btn">Download PDF</button>
-          <button type="button" id="qm-clear" class="qm-btn-ghost">Clear form</button>
+          <button type="button" id="qm-share" class="qm-btn-ghost">Share</button>
         </div>
-        <article id="qm-doc" class="qm-doc" aria-label="Quote preview"></article>
+        <p id="qm-status" class="qm-hint" role="status" aria-live="polite"></p>
+        <article id="qm-doc" class="qm-doc" aria-label="Document preview"></article>
         <section id="qm-mail" class="card qm-mail" hidden aria-labelledby="qm-mail-h">
           <h2 id="qm-mail-h" class="text-lg font-semibold">Email me this PDF</h2>
-          <p class="qm-hint">Handy if you're on your phone. We send the PDF to you once. Your address isn't added to any list unless you tick the box.</p>
+          <p class="qm-hint">We send the PDF to you once. Your address isn't added to any list unless you tick the box.</p>
           <form id="qm-mail-form" class="mt-3 grid gap-3" novalidate>
             <label class="qm-lab">Your email<input id="qm-mail-email" type="email" autocomplete="email" inputmode="email" required /></label>
             <label class="qm-check"><input id="qm-mail-launch" type="checkbox" /> Also email me once when the Android app launches</label>
@@ -124,7 +136,6 @@ const jsonLd = [
         </section>
       </div>
     </div>
-
     <div class="mx-auto mt-12 max-w-3xl">
       <AppCta market="global" slug="quote-maker" />
 
@@ -134,6 +145,7 @@ const jsonLd = [
         <li><strong>A number and two dates:</strong> the date you send it and the date the price stops applying. Material prices move, so say how long yours holds.</li>
         <li><strong>Line items you can defend:</strong> quantity, unit and price per line. One "lump sum" line invites questions; four clear lines don't.</li>
         <li><strong>Tax shown the way your country expects:</strong> for example CGST and SGST as two lines in India for a client in your state, or a single sales tax line in most of the US.</li>
+        <li><strong>How to pay you:</strong> bank details, or a UPI QR code in India, so an accepted quote turns into money quickly.</li>
         <li><strong>What happens next:</strong> deposit, payment terms and how the client accepts.</li>
       </ul>
       <p class="mt-3">For a step-by-step walkthrough with a filled-in example, see <a href="/how-to-make-a-quotation/">how to make a quotation</a>.</p>
@@ -152,313 +164,442 @@ const jsonLd = [
   </div>
 
   <script>
-    type C = { term: string; currency: string; locale: string; idLabel: string; modes: [string, string][]; hint: string; link?: string; linkText?: string };
-    const COUNTRIES: Record<string, C> = {
-      us: { term: 'Estimate', currency: 'USD', locale: 'en-US', idLabel: 'License or tax ID', modes: [['single:Sales tax', 'One sales tax line']],
-        hint: 'Sales tax rates are set by your state and city, and some services are not taxed. Check your state revenue department.' },
-      gb: { term: 'Quote', currency: 'GBP', locale: 'en-GB', idLabel: 'VAT number', modes: [['single:VAT', 'One VAT line']],
-        hint: 'Only VAT-registered businesses charge VAT.', link: 'https://www.gov.uk/vat-rates', linkText: 'VAT rates on GOV.UK' },
-      ca: { term: 'Quote', currency: 'CAD', locale: 'en-CA', idLabel: 'GST/HST number', modes: [['single:GST/HST', 'One GST/HST line'], ['double:GST:PST', 'GST and PST as two lines']],
-        hint: 'The rate depends on the province where you supply.', link: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html', linkText: 'GST/HST guide for registrants (CRA)' },
-      au: { term: 'Quote', currency: 'AUD', locale: 'en-AU', idLabel: 'ABN', modes: [['single:GST', 'One GST line']],
-        hint: 'Only GST-registered businesses charge GST.', link: 'https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works', linkText: 'How GST works (ATO)' },
-      in: { term: 'Quotation', currency: 'INR', locale: 'en-IN', idLabel: 'GSTIN', modes: [['split:CGST:SGST', 'CGST + SGST (client in your state)'], ['single:IGST', 'IGST (client in another state)']],
-        hint: 'Enter the total GST rate. For a client in your state it is split equally into CGST and SGST.', link: 'https://cbic-gst.gov.in/gst-goods-services-rates.html', linkText: 'GST rates on CBIC' },
-      ae: { term: 'Quotation', currency: 'AED', locale: 'en-AE', idLabel: 'TRN', modes: [['single:VAT', 'One VAT line']],
-        hint: 'Only VAT-registered businesses charge VAT.', link: 'https://tax.gov.ae', linkText: 'Federal Tax Authority' },
-      global: { term: 'Quote', currency: 'USD', locale: 'en', idLabel: 'Tax ID', modes: [['single:Tax', 'One tax line'], ['double:Tax 1:Tax 2', 'Two tax lines'], ['none', 'No tax']],
-        hint: 'Enter the rate your local tax authority sets, or choose "No tax".' },
-    };
-    const KEY = 'qmp-quote-maker-v1';
-    const form = document.getElementById('qm-form') as HTMLFormElement;
-    const itemsEl = document.getElementById('qm-items')!;
-    const doc = document.getElementById('qm-doc')!;
+    import { COUNTRIES, CURRENCIES, preset, taxProfile, taxWord, guessCountry } from '../../../lib/quote/countries';
+    import { blankDoc, totals, money, toMinor, num, loadSaved, save, pickProfile, nextNumber, DOC_KINDS, type QuoteDoc, type DocKind, type Saved } from '../../../lib/quote/doc';
+    import { amountInWords } from '../../../lib/quote/words';
+
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const form = $<HTMLFormElement>('qm-form');
     const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
-    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-    const num = (v: string) => { const x = parseFloat(v); return Number.isFinite(x) ? x : 0; };
-    const iso = (d: Date) => d.toISOString().slice(0, 10);
-    let started = false;
+    const esc = (s: string) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const track = (e: string, p: Record<string, string> = {}) => { try { (window as any).gtag?.('event', e, p); } catch {} };
 
-    function itemRow(it = { d: '', q: '1', p: '' }) {
+    let saved: Saved = loadSaved();
+    let doc: QuoteDoc;
+    let exampleMode = false;
+    let started = false;
+
+    // ------------------------------------------------------------ selects
+    (f('country') as unknown as HTMLSelectElement).innerHTML = Object.entries(COUNTRIES).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join('');
+    (f('currency') as unknown as HTMLSelectElement).innerHTML = CURRENCIES.map((c) => `<option>${c}</option>`).join('');
+
+    const rateOptions = (country: string) => {
+      const p = taxProfile(preset(country).taxProfileId);
+      return p.rates.map((r) => ({ value: String(r.value), code: r.code ?? '', label: r.parts ? r.label : `${r.value}%` }));
+    };
+
+    // ------------------------------------------------------------ items & charges
+    const itemsEl = $('qm-items');
+    const chargesEl = $('qm-charges');
+
+    function itemRow(it: QuoteDoc['items'][number], i: number) {
+      const opts = rateOptions(doc.country);
+      const custom = taxProfile(preset(doc.country).taxProfileId).customRateAllowed || !opts.length;
+      const selected = opts.find((o) => o.value === String(it.rate) && (o.code || '') === (it.code || ''));
+      const rateSel = opts.length
+        ? `<select data-k="rate" aria-label="Tax rate">${opts.map((o) => `<option value="${o.value}|${o.code}" ${selected === o ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}${custom ? `<option value="custom" ${!selected ? 'selected' : ''}>Other %</option>` : ''}</select>`
+        : '';
+      const customInput = custom && (!selected || !opts.length) ? `<input data-k="rateCustom" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.rate)}" aria-label="Tax %" />` : '';
+      const hsn = doc.country === 'in' ? `<label class="qm-h">HSN/SAC<input data-k="hsn" value="${esc(it.hsn || '')}" /></label>` : '';
       const row = document.createElement('div');
       row.className = 'qm-item';
-      row.innerHTML = `<label class="qm-d">Description<input data-k="d" value="${esc(it.d)}" placeholder="e.g. Supply and fit 20A circuit" /></label>
+      row.dataset.i = String(i);
+      row.innerHTML = `<label class="qm-d">Description<input data-k="d" value="${esc(it.d)}" placeholder="e.g. Supply and fit 20A circuit" list="qm-items-list" /></label>
         <label class="qm-q">Qty<input data-k="q" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.q)}" /></label>
+        <label class="qm-u">Unit<input data-k="unit" value="${esc(it.unit || '')}" placeholder="pcs" /></label>
         <label class="qm-p">Unit price<input data-k="p" type="number" min="0" step="any" inputmode="decimal" value="${esc(it.p)}" /></label>
+        <label class="qm-r">Tax<span class="qm-inline">${rateSel}${customInput}</span></label>
+        ${hsn}
         <button type="button" class="qm-del" aria-label="Remove item">×</button>`;
-      row.querySelector('.qm-del')!.addEventListener('click', () => { row.remove(); if (!itemsEl.children.length) itemsEl.append(itemRow()); update(); });
       return row;
     }
-    const items = () => [...itemsEl.querySelectorAll('.qm-item')].map((r) => {
-      const g = (k: string) => (r.querySelector(`[data-k="${k}"]`) as HTMLInputElement).value;
-      return { d: g('d'), q: g('q'), p: g('p') };
-    });
 
-    function setCountry(code: string, keepTitle = false) {
-      const c = COUNTRIES[code] || COUNTRIES.global;
-      if (!keepTitle) f('docTitle').value = c.term;
-      f('currency').value = c.currency;
-      (document.getElementById('qm-id-label')!).textContent = c.idLabel;
-      const sel = f('taxMode') as unknown as HTMLSelectElement;
-      sel.innerHTML = c.modes.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-      document.getElementById('qm-mode-wrap')!.hidden = c.modes.length < 2;
-      const h = document.getElementById('qm-rate-hint')!;
-      h.innerHTML = esc(c.hint) + (c.link ? ` <a href="${c.link}" target="_blank" rel="noopener">${esc(c.linkText!)}</a>` : '');
-      modeChanged();
-    }
-    function modeChanged() {
-      const m = f('taxMode').value.split(':');
-      const two = m[0] === 'double';
-      document.getElementById('qm-rate2-wrap')!.hidden = !two;
-      (f('rate1').closest('label') as HTMLElement).hidden = m[0] === 'none';
-      document.getElementById('qm-rate1-label')!.textContent = m[0] === 'split' ? 'GST rate (%)' : `${m[1] || 'Tax'} rate (%)`;
-      if (two) document.getElementById('qm-rate2-label')!.textContent = `${m[2]} rate (%)`;
+    function chargeRow(ch: QuoteDoc['charges'][number], i: number) {
+      const row = document.createElement('div');
+      row.className = 'qm-charge';
+      row.dataset.i = String(i);
+      row.innerHTML = `<input data-k="label" value="${esc(ch.label)}" placeholder="Transport" aria-label="Charge" />
+        <input data-k="amount" type="number" min="0" step="any" inputmode="decimal" value="${esc(ch.amount)}" aria-label="Amount" />
+        <label class="qm-check"><input data-k="taxable" type="checkbox" ${ch.taxable ? 'checked' : ''} /> taxed</label>
+        <button type="button" class="qm-del" aria-label="Remove charge">×</button>`;
+      return row;
     }
 
-    function compute() {
-      const its = items().map((i) => ({ ...i, amount: num(i.q) * num(i.p) }));
-      const subtotal = its.reduce((a, i) => a + i.amount, 0);
-      const dv = num(f('discount').value);
-      const discount = Math.min(subtotal, f('discountType').value === 'pct' ? subtotal * dv / 100 : dv);
-      const base = subtotal - discount;
-      const m = f('taxMode').value.split(':');
-      const r1 = num(f('rate1').value) / 100, r2 = num(f('rate2').value) / 100;
-      const inclusive = f('inclusive').checked;
-      let lines: { name: string; rate: number }[] = [];
-      if (m[0] === 'single') lines = [{ name: m[1], rate: r1 }];
-      else if (m[0] === 'split') lines = [{ name: m[1], rate: r1 / 2 }, { name: m[2], rate: r1 / 2 }];
-      else if (m[0] === 'double') lines = [{ name: m[1], rate: r1 }, { name: m[2], rate: r2 }];
-      const rTot = lines.reduce((a, l) => a + l.rate, 0);
-      const net = inclusive ? base / (1 + rTot) : base;
-      const taxes = lines.filter((l) => l.rate > 0).map((l) => ({ ...l, amount: net * l.rate }));
-      const total = net + taxes.reduce((a, t) => a + t.amount, 0);
-      return { its, subtotal, discount, net, taxes, total, inclusive };
+    function drawRows() {
+      itemsEl.innerHTML = '';
+      doc.items.forEach((it, i) => itemsEl.append(itemRow(it, i)));
+      chargesEl.innerHTML = '';
+      doc.charges.forEach((ch, i) => chargesEl.append(chargeRow(ch, i)));
     }
 
-    function fmtDate(v: string, locale: string) {
-      if (!v) return '';
-      const d = new Date(v + 'T00:00:00');
-      return isNaN(+d) ? v : d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    function readRows() {
+      doc.items = [...itemsEl.querySelectorAll<HTMLElement>('.qm-item')].map((r) => {
+        const g = (k: string) => (r.querySelector(`[data-k="${k}"]`) as HTMLInputElement | null)?.value ?? '';
+        const sel = g('rate');
+        const [rate, code] = sel && sel !== 'custom' ? sel.split('|') : [g('rateCustom') || '0', ''];
+        return { d: g('d'), q: g('q'), unit: g('unit'), p: g('p'), rate, code: code || undefined, hsn: g('hsn') };
+      });
+      doc.charges = [...chargesEl.querySelectorAll<HTMLElement>('.qm-charge')].map((r) => ({
+        label: (r.querySelector('[data-k="label"]') as HTMLInputElement).value,
+        amount: (r.querySelector('[data-k="amount"]') as HTMLInputElement).value,
+        taxable: (r.querySelector('[data-k="taxable"]') as HTMLInputElement).checked,
+      }));
     }
 
+    // ------------------------------------------------------------ form <-> doc
+    const FIELDS = ['country', 'docTitle', 'number', 'currency', 'date', 'validUntil', 'paper', 'template', 'bizName', 'bizAddress', 'bizContact',
+      'bizTaxId', 'clientName', 'clientAddress', 'clientTaxId', 'discount', 'discountType', 'bank', 'upi', 'notes'] as const;
+
+    function fill() {
+      for (const k of FIELDS) f(k).value = String((doc as any)[k] ?? '');
+      f('inclusive').checked = doc.inclusive;
+      f('roundTotal').checked = doc.roundTotal;
+      f('otherRegion').checked = !doc.sameRegion;
+      const logo = $<HTMLImageElement>('qm-logo-img');
+      logo.hidden = !doc.logo; if (doc.logo) logo.src = doc.logo;
+      $('qm-logo-rm').hidden = !doc.logo;
+      countryChrome();
+      drawRows();
+      document.querySelectorAll<HTMLButtonElement>('.qm-seg button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.kind === doc.kind)));
+    }
+
+    function read() {
+      for (const k of FIELDS) (doc as any)[k] = f(k).value;
+      doc.inclusive = f('inclusive').checked;
+      doc.roundTotal = f('roundTotal').checked;
+      doc.sameRegion = !f('otherRegion').checked;
+      readRows();
+    }
+
+    function countryChrome() {
+      const c = preset(doc.country);
+      const p = taxProfile(c.taxProfileId);
+      $('qm-id-label').textContent = c.idLabel;
+      $('qm-cid-label').textContent = `Client ${c.idLabel} (optional)`;
+      $('qm-igst-wrap').hidden = doc.country !== 'in';
+      $('qm-upi-wrap').hidden = doc.country !== 'in';
+      $('qm-until-label').textContent = doc.kind === 'INVOICE' ? 'Due date' : 'Valid until';
+      $('qm-rate-hint').innerHTML = esc(c.hint) + (c.link ? ` <a href="${c.link}" target="_blank" rel="noopener">${esc(c.linkText!)}</a>` : '');
+      void p;
+    }
+
+    function setCountry(code: string) {
+      const c = preset(code);
+      const p = taxProfile(c.taxProfileId);
+      doc.country = code;
+      doc.currency = c.currency;
+      doc.paper = c.paper;
+      if (doc.kind === 'QUOTE') doc.docTitle = c.term;
+      doc.inclusive = p.pricesIncludeTaxDefault;
+      doc.roundTotal = p.roundTotalDefault;
+      const valid = new Set(p.rates.map((r) => String(r.value)));
+      doc.items = doc.items.map((it) => (valid.has(String(it.rate)) || p.customRateAllowed ? it : { ...it, rate: String(p.defaultRate ?? 0), code: undefined }));
+      fill();
+    }
+
+    // ------------------------------------------------------------ preview
     function render() {
-      const code = f('country').value;
-      const c = COUNTRIES[code] || COUNTRIES.global;
-      let money: Intl.NumberFormat;
-      try { money = new Intl.NumberFormat(c.locale, { style: 'currency', currency: f('currency').value }); }
-      catch { money = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD' }); }
-      const r = compute();
+      const c = preset(doc.country);
+      const prof = taxProfile(c.taxProfileId);
+      const fmt = money(doc.currency, c.locale);
+      const t = totals(doc);
       const nl = (s: string) => esc(s).replace(/\n/g, '<br>');
-      const pct = (x: number) => `${+(x * 100).toFixed(3)}%`;
-      const rows = r.its.filter((i) => i.d || i.amount).map((i) => `<tr><td>${esc(i.d) || '&nbsp;'}</td><td class="n">${esc(i.q)}</td><td class="n">${i.p ? money.format(num(i.p)) : ''}</td><td class="n">${money.format(i.amount)}</td></tr>`).join('')
-        || '<tr><td colspan="4" class="qm-empty">Add your first item on the left</td></tr>';
-      const title = f('docTitle').value || c.term;
-      doc.innerHTML = `
+      const date = (v: string) => { const d = new Date(v + 'T00:00:00'); return isNaN(+d) ? v : d.toLocaleDateString(c.locale, { day: 'numeric', month: 'short', year: 'numeric' }); };
+      const showHsn = doc.country === 'in' && doc.items.some((i) => (i.hsn || '').trim());
+      const rows = doc.items.map((it, i) => (it.d || num(it.p)) ? `<tr><td>${esc(it.d) || '&nbsp;'}</td>${showHsn ? `<td>${esc(it.hsn || '')}</td>` : ''}<td class="n">${esc(it.q)} ${esc(it.unit || '')}</td><td class="n">${it.p ? fmt(toMinor(it.p, doc.currency)) : ''}</td><td class="n">${fmt(t.lineAmounts[i] ?? 0)}</td></tr>` : '').join('')
+        || `<tr><td colspan="${showHsn ? 5 : 4}" class="qm-empty">Add your first item on the left</td></tr>`;
+      const sum: string[] = [`<tr><td>Subtotal</td><td class="n">${fmt(t.subtotal)}</td></tr>`];
+      if (t.discount) sum.push(`<tr><td>Discount</td><td class="n">−${fmt(t.discount)}</td></tr>`);
+      if (t.taxBreakdown.length && (t.discount || doc.inclusive || doc.charges.length)) sum.push(`<tr><td>${doc.inclusive ? 'Amount before tax' : 'Taxable amount'}</td><td class="n">${fmt(t.taxableTotal)}</td></tr>`);
+      for (const r of t.taxBreakdown) sum.push(`<tr><td>${esc(r.key)} ${r.rate}%${doc.inclusive ? ' (incl.)' : ''}</td><td class="n">${fmt(r.amount)}</td></tr>`);
+      for (const ch of doc.charges) if (!ch.taxable && toMinor(ch.amount, doc.currency)) sum.push(`<tr><td>${esc(ch.label || 'Other charges')}</td><td class="n">${fmt(toMinor(ch.amount, doc.currency))}</td></tr>`);
+      if (t.roundOff) sum.push(`<tr><td>Round off</td><td class="n">${fmt(t.roundOff)}</td></tr>`);
+      sum.push(`<tr class="qm-total"><td>Total</td><td class="n">${fmt(t.grandTotal)}</td></tr>`);
+      const title = doc.docTitle || DOC_KINDS.find((k) => k.id === doc.kind)!.label;
+      $('qm-doc').className = `qm-doc ${doc.template === 'classic' ? 'qm-classic' : ''}`;
+      $('qm-doc').innerHTML = `
         <header class="qm-dh">
-          <div><div class="qm-biz">${esc(f('bizName').value) || 'Your business name'}</div>
-            <div class="qm-sm">${nl(f('bizAddress').value)}${f('bizContact').value ? '<br>' + esc(f('bizContact').value) : ''}${f('bizTaxId').value ? `<br>${esc(c.idLabel)}: ${esc(f('bizTaxId').value)}` : ''}</div></div>
+          <div class="qm-bizblock">${doc.logo ? `<img class="qm-doclogo" src="${doc.logo}" alt="">` : ''}<div><div class="qm-biz">${esc(doc.bizName) || 'Your business name'}</div>
+            <div class="qm-sm">${nl(doc.bizAddress)}${doc.bizContact ? '<br>' + esc(doc.bizContact) : ''}${doc.bizTaxId ? `<br>${esc(c.idLabel)}: ${esc(doc.bizTaxId)}` : ''}</div></div></div>
           <div class="qm-tr"><div class="qm-title">${esc(title.toUpperCase())}</div>
-            <div class="qm-sm">${f('number').value ? `No. ${esc(f('number').value)}<br>` : ''}${f('date').value ? `Date: ${fmtDate(f('date').value, c.locale)}<br>` : ''}${f('validUntil').value ? `Valid until: ${fmtDate(f('validUntil').value, c.locale)}` : ''}</div></div>
+            <div class="qm-sm">${doc.number ? `No. ${esc(doc.number)}<br>` : ''}${doc.date ? `Date: ${date(doc.date)}<br>` : ''}${doc.validUntil ? `${doc.kind === 'INVOICE' ? 'Due' : 'Valid until'}: ${date(doc.validUntil)}` : ''}</div></div>
         </header>
-        <div class="qm-to"><div class="qm-lbl">Prepared for</div><strong>${esc(f('clientName').value) || 'Client name'}</strong><div class="qm-sm">${nl(f('clientAddress').value)}</div></div>
-        <table class="qm-t"><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
-        <table class="qm-sum">
-          <tr><td>Subtotal</td><td class="n">${money.format(r.subtotal)}</td></tr>
-          ${r.discount ? `<tr><td>Discount${f('discountType').value === 'pct' ? ` (${esc(f('discount').value)}%)` : ''}</td><td class="n">−${money.format(r.discount)}</td></tr>` : ''}
-          ${r.taxes.length && (r.discount || r.inclusive) ? `<tr><td>${r.inclusive ? 'Amount before tax' : 'Taxable amount'}</td><td class="n">${money.format(r.net)}</td></tr>` : ''}
-          ${r.taxes.map((t) => `<tr><td>${esc(t.name)} ${pct(t.rate)}${r.inclusive ? ' (included)' : ''}</td><td class="n">${money.format(t.amount)}</td></tr>`).join('')}
-          <tr class="qm-total"><td>Total</td><td class="n">${money.format(r.total)}</td></tr>
-        </table>
-        ${f('notes').value ? `<div class="qm-notes"><div class="qm-lbl">Notes and terms</div>${nl(f('notes').value)}</div>` : ''}
+        <div class="qm-to"><div class="qm-lbl">${doc.kind === 'QUOTE' ? 'Prepared for' : 'Bill to'}</div><strong>${esc(doc.clientName) || 'Client name'}</strong><div class="qm-sm">${nl(doc.clientAddress)}${doc.clientTaxId ? `<br>${esc(c.idLabel)}: ${esc(doc.clientTaxId)}` : ''}</div></div>
+        <table class="qm-t"><thead><tr><th>Description</th>${showHsn ? '<th>HSN/SAC</th>' : ''}<th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="qm-sum">${sum.join('')}</table>
+        <p class="qm-words">${esc(amountInWords(t.grandTotal, doc.currency))}</p>
+        ${doc.bank || (doc.upi && doc.country === 'in') ? `<div class="qm-notes"><div class="qm-lbl">Payment details</div>${nl(doc.bank)}${doc.upi && doc.country === 'in' ? `${doc.bank ? '<br>' : ''}UPI: ${esc(doc.upi)} <span class="qm-sm">(QR code on the PDF)</span>` : ''}</div>` : ''}
+        ${doc.notes ? `<div class="qm-notes"><div class="qm-lbl">Notes and terms</div>${nl(doc.notes)}</div>` : ''}
         <footer class="qm-foot">Made with Quotation Maker Pro · quotationmaker.pro</footer>`;
+      void prof; void taxWord;
     }
 
-    // An example opened from an article (#q=<base64url JSON>) is shown but never saved over the visitor's own details.
-    let exampleMode = false;
-    function readExample(): any {
+    // ------------------------------------------------------------ saved documents
+    function persist() {
+      if (exampleMode) return;
+      doc.updatedAt = Date.now();
+      saved.docs = [doc, ...saved.docs.filter((d) => d.id !== doc.id)];
+      saved.current = doc.id;
+      saved.profile = pickProfile(doc);
+      save(saved);
+      drawDocList();
+    }
+
+    function drawDocList() {
+      const sel = $<HTMLSelectElement>('qm-docs');
+      const list = saved.docs.length ? saved.docs : [doc];
+      sel.innerHTML = list.map((d) => `<option value="${d.id}" ${d.id === doc.id ? 'selected' : ''}>${esc([d.number, d.clientName || 'No client'].filter(Boolean).join(' · '))}</option>`).join('');
+      $('qm-del').hidden = saved.docs.length < 2;
+      $('qm-dup').textContent = doc.kind === 'INVOICE' ? 'Duplicate' : 'Duplicate as invoice';
+      // reuse past clients and items
+      const clients = [...new Set(saved.docs.map((d) => d.clientName).filter(Boolean))];
+      $('qm-clients').innerHTML = clients.map((n) => `<option value="${esc(n)}">`).join('');
+      const items = [...new Set(saved.docs.flatMap((d) => d.items.map((i) => i.d)).filter(Boolean))];
+      let dl = document.getElementById('qm-items-list');
+      if (!dl) { dl = document.createElement('datalist'); dl.id = 'qm-items-list'; document.body.append(dl); }
+      dl.innerHTML = items.map((n) => `<option value="${esc(n)}">`).join('');
+    }
+
+    function newDoc(kind: DocKind, from?: QuoteDoc) {
+      const base = blankDoc(saved.profile.country || doc?.country || guessCountry(), kind);
+      const d: QuoteDoc = from
+        ? { ...from, id: base.id, kind, docTitle: kind === 'QUOTE' ? from.docTitle : base.docTitle, number: '', date: base.date, validUntil: kind === 'INVOICE' ? new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10) : base.validUntil }
+        : { ...base, ...saved.profile, id: base.id, kind, docTitle: base.docTitle };
+      d.number = nextNumber(saved.docs, kind);
+      doc = d;
+      fill(); render(); persist();
+    }
+
+    function update() {
+      read(); render(); persist();
+      if (!started) { started = true; track('quote_tool_start', { country: doc.country }); }
+    }
+
+    // ------------------------------------------------------------ examples linked from articles
+    function readExample(): QuoteDoc | null {
       const m = location.hash.match(/^#q=([A-Za-z0-9_-]+)/);
       if (!m) return null;
-      try {
-        const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
-        return JSON.parse(decodeURIComponent(escape(atob(b64))));
-      } catch { return null; }
+      try { return fromV1(JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))))); } catch { return null; }
     }
-    function save() {
-      if (exampleMode) return;
-      const data: Record<string, unknown> = { items: items() };
-      for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-        if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
-      }
-      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
-    }
-    function update() {
-      render(); save();
-      if (!started) { started = true; track('quote_tool_start', { country: f('country').value }); }
+    /** Article examples use the v1 field names (rate1, taxMode, items without rate). */
+    function fromV1(o: any): QuoteDoc {
+      const d = { ...blankDoc(o.country || 'global'), ...o } as QuoteDoc & Record<string, any>;
+      const mode = String(o.taxMode || '');
+      const rate = String(mode.startsWith('double') ? num(o.rate1) + num(o.rate2) : num(o.rate1));
+      d.items = (o.items || []).map((i: any) => ({ d: i.d || '', q: String(i.q ?? '1'), p: String(i.p ?? ''), rate: i.rate ?? rate, unit: i.unit, hsn: i.hsn }));
+      if (mode === 'single:IGST') d.sameRegion = false;
+      if (mode === 'none') d.items = d.items.map((i) => ({ ...i, rate: '0' }));
+      d.charges = o.charges || [];
+      d.kind = o.kind || 'QUOTE';
+      return d;
     }
 
-    function guessCountry() {
-      const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
-      if (/^Asia\/(Kolkata|Calcutta)/.test(tz)) return 'in';
-      if (tz === 'Asia/Dubai') return 'ae';
-      if (tz === 'Europe/London') return 'gb';
-      if (tz.startsWith('Australia/')) return 'au';
-      if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal)/.test(tz)) return 'ca';
-      if (tz.startsWith('America/')) return 'us';
-      return 'global';
-    }
-
-    function load() {
-      let d: any = null;
-      const ex = readExample();
-      if (ex) { exampleMode = true; d = ex; document.getElementById('qm-example')!.hidden = false; }
-      else { try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {} }
-      const country = d?.country || guessCountry();
-      f('country').value = country;
-      setCountry(country);
-      const today = new Date();
-      if (d) {
-        for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-          if (!el.name || !(el.name in d)) continue;
-          if (el.type === 'checkbox') el.checked = !!d[el.name]; else el.value = d[el.name];
-        }
-        modeChanged();
-      } else {
-        f('date').value = iso(today);
-        f('validUntil').value = iso(new Date(+today + 30 * 864e5));
-        f('notes').value = '50% deposit to book the work, balance on completion.';
-      }
-      itemsEl.innerHTML = '';
-      (d?.items?.length ? d.items : [{ d: '', q: '1', p: '' }]).forEach((it: any) => itemsEl.append(itemRow(it)));
-      render();
-    }
+    // ------------------------------------------------------------ boot
+    const ex = readExample();
+    if (ex) { exampleMode = true; doc = ex; $('qm-example').hidden = false; }
+    else doc = saved.docs.find((d) => d.id === saved.current) ?? saved.docs[0] ?? (() => { const b = blankDoc(guessCountry()); b.number = nextNumber([], 'QUOTE'); return b; })();
+    fill(); render(); drawDocList();
 
     form.addEventListener('input', (e) => {
       const t = e.target as HTMLInputElement;
-      if (t.name === 'country') setCountry(t.value);
-      if (t.name === 'taxMode') modeChanged();
+      if (t.name === 'country') { read(); setCountry(t.value); }
+      update();
+      if (t.dataset.k === 'rate' && t.value === 'custom') { drawRows(); }
+    });
+    form.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset.k === 'rate') { read(); drawRows(); update(); } });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('.qm-del') as HTMLElement | null;
+      if (!b) return;
+      b.parentElement!.remove();
+      if (!itemsEl.children.length) { read(); doc.items = [{ d: '', q: '1', p: '', rate: String(taxProfile(preset(doc.country).taxProfileId).defaultRate ?? 0) }]; drawRows(); }
       update();
     });
-    form.addEventListener('submit', (e) => e.preventDefault());
-    document.getElementById('qm-add')!.addEventListener('click', () => {
-      const row = itemRow(); itemsEl.append(row); (row.querySelector('input') as HTMLInputElement).focus(); update();
+    $('qm-add').addEventListener('click', () => {
+      read();
+      const last = doc.items[doc.items.length - 1];
+      doc.items.push({ d: '', q: '1', p: '', rate: last?.rate ?? '0', code: last?.code });
+      drawRows();
+      (itemsEl.lastElementChild?.querySelector('input') as HTMLInputElement | null)?.focus();
+      update();
     });
-    document.getElementById('qm-pdf')!.addEventListener('click', () => {
-      track('quote_tool_pdf', { country: f('country').value, items: String(items().length) });
-      const old = document.title;
-      const name = [f('docTitle').value || 'Quote', f('number').value, f('clientName').value].filter(Boolean).join(' ');
-      document.title = name;
-      window.print();
-      setTimeout(() => { document.title = old; }, 1000);
+    $('qm-add-charge').addEventListener('click', () => { read(); doc.charges.push({ label: 'Transport', amount: '', taxable: doc.country === 'in' }); drawRows(); update(); });
+    document.querySelectorAll<HTMLButtonElement>('.qm-seg button').forEach((b) => b.addEventListener('click', () => {
+      read();
+      if (doc.kind === b.dataset.kind) return;
+      exampleMode = false;
+      newDoc(b.dataset.kind as DocKind, doc);
+    }));
+    $('qm-new').addEventListener('click', () => { exampleMode = false; newDoc(doc.kind); });
+    $('qm-dup').addEventListener('click', () => { read(); exampleMode = false; newDoc('INVOICE', doc); });
+    $('qm-del').addEventListener('click', () => {
+      if (!confirm('Delete this document from this browser?')) return;
+      saved.docs = saved.docs.filter((d) => d.id !== doc.id);
+      doc = saved.docs[0];
+      save(saved); fill(); render(); drawDocList();
     });
-    document.getElementById('qm-clear')!.addEventListener('click', () => {
-      if (!confirm('Clear the form and the details saved on this device?')) return;
-      try { localStorage.removeItem(KEY); } catch {}
-      form.reset(); load();
+    $<HTMLSelectElement>('qm-docs').addEventListener('change', (e) => {
+      const d = saved.docs.find((x) => x.id === (e.target as HTMLSelectElement).value);
+      if (d) { exampleMode = false; doc = d; saved.current = d.id; save(saved); fill(); render(); drawDocList(); }
     });
-    load();
-    // /tools/quote-maker/?example=in/some-guide loads /examples/in/some-guide.json (linked from articles)
-    const exParam = new URLSearchParams(location.search).get('example');
-    if (exParam && /^[a-z]{2,6}\/[a-z0-9-]+$/.test(exParam) && !location.hash) {
-      fetch(`/examples/${exParam}.json`).then((r) => (r.ok ? r.json() : null)).then((ex) => {
-        if (!ex) return;
-        delete ex.alt;
-        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(ex)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        history.replaceState(null, '', `${location.pathname}#q=${b64}`);
-        form.reset(); load();
-      }).catch(() => {});
+    $<HTMLInputElement>('qm-logo').addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      doc.logo = await shrink(file, 240);
+      fill(); update();
+    });
+    $('qm-logo-rm').addEventListener('click', () => { doc.logo = undefined; fill(); update(); });
+
+    /** Logo kept small (fits localStorage, crisp at 48pt). */
+    function shrink(file: File, max: number): Promise<string> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, max / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+          const ctx = cv.getContext('2d')!;
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL('image/jpeg', 0.9));
+          URL.revokeObjectURL(img.src);
+        };
+        img.onerror = reject;
+        img.src = URL.createObjectURL(file);
+      });
     }
 
-    // ---------- email me this PDF (shown only when the server side is configured) ----------
-    const mail = document.getElementById('qm-mail')!;
-    const status = document.getElementById('qm-mail-status')!;
-    let siteKey = '', widget: string | undefined;
+    // ------------------------------------------------------------ PDF / share / email
+    const status = $('qm-status');
+    async function makePdf() {
+      read();
+      const { buildPdf, fileName } = await import('../../../lib/quote/pdf');
+      const pdf = await buildPdf(doc, totals(doc));
+      return { pdf, name: fileName(doc) };
+    }
+
+    $('qm-pdf').addEventListener('click', async () => {
+      status.textContent = 'Making your PDF…';
+      try {
+        const { pdf, name } = await makePdf();
+        pdf.save(name);
+        status.textContent = '';
+        track('quote_tool_pdf', { country: doc.country, kind: doc.kind, items: String(doc.items.length) });
+        const mail = $('qm-mail');
+        if (!mail.hidden) mail.classList.add('qm-flash');
+      } catch (err) {
+        status.textContent = 'Could not make the PDF. Try again, or use a different browser.';
+        console.error(err);
+      }
+    });
+
+    $('qm-share').addEventListener('click', async () => {
+      status.textContent = 'Preparing…';
+      try {
+        const { pdf, name } = await makePdf();
+        const file = new File([pdf.output('blob')], name, { type: 'application/pdf' });
+        const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
+        if (nav.share && nav.canShare?.({ files: [file] })) {
+          await nav.share({ files: [file], title: name });
+          status.textContent = '';
+        } else {
+          pdf.save(name);
+          const c = preset(doc.country);
+          const msg = `${doc.docTitle} ${doc.number} for ${doc.clientName || 'you'}: ${money(doc.currency, c.locale)(totals(doc).grandTotal)}. PDF attached.`;
+          status.innerHTML = `PDF downloaded. <a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Open WhatsApp</a> and attach it.`;
+        }
+        track('quote_tool_share', { country: doc.country });
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') status.textContent = 'Sharing failed. Use Download PDF instead.';
+        else status.textContent = '';
+      }
+    });
+
+    // Email me this PDF (shown only when the server side is configured)
+    const mail = $('qm-mail');
+    const mailStatus = $('qm-mail-status');
+    let widget: string | undefined;
     fetch('/api/quote-email', { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null)).then((c) => {
         if (!c || !c.enabled) return;
-        siteKey = c.siteKey; mail.hidden = false;
+        mail.hidden = false;
         const s = document.createElement('script');
         s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
-        s.onload = () => { widget = (window as any).turnstile?.render('#qm-turnstile', { sitekey: siteKey, size: 'flexible' }); };
+        s.onload = () => { widget = (window as any).turnstile?.render('#qm-turnstile', { sitekey: c.siteKey, size: 'flexible' }); };
         document.head.appendChild(s);
       }).catch(() => {});
-    document.getElementById('qm-pdf')!.addEventListener('click', () => {
-      if (mail.hidden) return;
-      setTimeout(() => { mail.classList.add('qm-flash'); mail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 1200);
-    });
 
-    async function makePdf(): Promise<string> {
-      const [{ jsPDF }, h2c] = await Promise.all([import('jspdf'), import('html2canvas')]);
-      // render a desktop-width copy so the PDF looks the same from a phone
-      const holder = document.createElement('div');
-      holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;';
-      const clone = doc.cloneNode(true) as HTMLElement;
-      clone.style.cssText = 'box-shadow:none;border:0;border-radius:0;width:794px;padding:40px;';
-      holder.appendChild(clone); document.body.appendChild(holder);
-      try {
-        const canvas = await h2c.default(clone, { scale: 2, backgroundColor: '#ffffff', logging: false });
-        const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-        const W = 210, H = 297, imgH = (canvas.height * W) / canvas.width;
-        const pageCanvasH = Math.floor((canvas.width * H) / W);
-        for (let y = 0, page = 0; y < canvas.height; y += pageCanvasH, page++) {
-          const c = document.createElement('canvas');
-          c.width = canvas.width; c.height = Math.min(pageCanvasH, canvas.height - y);
-          c.getContext('2d')!.drawImage(canvas, 0, y, c.width, c.height, 0, 0, c.width, c.height);
-          if (page) pdf.addPage();
-          pdf.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, (c.height * W) / c.width);
-        }
-        void imgH;
-        return pdf.output('datauristring').split(',')[1];
-      } finally { holder.remove(); }
-    }
-
-    document.getElementById('qm-mail-form')!.addEventListener('submit', async (e) => {
+    $('qm-mail-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('qm-mail-send') as HTMLButtonElement;
-      const email = (document.getElementById('qm-mail-email') as HTMLInputElement).value.trim();
-      const launch = (document.getElementById('qm-mail-launch') as HTMLInputElement).checked;
+      const btn = $<HTMLButtonElement>('qm-mail-send');
+      const email = $<HTMLInputElement>('qm-mail-email').value.trim();
+      const launch = $<HTMLInputElement>('qm-mail-launch').checked;
       const token = (window as any).turnstile?.getResponse(widget) || '';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please check the email address.'; return; }
-      if (!token) { status.textContent = 'Please wait for the robot check to finish, then try again.'; return; }
-      btn.disabled = true; status.textContent = 'Making your PDF…';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mailStatus.textContent = 'Please check the email address.'; return; }
+      if (!token) { mailStatus.textContent = 'Please wait for the robot check to finish, then try again.'; return; }
+      btn.disabled = true; mailStatus.textContent = 'Making your PDF…';
       try {
-        const pdf = await makePdf();
-        status.textContent = 'Sending…';
-        const name = [f('docTitle').value || 'Quote', f('number').value, f('clientName').value].filter(Boolean).join(' ');
+        const { pdf, name } = await makePdf();
+        mailStatus.textContent = 'Sending…';
         const r = await fetch('/api/quote-email', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email, launch, token, filename: name, pdf, country: f('country').value }) });
+          body: JSON.stringify({ email, launch, token, filename: name.replace(/\.pdf$/, ''), pdf: pdf.output('datauristring').split(',')[1], country: doc.country }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error || 'Sending failed. Please download the PDF instead.');
-        status.textContent = `Sent to ${email}. Check your inbox (and spam folder) in a minute.`;
-        track('quote_tool_email', { country: f('country').value, launch: launch ? 'yes' : 'no' });
+        mailStatus.textContent = `Sent to ${email}. Check your inbox (and spam folder) in a minute.`;
+        track('quote_tool_email', { country: doc.country, launch: launch ? 'yes' : 'no' });
       } catch (err) {
-        status.textContent = (err as Error).message || 'Sending failed. Please download the PDF instead.';
+        mailStatus.textContent = (err as Error).message || 'Sending failed. Please download the PDF instead.';
       } finally {
         btn.disabled = false;
         try { (window as any).turnstile?.reset(widget); } catch {}
       }
     });
+
+    // /tools/quote-maker/?example=in/some-guide loads /examples/in/some-guide.json (linked from articles)
+    const exParam = new URLSearchParams(location.search).get('example');
+    if (exParam && /^[a-z]{2,6}\/[a-z0-9-]+$/.test(exParam) && !location.hash) {
+      fetch(`/examples/${exParam}.json`).then((r) => (r.ok ? r.json() : null)).then((o) => {
+        if (!o) return;
+        delete o.alt;
+        exampleMode = true; doc = fromV1(o); $('qm-example').hidden = false;
+        fill(); render();
+      }).catch(() => {});
+    }
   </script>
 
   <style is:global>
+    .qm-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .qm-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg-soft); }
+    .qm-seg button { border: 0; background: transparent; color: var(--fg); font: inherit; font-weight: 600; padding: .45rem .9rem; border-radius: 999px; cursor: pointer; min-height: 40px; }
+    .qm-seg button[aria-checked="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.12); color: var(--link); }
+    .qm-saved { display: flex; align-items: center; gap: .4rem; font-size: .875rem; font-weight: 600; }
+    .qm-saved select { font: inherit; font-weight: 400; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .45rem .5rem; min-height: 40px; max-width: 16rem; }
     .qm-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: start; }
     @media (min-width: 1024px) { .qm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .qm-side { position: sticky; top: 1rem; } }
     .qm-form { display: grid; gap: 1rem; min-width: 0; }
     .qm-fs { display: grid; gap: .75rem; margin: 0; min-width: 0; }
     .qm-fs legend { font-weight: 700; padding: 0 .25rem; }
     .qm-form label { display: grid; gap: .25rem; font-size: .875rem; font-weight: 600; min-width: 0; }
-    .qm-form input:not([type=checkbox]), .qm-form select, .qm-form textarea { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; min-width: 0; box-sizing: border-box;
+    .qm-form input:not([type=checkbox]):not([type=file]), .qm-form select, .qm-form textarea { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; min-width: 0; box-sizing: border-box;
       border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .55rem .65rem; min-height: 44px; }
     .qm-row { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-    .qm-inline { display: flex; gap: .5rem; } .qm-inline input { flex: 1; } .qm-inline select { width: 6rem !important; flex: none; }
+    .qm-inline { display: flex; gap: .5rem; } .qm-inline > * { flex: 1; } .qm-inline select { min-width: 5.5rem; }
     .qm-check { display: flex !important; align-items: center; gap: .5rem; font-weight: 500 !important; }
     .qm-check input { width: 1.1rem; height: 1.1rem; }
-    .qm-hint { margin: 0; font-size: .85rem; color: var(--muted); }
+    .qm-hint { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 400; }
     .qm-items { display: grid; gap: .75rem; }
-    .qm-item { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr auto; align-items: end; padding-bottom: .75rem; border-bottom: 1px dashed var(--line); }
+    .qm-item { display: grid; gap: .5rem; grid-template-columns: 1fr .8fr 1.2fr auto; align-items: end; padding-bottom: .75rem; border-bottom: 1px dashed var(--line); }
     .qm-item .qm-d { grid-column: 1 / -1; }
+    .qm-item .qm-r, .qm-item .qm-h { grid-column: span 2; }
+    .qm-item .qm-del { grid-column: 4; grid-row: 2; }
+    .qm-charge { display: grid; gap: .5rem; grid-template-columns: 1.4fr 1fr auto auto; align-items: center; }
+    .qm-charge input:not([type=checkbox]) { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .55rem .65rem; min-height: 44px; min-width: 0; }
     .qm-del { min-height: 44px; min-width: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 8px; font-size: 1.25rem; cursor: pointer; }
     .qm-btn-ghost { min-height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: .5rem 1rem; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+    .qm-link { border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; }
+    .qm-logo { display: flex; align-items: center; gap: .75rem; }
+    .qm-logo img { width: 48px; height: 48px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .qm-file { position: relative; display: inline-flex !important; align-items: center; }
+    .qm-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
     .qm-mail { margin-top: 1rem; }
     .qm-example { margin-top: 1rem; padding: .75rem 1rem; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--link); }
     .qm-lab { display: grid; gap: .25rem; font-size: .875rem; font-weight: 600; }
@@ -467,16 +608,13 @@ const jsonLd = [
     .qm-mail .btn:disabled { opacity: .6; cursor: wait; }
     .qm-flash { animation: qmflash 1.6s ease-out 1; }
     @keyframes qmflash { 0% { box-shadow: 0 0 0 0 rgba(11,122,92,.55); } 100% { box-shadow: 0 0 0 14px rgba(11,122,92,0); } }
-    .qm-actions { display: flex; gap: .5rem; margin-bottom: .75rem; flex-wrap: wrap; }
+    .qm-actions { display: flex; gap: .5rem; margin-bottom: .5rem; flex-wrap: wrap; }
     .qm-actions .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body > header, body > footer, body > a, .consent, .qm-page > :not(.qm-grid), .qm-form, .qm-actions, .qm-mail { display: none !important; }
-      body, main, .qm-page { margin: 0 !important; padding: 0 !important; background: #fff !important; }
-      .qm-grid { display: block !important; margin: 0 !important; }
-      .qm-side { position: static !important; }
-      #qm-doc { border: 0; box-shadow: none; padding: 0; overflow: visible; border-radius: 0; }
-      .qm-t tr { break-inside: avoid; }
-    }
+    .qm-bizblock { display: flex; gap: 12px; align-items: flex-start; }
+    .qm-doclogo { width: 48px; height: 48px; object-fit: contain; }
+    .qm-words { margin: 10px 0 0; font-size: 12px; font-style: italic; color: #3e464f; }
+    .qm-classic { font-family: Georgia, 'Times New Roman', serif; }
+    .qm-classic .qm-dh { border-bottom: 2px solid #12161c; }
+    .qm-classic .qm-title { color: #12161c; }
   </style>
 </Base>
