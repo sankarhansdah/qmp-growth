@@ -113,9 +113,9 @@ To check your own state:
 1. Search "[your state] department of revenue contractors sales tax".
 2. Read the contractor or "repair, maintenance and installation" guidance on the .gov site.
 3. Work out whether your job is a repair, a new installation or a capital improvement, since states treat these differently.
-4. Ask a tax professional if the guidance is unclear. Many states add city or county rates on top.
+4. Ask a tax professional if the guidance is unclear. Local tax can apply on top of the state rate; the Texas publication above mentions it.
 
-Many states also have home-improvement contract rules. We did not verify any state's thresholds here, so check your state licensing board before relying on an estimate alone for a larger job.
+Your state may also have home-improvement contract rules. We did not verify any state's rules or thresholds here, so check your state licensing board before relying on an estimate alone for a larger job.
 
 ## Estimate, quote and invoice
 
@@ -145,7 +145,7 @@ The file is a CSV with formulas, so it works in any spreadsheet.
 - **Numbers (Mac):** open the file and edit the blank cells.
 - **Word or Google Docs:** copy the filled-in rows from the spreadsheet and paste them into a document as a table if you prefer that layout. The formulas will not travel with them, so finish the numbers first.
 
-Prefer a form to a spreadsheet? The [free quote maker](/tools/quote-maker/) builds the same document in your browser and downloads a PDF. More downloads are in the [templates library](/templates/).
+More downloads are in the [templates library](/templates/).
 
 ## Before you send: checklist
 
