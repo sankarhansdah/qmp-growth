@@ -1,0 +1,16 @@
+{
+  "alt": "Filled-in estimate for a bathroom vanity and faucet replacement: materials, 10% markup, 6 hours labor and a 7% example sales tax, total $820.69",
+  "country": "us", "docTitle": "Estimate", "number": "E-2031", "currency": "USD",
+  "bizName": "Your Home Repair Co.", "bizAddress": "Your address", "bizContact": "you@example.com",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Bathroom vanity cabinet", "q": "1", "p": "240" },
+    { "d": "Faucet", "q": "1", "p": "85" },
+    { "d": "Supply lines and fittings", "q": "2", "p": "12" },
+    { "d": "Caulk and sundries (allowance)", "q": "1", "p": "21" },
+    { "d": "Materials markup 10%", "q": "1", "p": "37" },
+    { "d": "Labor (hours)", "q": "6", "p": "60" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:Sales tax", "rate1": "7", "rate2": "", "inclusive": false,
+  "notes": "Example rate of 7% on materials and labor. 30% deposit to book ($246.21), balance on completion ($574.48). Estimate valid 30 days. Not a fixed price."
+}

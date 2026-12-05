@@ -1,8 +1,13 @@
 {
   "us/electrical-estimate-template": {
     "cluster": "Electrical estimate",
-    "links_out": ["/us/"],
-    "links_in": []
+    "links_out": ["/us/", "/us/free-estimate-template/"],
+    "links_in": ["/us/free-estimate-template/"]
+  },
+  "us/free-estimate-template": {
+    "cluster": "Estimate template",
+    "links_out": ["/us/", "/us/electrical-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": ["/us/electrical-estimate-template/"]
   },
   "au/quote-template-australia": {
     "cluster": "quote template au",
