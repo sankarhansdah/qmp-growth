@@ -111,7 +111,7 @@ For change orders, one sentence on the estimate is enough: changes to the scope 
 
 ## Estimate, quote and bid
 
-In everyday use, an **estimate** is your expected price, a **quote** is a firm price for defined work, and a **bid** is a price offered in competition for a job. People use the words loosely and whether a document is legally binding depends on your state and the wording, so don't assume the title decides it. Say what you mean on the page: "This price is valid until [date] for the scope described."
+In everyday use, an **estimate** is your expected price, a **quote** is a firm price for defined work, and a **bid** is a price offered in competition for a job. People use the words loosely and whether a document is legally binding depends on your state and the wording, so don't assume the title decides it. Say what you mean on the page: "This price is valid until [date] for the scope described." For a larger job that needs scope, a payment schedule and a signature line, see the [construction bid proposal template](/us/construction-bid-proposal-template/).
 
 ## Before you send: checklist
 

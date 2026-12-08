@@ -41,7 +41,7 @@ sources:
 
 **Download the free template: [free-estimate-template.csv](/templates/us/free-estimate-template.csv).** It opens in Excel, Google Sheets or Numbers, has no email gate, and the subtotal, tax, total, deposit and balance are formulas. Fill in the blank cells, save as PDF and send.
 
-A good estimate says who you are, what you will and will not do, what each part costs, how the tax was figured, how long the price holds and how the client accepts. Below: what goes on it, a filled-in example with the arithmetic, how sales tax works, and how to open the file. For a trade-specific version, see the [electrical estimate template](/us/electrical-estimate-template/). More US guides are in the [US guides hub](/us/).
+A good estimate says who you are, what you will and will not do, what each part costs, how the tax was figured, how long the price holds and how the client accepts. Below: what goes on it, a filled-in example with the arithmetic, how sales tax works, and how to open the file. For a trade-specific version, see the [electrical estimate template](/us/electrical-estimate-template/). For a bigger job with a payment schedule and acceptance line, use the [construction bid proposal template](/us/construction-bid-proposal-template/). More US guides are in the [US guides hub](/us/).
 
 ## What goes on an estimate
 
