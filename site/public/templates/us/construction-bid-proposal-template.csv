@@ -1,0 +1,47 @@
+Construction bid proposal,,,
+Contractor name / phone / email,,,
+License no. (if your state requires one) / insurance statement,,,
+Bid no. / date / valid until,,,
+Client name / site address,,,
+Scope of work (what you will do),,,
+Included,,,
+Excluded (what you will not do),,,
+Allowances (placeholder prices; actual cost may differ),,,
+Start date / estimated completion,,,
+Item,Qty,Unit cost,Line total
+MATERIALS,,,
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,=B16*C16
+,,,=B17*C17
+,,,=B18*C18
+Materials subtotal,,,=SUM(D13:D18)
+Markup % (enter a number such as 15),,,
+Materials with markup,,,=D19*(1+D20/100)
+LABOR (qty = hours; unit cost = hourly rate),,,
+,,,=B23*C23
+,,,=B24*C24
+Labor subtotal,,,=SUM(D23:D24)
+SUBCONTRACTORS AND OTHER COSTS,,,
+,,,=B27*C27
+,,,=B28*C28
+Subcontractors and other subtotal,,,=SUM(D27:D28)
+Subtotal,,,=D21+D25+D29
+Discount (amount in dollars),,,
+Subtotal after discount,,,=D30-D31
+Taxable amount (leave blank to tax the whole subtotal; otherwise type the taxable part),,,
+Sales tax rate % (check your state revenue department),,,
+Sales tax,,,"=ROUND(IF(D33="""",D32,D33)*D34/100,2)"
+Contract price,,,=D32+D35
+PAYMENT SCHEDULE,,,
+Deposit % (enter a number such as 25),,,
+Deposit due at signing,,,"=ROUND(D36*D38/100,2)"
+Progress payment % and milestone (enter a number such as 40),,,
+Progress payment,,,"=ROUND(D36*D40/100,2)"
+Final payment (balance due at completion),,,=D36-D39-D41
+Payments total (must equal contract price),,,=D39+D41+D42
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Warranty (what you cover and for how long),,,
+Accepted by (client signature / date),,,
+Made with Quotation Maker Pro,,,
