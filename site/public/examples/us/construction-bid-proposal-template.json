@@ -1,0 +1,20 @@
+{
+  "alt": "Filled-in construction bid for a bathroom remodel: materials with 15% markup, 60 hours labor, plumber subcontract, disposal and a 7% example sales tax, contract price $7,695.44",
+  "country": "us", "docTitle": "Bid Proposal", "number": "B-2031", "currency": "USD",
+  "bizName": "Your Remodeling Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your license no.",
+  "clientName": "Client name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Floor and shower wall tile (sq ft)", "q": "120", "p": "4.5" },
+    { "d": "Backer board, thinset, grout, waterproofing", "q": "1", "p": "310" },
+    { "d": "Vanity with top", "q": "1", "p": "450" },
+    { "d": "Toilet", "q": "1", "p": "220" },
+    { "d": "Shower valve and trim", "q": "1", "p": "260" },
+    { "d": "Fixture allowance (faucet, lighting)", "q": "1", "p": "300" },
+    { "d": "Materials markup 15%", "q": "1", "p": "312" },
+    { "d": "Labor (hours)", "q": "60", "p": "55" },
+    { "d": "Licensed plumber, subcontract", "q": "1", "p": "1150" },
+    { "d": "Demolition haul-away and dumpster", "q": "1", "p": "350" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:Sales tax", "rate1": "7", "rate2": "", "inclusive": false,
+  "notes": "Example rate of 7% on the whole subtotal. Payments: 25% deposit $1,923.86; 40% when tile is set $3,078.18; final $2,693.40 on completion. Payments total $7,695.44. Valid 30 days. Changes to scope priced and agreed in writing before work starts."
+}

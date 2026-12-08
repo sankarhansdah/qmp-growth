@@ -1,4 +1,9 @@
 {
+  "us/construction-bid-proposal-template": {
+    "cluster": "bid proposal",
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": []
+  },
   "us/electrical-estimate-template": {
     "cluster": "Electrical estimate",
     "links_out": ["/us/", "/us/free-estimate-template/"],
