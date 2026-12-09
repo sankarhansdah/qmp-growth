@@ -26,3 +26,9 @@ The new page's two sourced statements (IGST on inter-state supply; nature of sup
 1. The India "GST rates on CBIC" link inside the tool (cbic-gst.gov.in/gst-goods-services-rates.html) now lands on an ACES archive notice. Needs a working primary rate page; services.india.gov.in/service/detail/gst-rates works but isn't on the allowlist.
 2. Cloudflare still serves the managed robots.txt that blocks ChatGPT-User, Perplexity-User, Claude-User and Google-Agent (first flagged 2026-12-01). It blocks AI answers from citing the site.
 3. Backlinks: competitors win with 1-30 referring domains. A handful of directory listings at Play launch would put us level.
+
+## Agent updates (second commit)
+- `agents/01-keyword-research.md`: winnability now has a written rubric (3 = document/user-content hosts in the top 5, under 30 referring domains, or KD under 15; 1 = established software brands own the top 5 or KD 50+), and the evidence must be in `notes`. New step 3b: a trade sweep every run ("<trade> estimate/quote template", "<trade> quotation format" across 17 trades), adding every KD-under-20 one, one trade per page with its own worked example. Volume weight uses the row's own market data (India volumes for `in`). Market-specific tool pages are valid rows.
+- `agents/06-search-console-monitor.md`: URL inspection now covers new non-article pages (sitemap diff), and `/in/quotation-maker/` is tracked against its four India queries.
+- `data/semrush/keyword-snapshot-2026-12-09.csv` + README: today's India and US trade data with the SERP notes, so agents score from it.
+- unslop-ui pass on `/in/quotation-maker/` and `QuoteTool.astro`: nothing to cut (no em dashes, eyebrows, arrows, generic links or banned words).
