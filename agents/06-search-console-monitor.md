@@ -36,7 +36,13 @@ GA4 numbers as a lower bound and never compare them directly with Search Console
      (answer earlier, tighten intro). Note it in the refresh row's reason.
    - **Conversion** (GA4): per article, cta_click ÷ cta_view and template downloads ÷ views. Name the
      best and worst articles so the writer can copy what works.
-3. URL-inspect pages published in the last 14 days; list any not indexed and why.
+3. URL-inspect pages published in the last 14 days; list any not indexed and why. This includes
+   non-article pages (tool pages, hubs): diff `site/dist/sitemap-0.xml` or the live sitemap against
+   the URL list in your previous report and inspect every new URL. For a new page that is not
+   indexed 14+ days after merge, say so in the top actions.
+   Tracked pages and their target queries (report position, impressions and clicks each run):
+   - `/in/quotation-maker/`: online quotation maker, quotation maker online, free online quotation
+     maker, online quotation maker with gst (country: India). Added 2026-12-09.
 4. Check sitemap status; report errors.
 5. Write `queue/refresh.csv` rows: `market,slug,reason,queries,priority`.
 6. Write `reports/<date>-gsc.md` (plain-language summary + top 10 actions), with a short

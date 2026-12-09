@@ -8,10 +8,11 @@ Volume and keyword difficulty (KD) data exported from Semrush by Sankar. Use it 
 |---|---|
 | `keyword-map-2026-12-01.csv` | 321 keywords merged from three exports: Semrush keyword research, the Semrush keyword strategy for quotationmaker.app, and quotationmaker.app's US organic positions. Deduplicated, clustered to a target page on our site, with phase (1 = first) and the competitor's position. |
 | `quotationmaker-app-positions-us-2026-11-29.csv` | Raw US organic positions for quotationmaker.app (97 keywords). |
+| `keyword-snapshot-2026-12-09.csv` | Fresh pull (Semrush via SEO Tool Adda): India "quotation maker" cluster (database `in`, Indian volumes) and US trade estimate/quote templates, with KD, CPC and, where checked, who ranks in the top 10 and how many referring domains (RD) they have. Newer than the 2026-12-01 map: where both have a keyword, use this file. |
 
 Notes:
 
-- Volumes are **US** monthly searches. For other markets, treat them as relative demand only.
+- Volumes are **US** monthly searches unless the `database` column says otherwise (`in` = India). Use a market's own database volume for that market's rows; otherwise treat US volume as relative demand only.
 - `cluster_target = Exclude` marks keywords with the wrong intent. Never write for them:
   quotation *marks*, block or direct quotations in essays, inspirational "quote image" makers,
   "free quotes app" (people looking for motivational quotes), "fake quotation".
