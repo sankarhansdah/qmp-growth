@@ -110,7 +110,7 @@ HMRC says the domestic reverse charge must be used for most supplies of building
 On the invoice, HMRC says:
 
 - It must include the reference "reverse charge". The wording is not prescribed. HMRC's examples are "reverse charge: VAT Act 1994 Section 55A applies" and "reverse charge: Customer to pay the VAT to HMRC" ([VATREVCON37100](https://www.gov.uk/hmrc-internal-manuals/vat-reverse-charge-for-building-and-construction-services-manual/vatrevcon37100)).
-- The VAT amount to be accounted for under the reverse charge should be clearly stated, but not included in the amount shown as total VAT charged (same page).
+- Unless otherwise agreed with HMRC, the VAT amount to be accounted for under the reverse charge should be clearly stated, but not included in the amount shown as total VAT charged (same page).
 - You must still show all the information normally required on a VAT invoice (same page).
 
 The template has a reverse charge wording row and a row that works out the VAT amount, kept out of the total.
@@ -118,6 +118,7 @@ The template has a reverse charge wording row and a row that works out the VAT a
 ### Private householders
 
 HMRC says that if services are provided to a private domestic customer, the reverse charge does not apply, because the customer will not be VAT registered ([technical guide](https://www.gov.uk/guidance/vat-reverse-charge-technical-guide)).
+
 ## Worked example: one job, three ways
 
 All figures are **illustrative**. The job: three days rewiring a small commercial unit for a main contractor. Labour £800.00. Materials bought by the subcontractor at cost £400.00, receipts kept. CIS rate 20%.
