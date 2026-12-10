@@ -1,0 +1,12 @@
+{
+  "alt": "Filled-in UK CIS invoice for a small commercial rewire: labour £800.00, materials at cost £400.00, no VAT charged because the reverse charge applies, total £1,200.00",
+  "country": "gb", "docTitle": "Invoice", "number": "INV-0042", "currency": "GBP",
+  "bizName": "Your Trading Name", "bizAddress": "Your address", "bizContact": "07000 000000", "bizTaxId": "Your UTR",
+  "clientName": "Contractor name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Labour: rewire of small commercial unit, 3 days", "q": "1", "p": "800" },
+    { "d": "Materials at cost (receipts held)", "q": "1", "p": "400" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Reverse charge: Customer to pay the VAT to HMRC. VAT to be accounted for by the customer: £240.00 (not included in the total). Example figures only. Payment due in 30 days."
+}
