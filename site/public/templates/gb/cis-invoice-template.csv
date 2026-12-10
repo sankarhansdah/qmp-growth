@@ -1,0 +1,31 @@
+CIS invoice,,,,
+Your name or business name (exactly as registered for CIS),,,,
+Your UTR,,,,
+Your VAT number (leave blank if not VAT registered),,,,
+Phone / email / address,,,,
+Invoice number (unique) / date,,,,
+Customer (contractor) name / address,,,,
+Job / site address,,,,
+Description,Type,Qty,Unit price (GBP),Amount (GBP)
+,Labour,,,=C10*D10
+,Labour,,,=C11*D11
+,Labour,,,=C12*D12
+,Materials at cost,,,=C13*D13
+,Materials at cost,,,=C14*D14
+,Materials at cost,,,=C15*D15
+Mark-up on materials (enter the amount in the last column; leave blank if none),,,,
+Subtotal (excluding VAT),,,,=SUM(E10:E16)
+VAT rate % (enter 20 if you charge VAT; 0 if not VAT registered or if the reverse charge applies),,,,
+VAT charged,,,,=ROUND(E17*E18/100,2)
+Invoice total,,,,=E17+E19
+Reverse charge wording (if it applies; for example: reverse charge: Customer to pay the VAT to HMRC),,,,
+Reverse charge VAT rate % (leave blank if it does not apply),,,,
+VAT to be accounted for by the customer under the reverse charge (not included in the total above),,,,=ROUND(E17*E22/100,2)
+Payment terms and bank details,,,,
+FOR MY RECORDS ONLY (the contractor works out the real deduction),,,,
+CIS rate % (20 standard; 30 if not registered or not verified; 0 with gross payment status),,,,
+Materials at cost that you paid for directly (keep the receipts),,,,=SUM(E13:E15)
+Amount the deduction is worked out on (subtotal minus materials at cost; VAT is not part of it),,,,=E17-E27
+Estimated CIS deduction,,,,=ROUND(E28*E26/100,2)
+Estimated payment from the contractor,,,,=E20-E29
+Made with Quotation Maker Pro,,,,
