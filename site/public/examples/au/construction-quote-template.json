@@ -1,0 +1,15 @@
+{
+  "alt": "Filled-in Australian construction quote for a 6 m x 4 m hardwood deck: materials $5,520, labour $4,896, electrician $780, skip bin $504, provisional sum $500, price $12,200 ex GST, GST $1,220, total $13,420",
+  "country": "au", "docTitle": "Quote", "number": "Q-2026-044", "currency": "AUD",
+  "bizName": "Your Building Business", "bizAddress": "Your address", "bizContact": "0400 000 000", "bizTaxId": "Your ABN",
+  "clientName": "Client name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Materials: hardwood decking, subframe, footings, fixings, finish", "q": "1", "p": "5520" },
+    { "d": "Labour: 2 carpenters, 3 days", "q": "1", "p": "4896" },
+    { "d": "Licensed electrician: 4 deck lights and outdoor GPO", "q": "1", "p": "780" },
+    { "d": "Skip bin and site clean-up", "q": "1", "p": "504" },
+    { "d": "Provisional sum: rock excavation for footings, adjusted to actual cost", "q": "1", "p": "500" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:GST", "rate1": "10", "rate2": "", "inclusive": false,
+  "notes": "Example figures only. Valid until the date above. Payments: 10% deposit $1,342.00, 40% at frame complete $5,368.00, 50% on completion $6,710.00. Variations quoted and agreed in writing before work starts."
+}
