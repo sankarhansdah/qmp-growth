@@ -1,0 +1,35 @@
+HVAC estimate,,,
+Business name / license no. / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Existing equipment (brand / model / serial / age / tonnage),,,
+Proposed equipment (brand / model / tonnage / SEER rating / warranty),,,
+Option (Repair / Good / Better / Best),,,
+Scope of work (what you will do),,,
+Excluded (drywall; electrical upgrades; duct changes; permits by others),,,
+Item,Qty,Unit cost,Line total
+EQUIPMENT AND MATERIALS,,,
+,,,=B12*C12
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,=B16*C16
+,,,=B17*C17
+Equipment and materials subtotal,,,=SUM(D12:D17)
+LABOR AND DISPOSAL (qty = hours; unit cost = hourly rate),,,
+,,,=B20*C20
+,,,=B21*C21
+,,,=B22*C22
+Labor and disposal subtotal,,,=SUM(D20:D22)
+Permit fee (pass-through at cost; type the amount in the last column),,,
+Sales tax rate % on materials (check your state revenue department),,,
+Sales tax,,,"=ROUND(D18*D25/100,2)"
+Total,,,=D18+D23+D24+D26
+Deposit,,,
+Balance due,,,=D27-D28
+Allowances (priced by estimate; actual cost may differ),,,
+Warranty (parts / labor / manufacturer),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
