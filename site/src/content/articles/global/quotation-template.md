@@ -179,7 +179,7 @@ It depends on the country and on how the quote is worded and accepted. The Austr
 - Exclusions, payment terms and timeline are written
 - The client has a clear way to accept
 
-Country versions with local tax lines: [Australia](/au/quote-template-australia/), [electrical quotation format for India](/in/quotation-format-for-electrical-work/) the [US free estimate template](/us/free-estimate-template/) and the [US electrical estimate template](/us/electrical-estimate-template/). More files are on the [templates page](/templates/).
+Country versions with local tax lines: [Australia](/au/quote-template-australia/), [electrical quotation format for India](/in/quotation-format-for-electrical-work/), the [UK CIS invoice template](/uk/cis-invoice-template/), the [US free estimate template](/us/free-estimate-template/) and the [US electrical estimate template](/us/electrical-estimate-template/). More files are on the [templates page](/templates/).
 
 <AppCta market="global" slug="quotation-template" />
 
