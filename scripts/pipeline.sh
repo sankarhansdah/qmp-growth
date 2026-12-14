@@ -60,7 +60,10 @@ stage 05-editor-linker  "Finish, build and commit. The pipeline script pushes th
 # Social cards and example images (Playwright, from the live quote maker). Never blocks the PR.
 bash scripts/make-images >> "logs/runs/$RUN_ID/images.out" 2>&1 || echo "make-images failed (see logs/runs/$RUN_ID/images.out)"
 tidy "Images (made by pipeline)"
-ART=$(git diff --name-only --diff-filter=AM origin/main..HEAD -- site/src/content/articles | head -1) || true
+# Title the PR after the article this run created. The editor-linker also touches other articles
+# (one-line link edits), so "first modified file" picked the wrong title. Refresh runs only modify.
+ART=$(git diff --name-only --diff-filter=A origin/main..HEAD -- site/src/content/articles | head -1) || true
+[ -n "$ART" ] || ART=$(git diff --name-only --diff-filter=M origin/main..HEAD -- site/src/content/articles | head -1) || true
 T=$(sed -n 's/^title: *//p' "$ART" 2>/dev/null | head -1 | tr -d '"') || true
 M=$(basename "$(dirname "${ART:-x/x}")")
 RC=0; OUT=$(bash scripts/finalize-branch.sh "Article: ${T:-$ART} ($M)" 2>&1) || RC=$?
