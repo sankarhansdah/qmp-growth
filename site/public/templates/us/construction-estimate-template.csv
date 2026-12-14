@@ -1,0 +1,52 @@
+Construction estimate,,,
+Business name / license no. / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Project (what is being built),,,
+Plans this estimate is based on (drawing name and date),,,
+Excluded (site work beyond the pad; utilities to the building; landscaping; items not on the plans),,,
+Item,Qty,Unit cost,Line total
+MATERIALS (qty from your takeoff, waste included),,,
+,,,=B10*C10
+,,,=B11*C11
+,,,=B12*C12
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,=B16*C16
+,,,=B17*C17
+,,,=B18*C18
+,,,=B19*C19
+,,,=B20*C20
+,,,=B21*C21
+Materials subtotal,,,=SUM(D10:D21)
+EQUIPMENT RENTAL,,,
+,,,=B24*C24
+,,,=B25*C25
+Equipment subtotal,,,=SUM(D24:D25)
+LABOR (qty = hours; unit cost = loaded hourly rate),,,
+,,,=B28*C28
+,,,=B29*C29
+,,,=B30*C30
+,,,=B31*C31
+,,,=B32*C32
+Labor subtotal,,,=SUM(D28:D32)
+SUBCONTRACTORS (qty 1; unit cost = their written quote),,,
+,,,=B35*C35
+,,,=B36*C36
+,,,=B37*C37
+Subcontractor subtotal,,,=SUM(D35:D37)
+Direct cost,,,=D22+D26+D33+D38
+Contingency % of direct cost (type the % in the Qty column),,,"=ROUND(D39*B40/100,2)"
+Overhead and profit % on direct cost + contingency (type the % in the Qty column),,,"=ROUND((D39+D40)*B41/100,2)"
+Price before permits and tax,,,=D39+D40+D41
+Permit fees (pass-through at cost; type the amount in the last column),,,
+Sales tax rate % on the materials share of the price (type the % in the Qty column; check your state),,,"=ROUND(D22*(1+B40/100)*(1+B41/100)*B44/100,2)"
+Total,,,=D42+D43+D44
+Deposit (check your state's limit),,,
+Balance due (progress payments as work is done),,,=D45-D46
+Allowances (priced by estimate; actual cost may differ),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
