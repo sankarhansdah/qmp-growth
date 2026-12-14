@@ -1,0 +1,20 @@
+{
+  "alt": "Filled-in HVAC estimate for a 3-ton split-system replacement, Better option: equipment, materials, 12 hours labor, disposal, permit fee and 7% example sales tax on materials, total $6,180.00",
+  "country": "us", "docTitle": "Estimate", "number": "E-2031", "currency": "USD",
+  "bizName": "Your HVAC Co.", "bizAddress": "Your address", "bizContact": "you@example.com",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "3-ton split system, condenser and coil (Better option)", "q": "1", "p": "3900" },
+    { "d": "Programmable thermostat", "q": "1", "p": "180" },
+    { "d": "Line set", "q": "1", "p": "180" },
+    { "d": "Condenser pad", "q": "1", "p": "85" },
+    { "d": "Disconnect", "q": "1", "p": "60" },
+    { "d": "Fittings, refrigerant and misc. (allowance)", "q": "1", "p": "95" },
+    { "d": "Labor (hours)", "q": "12", "p": "95" },
+    { "d": "Haul-away and disposal of old unit", "q": "1", "p": "75" },
+    { "d": "Permit fee (pass-through, no tax)", "q": "1", "p": "150" },
+    { "d": "Sales tax 7% on materials ($4,500.00)", "q": "1", "p": "315" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Example rate of 7% on materials only. 30% deposit ($1,854.00) to book, balance $4,326.00 on completion. Prices valid 30 days."
+}

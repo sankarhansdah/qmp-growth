@@ -14,6 +14,11 @@
     "links_out": ["/us/", "/us/electrical-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/electrical-estimate-template/", "/quotation-template/"]
   },
+  "us/hvac-estimate-template": {
+    "cluster": "HVAC estimate",
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": []
+  },
   "au/quote-template-australia": {
     "cluster": "quote template au",
     "links_out": ["/au/", "/tools/quote-maker/", "/templates/"],
