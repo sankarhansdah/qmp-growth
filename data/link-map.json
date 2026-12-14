@@ -31,8 +31,8 @@
   },
   "in/quotation-format-for-electrical-work": {
     "cluster": "quotation format",
-    "links_out": ["/in/"],
-    "links_in": []
+    "links_out": ["/in/", "/in/solar-quotation-format/", "/in/interior-quotation-format/"],
+    "links_in": ["/in/solar-quotation-format/", "/in/interior-quotation-format/"]
   },
   "global/quotation-template": {
     "cluster": "quotation template",
@@ -41,8 +41,8 @@
   },
   "gb/cis-invoice-template": {
     "cluster": "CIS invoicing",
-    "links_out": ["/uk/", "/tools/quote-maker/", "/templates/", "/quotation-template/"],
-    "links_in": ["/quotation-template/"]
+    "links_out": ["/uk/", "/tools/quote-maker/", "/templates/", "/quotation-template/", "/uk/construction-quote-template/"],
+    "links_in": ["/quotation-template/", "/uk/construction-quote-template/"]
   },
   "global/how-to-make-a-quotation": {
     "cluster": "How to make a quotation",
@@ -53,5 +53,20 @@
     "cluster": "Construction estimate",
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/free-estimate-template/", "/us/construction-bid-proposal-template/"]
+  },
+  "in/solar-quotation-format": {
+    "cluster": "quotation format",
+    "links_out": ["/in/", "/in/quotation-format-for-electrical-work/", "/tools/quote-maker/", "/templates/"],
+    "links_in": ["/in/quotation-format-for-electrical-work/"]
+  },
+  "in/interior-quotation-format": {
+    "cluster": "quotation format",
+    "links_out": ["/in/", "/in/quotation-format-for-electrical-work/", "/tools/quote-maker/", "/templates/", "/quotation-template/"],
+    "links_in": ["/in/quotation-format-for-electrical-work/"]
+  },
+  "gb/construction-quote-template": {
+    "cluster": "construction quote uk",
+    "links_out": ["/uk/", "/uk/cis-invoice-template/", "/tools/quote-maker/", "/templates/", "/quotation-template/"],
+    "links_in": ["/uk/cis-invoice-template/"]
   }
 }

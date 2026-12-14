@@ -1,0 +1,42 @@
+Construction quote,,,,,
+Business name / trading name,,,,,
+VAT number (if registered) / phone / email / address,,,,,
+Quote no. / date / valid until,,,,,
+Client name / site address,,,,,
+Drawings and specification the price is based on,,,,,
+Scope of work (what you will build),,,,,
+Exclusions (what is not included),,,,,
+Section,Description,Unit,Qty,Rate (£ ex VAT),Amount (£ ex VAT)
+Materials,,,,,=D10*E10
+Materials,,,,,=D11*E11
+Materials,,,,,=D12*E12
+Materials,,,,,=D13*E13
+Materials,,,,,=D14*E14
+Materials,,,,,=D15*E15
+Materials,,,,,=D16*E16
+Materials subtotal,,,,,=SUM(F10:F16)
+Labour,,,,,=D18*E18
+Labour,,,,,=D19*E19
+Labour,,,,,=D20*E20
+Labour subtotal,,,,,=SUM(F18:F20)
+Subcontractors and site costs,,,,,=D22*E22
+Subcontractors and site costs,,,,,=D23*E23
+Subcontractors and site costs,,,,,=D24*E24
+Subcontractors and site costs,,,,,=D25*E25
+Subcontractors and site costs subtotal,,,,,=SUM(F22:F25)
+Direct cost,,,,,=F17+F21+F26
+Overhead and profit % on direct cost (type the % in the Rate column),,,,,"=ROUND(F27*E28/100,2)"
+Provisional sums (type the allowance in the Amount column; adjusted to actual cost),,,,,
+Price (ex VAT),,,,,=F27+F28+F29
+VAT rate % (type 20 in the Rate column if VAT registered; 0 if not),,,,,"=ROUND(F30*E31/100,2)"
+Domestic reverse charge applies? (type 1 in the Rate column if yes; 0 if no),,,,,
+VAT charged to the client,,,,,"=IF(E32=1,0,F31)"
+Total price,,,,,=F30+F33
+Payment 1: deposit (type the % of the total in the Rate column),,,,,"=ROUND(F34*E35/100,2)"
+Payment 2: stage such as foundations complete (type the % in the Rate column),,,,,"=ROUND(F34*E36/100,2)"
+Payment 3: stage such as roof on and watertight (type the % in the Rate column),,,,,"=ROUND(F34*E37/100,2)"
+Final payment (balance on completion),,,,,=F34-F35-F36-F37
+Reverse charge wording (if it applies): Customer to pay the VAT to HMRC,,,,,
+Variations (how extra work is priced and agreed in writing),,,,,
+Accepted by (name / signature / date),,,,,
+Made with Quotation Maker Pro,,,,,

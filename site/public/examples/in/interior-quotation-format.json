@@ -1,0 +1,17 @@
+{
+  "alt": "Filled-in interior quotation for a 2BHK: modular kitchen, wardrobes, TV unit, gypsum false ceiling, painting, light points and design, subtotal ₹3,92,150, CGST and SGST at a placeholder 9% each, total ₹4,62,737",
+  "country": "in", "docTitle": "Quotation", "number": "Q-2026-052", "currency": "INR",
+  "bizName": "Your Interiors", "bizAddress": "Your address", "bizContact": "+91 00000 00000", "bizTaxId": "Your GSTIN",
+  "clientName": "Client name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Modular kitchen, base and wall units, BWP ply, laminate finish (running ft)", "q": "12", "p": "9500" },
+    { "d": "Wardrobes, 2 bedrooms, sliding shutters, BWR ply, laminate (sq ft)", "q": "84", "p": "1450" },
+    { "d": "TV unit with storage, living room", "q": "1", "p": "38000" },
+    { "d": "Gypsum false ceiling with cove, living and bedrooms (sq ft)", "q": "450", "p": "95" },
+    { "d": "Interior emulsion, 2 coats with putty (sq ft)", "q": "2400", "p": "22" },
+    { "d": "Ceiling light points, new or shifted", "q": "12", "p": "650" },
+    { "d": "Layout, 3D views and site supervision (lump sum)", "q": "1", "p": "15000" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "split:CGST:SGST", "rate1": "18", "rate2": "", "inclusive": false,
+  "notes": "GST rate shown is a placeholder for the example. Payments: 10% booking, 50% on material dispatch, 30% on installation, 10% on handover."
+}
