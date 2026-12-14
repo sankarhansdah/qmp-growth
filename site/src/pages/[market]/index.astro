@@ -19,6 +19,7 @@ for (const a of articles) {
 <Base title={`Quotes, estimates and invoicing guides: ${info.name}`} description={`Practical guides for ${info.name} freelancers and small businesses.`} lang={info.lang} canonicalPath={`/${info.path}/`}>
   <div class="container-x py-12">
     <h1 class="text-4xl font-bold tracking-tight">Guides for {info.name}</h1>
+    {m === 'in' && <p class="mt-4"><a href="/in/quotation-maker/" class="font-semibold">Free online quotation maker with GST</a>: make a quotation with CGST and SGST or IGST and download the PDF.</p>}
     {articles.length === 0 && <p class="mt-4 text-[var(--muted)]">Guides for this market are coming soon.</p>}
     {[...clusters].map(([name, list]) => (
       <section class="mt-10">

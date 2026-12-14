@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppCta from '../../../components/AppCta.astro';
+import QuoteTool from '../../../components/QuoteTool.astro';
+
+const title = 'Online Quotation Maker with GST (Free PDF, No Sign-up)';
+const description = 'Free online quotation maker for India: add your GSTIN, items and GST rate, get CGST + SGST or IGST worked out, and download the quotation as a PDF. No sign-up.';
+const lastReviewed = '2026-12-09';
+const url = 'https://quotationmaker.pro/in/quotation-maker/';
+const faq = [
+  { q: 'Is this quotation maker free?', a: 'Yes. No sign-up, no limit on how many quotations you make here, and your numbers are not watermarked. A small "Made with Quotation Maker Pro" line appears at the bottom of the PDF.' },
+  { q: 'How do I show CGST and SGST on the quotation?', a: 'Keep the country on India, choose "CGST + SGST (client in your state)" under Tax, and enter the total GST rate. The tool splits it into two equal lines. For a client in another state, choose "IGST" and the same rate shows as one line.' },
+  { q: 'My prices already include GST. Can I still use it?', a: 'Yes. Tick "My prices already include tax". The quotation then shows the amount before tax and the GST inside your prices, and the total stays the same as your price.' },
+  { q: 'Where do I put the HSN or SAC code?', a: 'There is no separate column yet. Add it in the item description, for example "Copper wire 2.5 sq mm (HSN 8544)". Check the code against your own GST records.' },
+  { q: 'How do I send it on WhatsApp?', a: 'Press "Download PDF" and choose "Save as PDF" in the print window (on Android, tap Print, then Save as PDF). Then attach the saved PDF in WhatsApp or email.' },
+  { q: 'Is my data uploaded anywhere?', a: 'No. Your business details are saved in your own browser so you do not retype them next time. "Clear form" removes them. Nothing is sent to us unless you use "Email me this PDF".' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Online Quotation Maker with GST', url,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    inLanguage: 'en-IN', description,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://quotationmaker.pro/' },
+      { '@type': 'ListItem', position: 2, name: 'India', item: 'https://quotationmaker.pro/in/' },
+      { '@type': 'ListItem', position: 3, name: 'Quotation maker', item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} lang="en-IN" canonicalPath="/in/quotation-maker/" jsonLd={jsonLd}>
+  <div class="container-x py-8 md:py-12 qm-page">
+    <nav class="text-sm text-[var(--muted)]" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/in/">India</a></nav>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free online quotation maker with GST</h1>
+    <p class="mt-3 max-w-3xl text-lg text-[var(--muted)]">Add your GSTIN, your client and your items. Enter the GST rate and the quotation shows CGST and SGST, or IGST, with the total worked out. Download it as a PDF and send it. No sign-up.</p>
+
+    <QuoteTool country="in" />
+
+    <div class="mx-auto mt-12 max-w-3xl">
+      <h2 class="text-2xl font-bold">CGST + SGST or IGST: which goes on the quotation</h2>
+      <p class="mt-3">It depends on whether the supply is within one state or between states. CBIC explains that IGST is levied by the Centre on inter-state supplies, while CGST and SGST are levied together on supplies within a state (<a href="https://cbic-gst.gov.in/about-gst.html" rel="noopener">CBIC: What is GST?</a>). The GST Council's guide to the IGST Act says the nature of the supply decides which tax is paid, and that it turns on the supplier's location and the place of supply (<a href="https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/51_GST_Flyer_Chapter21.pdf" rel="noopener">GST Council flyer, chapter 21</a>).</p>
+      <p class="mt-3">Here is the same job both ways. The 18% is a placeholder to show the arithmetic, not the rate for your goods or services.</p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead><tr><th class="py-2 pr-4">Line</th><th class="py-2 pr-4 text-right">Client in your state</th><th class="py-2 text-right">Client in another state</th></tr></thead>
+          <tbody>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">Items (subtotal)</td><td class="py-2 pr-4 text-right">₹52,000.00</td><td class="py-2 text-right">₹52,000.00</td></tr>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">Discount</td><td class="py-2 pr-4 text-right">−₹2,000.00</td><td class="py-2 text-right">−₹2,000.00</td></tr>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">Taxable amount</td><td class="py-2 pr-4 text-right">₹50,000.00</td><td class="py-2 text-right">₹50,000.00</td></tr>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">CGST 9%</td><td class="py-2 pr-4 text-right">₹4,500.00</td><td class="py-2 text-right">–</td></tr>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">SGST 9%</td><td class="py-2 pr-4 text-right">₹4,500.00</td><td class="py-2 text-right">–</td></tr>
+            <tr class="border-t border-[var(--line)]"><td class="py-2 pr-4">IGST 18%</td><td class="py-2 pr-4 text-right">–</td><td class="py-2 text-right">₹9,000.00</td></tr>
+            <tr class="border-t-2 border-[var(--fg)] font-semibold"><td class="py-2 pr-4">Total</td><td class="py-2 pr-4 text-right">₹59,000.00</td><td class="py-2 text-right">₹59,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3">The client pays the same total either way. What changes is how the tax is split, so agree it with the client at the quotation stage, before you invoice. For site work such as wiring or construction, the place of supply can be where the property is, not where the client is billed; our <a href="/in/quotation-format-for-electrical-work/">electrical work quotation format</a> explains that case with its source.</p>
+
+      <h2 class="mt-10 text-2xl font-bold">What to put on a quotation in India</h2>
+      <ul class="mt-3 list-disc space-y-1 pl-6">
+        <li><strong>Your business name, address and GSTIN</strong>, if you are registered. Add the client's GSTIN if they have one.</li>
+        <li><strong>Quotation number, date and "valid until" date.</strong> Material prices move, so say how long the price holds.</li>
+        <li><strong>One line per item or task</strong> with quantity and rate. Put the HSN or SAC code in the description.</li>
+        <li><strong>Discount before GST</strong>, so the taxable amount is clear.</li>
+        <li><strong>The GST lines</strong>: CGST and SGST, or IGST, as above.</li>
+        <li><strong>Terms</strong>: advance amount, payment stages, what is not included, and how the client accepts.</li>
+      </ul>
+      <p class="mt-3">Prefer a spreadsheet? Download a free format from the <a href="/templates/">templates page</a>, or follow the step-by-step guide to <a href="/how-to-make-a-quotation/">making a quotation</a>.</p>
+
+      <AppCta market="in" slug="in-quotation-maker" />
+
+      <h2 class="mt-10 text-2xl font-bold">Questions</h2>
+      <div class="mt-4 divide-y divide-[var(--line)]">
+        {faq.map((f) => (
+          <details class="group py-4">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold">{f.q}<span aria-hidden="true" class="ml-4 text-xl group-open:rotate-45">+</span></summary>
+            <p class="mt-2 text-[var(--muted)]">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-[var(--muted)]">Last reviewed: {lastReviewed}. This tool does arithmetic only. This is general information, not tax advice. Check with a tax professional for your situation.</p>
+    </div>
+  </div>
+</Base>
