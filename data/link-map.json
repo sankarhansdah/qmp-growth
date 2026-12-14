@@ -1,7 +1,7 @@
 {
   "us/construction-bid-proposal-template": {
     "cluster": "bid proposal",
-    "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/", "/us/construction-estimate-template/"],
     "links_in": ["/us/free-estimate-template/", "/us/electrical-estimate-template/"]
   },
   "us/electrical-estimate-template": {
@@ -11,7 +11,7 @@
   },
   "us/free-estimate-template": {
     "cluster": "Estimate template",
-    "links_out": ["/us/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/"],
+    "links_out": ["/us/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/", "/us/construction-estimate-template/"],
     "links_in": ["/us/electrical-estimate-template/", "/quotation-template/"]
   },
   "us/hvac-estimate-template": {
@@ -43,5 +43,10 @@
     "cluster": "How to make a quotation",
     "links_out": ["/tools/quote-maker/", "/templates/global/quotation-template.csv"],
     "links_in": ["/", "/tools/quote-maker/"]
+  },
+  "us/construction-estimate-template": {
+    "cluster": "Construction estimate",
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": ["/us/free-estimate-template/", "/us/construction-bid-proposal-template/"]
   }
 }
