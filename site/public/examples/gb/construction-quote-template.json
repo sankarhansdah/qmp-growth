@@ -1,0 +1,15 @@
+{
+  "alt": "Filled-in UK builder's quote for a single-storey rear extension: materials, labour, subcontractors, skips and a £750 drainage provisional sum, price £33,126.00 ex VAT, VAT at 20% £6,625.20, total £39,751.20",
+  "country": "gb", "docTitle": "Quote", "number": "Q-2026-031", "currency": "GBP",
+  "bizName": "Your Building Company", "bizAddress": "Your address", "bizContact": "07000 000000", "bizTaxId": "Your VAT number",
+  "clientName": "Client name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Materials as specified: foundations, blockwork, flat roof, bi-fold doors, window, rooflight, plasterboard and insulation", "q": "1", "p": "17280" },
+    { "d": "Labour: 2 builders, 20 days", "q": "1", "p": "10560" },
+    { "d": "Electrical, plumbing and plastering", "q": "1", "p": "3840" },
+    { "d": "Skip hire and site clearance", "q": "1", "p": "696" },
+    { "d": "Provisional sum: drainage diversion if needed, adjusted to actual cost", "q": "1", "p": "750" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:VAT", "rate1": "20", "rate2": "", "inclusive": false,
+  "notes": "Based on drawing rev B. Excludes building control and planning fees, decorating, flooring and kitchen fit-out. Stage payments: 10% on acceptance, 25% foundations, 35% roof on, 30% completion. Variations priced and agreed in writing before work starts. Valid 30 days. Example figures only."
+}

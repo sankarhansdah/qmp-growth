@@ -1,0 +1,40 @@
+Quotation,,,,,
+Your business name / GSTIN,,,,,
+Phone / email / address,,,,,
+Quotation no. / date / valid until,,,,,
+Client name / site address / client GSTIN (if any),,,,,
+"Project (flat type, rooms covered)",,,,,
+Scope of work,,,,,
+"Exclusions (for example civil and plumbing work, appliances, chimney and hob)",,,,,
+Section,"Description (material, finish, size)",Unit,Qty,Rate (₹),Amount (₹)
+Woodwork,,,,,=D10*E10
+Woodwork,,,,,=D11*E11
+Woodwork,,,,,=D12*E12
+Woodwork,,,,,=D13*E13
+Woodwork,,,,,=D14*E14
+Woodwork,,,,,=D15*E15
+False ceiling,,,,,=D16*E16
+False ceiling,,,,,=D17*E17
+Painting and wall finish,,,,,=D18*E18
+Painting and wall finish,,,,,=D19*E19
+Electrical and lighting,,,,,=D20*E20
+Electrical and lighting,,,,,=D21*E21
+Design and supervision,,,,,=D22*E22
+Design and supervision,,,,,=D23*E23
+Subtotal,,,,,=SUM(F10:F23)
+Discount (type the % in the Rate column; 0 if none),,,,,"=ROUND(F24*E25/100,2)"
+Taxable value,,,,,=F24-F25
+GST (type the rate % you have confirmed in the Rate column),,,,,"=ROUND(F26*E27/100,2)"
+Intra-state supply? (type 1 in the Rate column for CGST + SGST; 0 for IGST),,,,,
+CGST,,,,,"=IF(E28=1,ROUND(F27/2,2),0)"
+SGST,,,,,"=IF(E28=1,F27-F29,0)"
+IGST,,,,,"=IF(E28=1,0,F27)"
+Grand total,,,,,=F26+F27
+Booking advance (type the % in the Rate column),,,,,"=ROUND(F32*E33/100,2)"
+On material dispatch (type the % in the Rate column),,,,,"=ROUND(F32*E34/100,2)"
+On installation (type the % in the Rate column),,,,,"=ROUND(F32*E35/100,2)"
+On handover (balance),,,,,=F32-F33-F34-F35
+Timeline (start date / handover date),,,,,
+Warranty (woodwork / hardware),,,,,
+Accepted by (name / signature / date),,,,,
+Made with Quotation Maker Pro,,,,,

@@ -1,0 +1,38 @@
+Quotation,,,,,
+Your business name / GSTIN,,,,,
+Phone / email / address,,,,,
+Quotation no. / date / valid until,,,,,
+Client name / site address / client GSTIN (if any),,,,,
+"System size (kWp) / type (on-grid, off-grid or hybrid) / roof type",,,,,
+Scope of work,,,,,
+"Exclusions (for example DISCOM fees and net meter, civil work, approvals)",,,,,
+"Description (make, model, rating)",HSN/SAC,Unit,Qty,Rate (₹),Amount (₹)
+Solar equipment,,,,,=D10*E10
+Solar equipment,,,,,=D11*E11
+Solar equipment,,,,,=D12*E12
+Solar equipment,,,,,=D13*E13
+Solar equipment,,,,,=D14*E14
+Solar equipment,,,,,=D15*E15
+Solar equipment,,,,,=D16*E16
+Solar equipment,,,,,=D17*E17
+Equipment subtotal,,,,,=SUM(F10:F17)
+GST % on equipment (type the % you have confirmed in the Rate column),,,,,"=ROUND(F18*E19/100,2)"
+Installation and services,,,,,=D20*E20
+Installation and services,,,,,=D21*E21
+Installation and services,,,,,=D22*E22
+Services subtotal,,,,,=SUM(F20:F22)
+GST % on services (type the % you have confirmed in the Rate column),,,,,"=ROUND(F23*E24/100,2)"
+Taxable value,,,,,=F18+F23
+Total GST,,,,,=F19+F24
+Intra-state supply? (type 1 in the Rate column for CGST + SGST; 0 for IGST),,,,,
+CGST,,,,,"=IF(E27=1,ROUND(F26/2,2),0)"
+SGST,,,,,"=IF(E27=1,F26-F28,0)"
+IGST,,,,,"=IF(E27=1,0,F26)"
+Grand total,,,,,=F25+F26
+Advance (type the % in the Rate column),,,,,"=ROUND(F31*E32/100,2)"
+On delivery of material (type the % in the Rate column),,,,,"=ROUND(F31*E33/100,2)"
+Balance after installation and commissioning,,,,,=F31-F32-F33
+Warranty: modules / inverter / workmanship,,,,,
+Payment terms and validity,,,,,
+Accepted by (name / signature / date),,,,,
+Made with Quotation Maker Pro,,,,,

@@ -148,7 +148,7 @@ The image below is example C as an invoice. The VAT amount appears in the notes 
 
 ![Filled-in UK CIS invoice for a small commercial rewire: labour £800.00, materials at cost £400.00, no VAT charged because the reverse charge applies, total £1,200.00](/images/examples/gb/cis-invoice-template.png)
 
-Prefer a form to a spreadsheet? [Open this example in the free quote maker](/tools/quote-maker/?example=gb/cis-invoice-template) and change the numbers to yours, then download the PDF. More files are on the [templates page](/templates/), including a [general quotation template](/quotation-template/).
+Prefer a form to a spreadsheet? [Open this example in the free quote maker](/tools/quote-maker/?example=gb/cis-invoice-template) and change the numbers to yours, then download the PDF. More files are on the [templates page](/templates/), including a [general quotation template](/quotation-template/). To price a job before you start, use the [construction quote template](/uk/construction-quote-template/).
 
 ## After you send it: the payment and deduction statement
 
