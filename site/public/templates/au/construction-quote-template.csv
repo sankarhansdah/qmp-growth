@@ -1,0 +1,37 @@
+Construction quote,,,,,
+Business name / trading name / ABN,,,,,
+Builder or contractor licence no. (if your state or territory requires one),,,,,
+Phone / email / address,,,,,
+Quote no. / date / valid until,,,,,
+Client name / site address,,,,,
+Scope of work (what you will build),,,,,
+Exclusions (what is not included),,,,,
+Section,Description,Unit,Qty,Rate (AUD ex GST),Amount (AUD ex GST)
+Materials,,,,,=D10*E10
+Materials,,,,,=D11*E11
+Materials,,,,,=D12*E12
+Materials,,,,,=D13*E13
+Materials,,,,,=D14*E14
+Materials,,,,,=D15*E15
+Materials,,,,,=D16*E16
+Materials subtotal,,,,,=SUM(F10:F16)
+Labour,,,,,=D18*E18
+Labour,,,,,=D19*E19
+Labour,,,,,=D20*E20
+Labour subtotal,,,,,=SUM(F18:F20)
+Subcontractors and site costs,,,,,=D22*E22
+Subcontractors and site costs,,,,,=D23*E23
+Subcontractors and site costs,,,,,=D24*E24
+Subcontractors and site costs subtotal,,,,,=SUM(F22:F24)
+Direct cost,,,,,=F17+F21+F25
+Markup % on direct cost (type the % in the Rate column),,,,,"=ROUND(F26*E27/100,2)"
+Provisional sums (type the allowance in the Amount column; adjusted to actual cost),,,,,
+Price (ex GST),,,,,=F26+F27+F28
+GST rate % (type 10 in the Rate column if registered for GST; 0 if not),,,,,"=ROUND(F29*E30/100,2)"
+Total price (including GST),,,,,=F29+F30
+Payment 1: deposit (type the % of the total in the Rate column),,,,,"=ROUND(F31*E32/100,2)"
+Payment 2: progress stage such as frame complete (type the % in the Rate column),,,,,"=ROUND(F31*E33/100,2)"
+Final payment (balance on completion),,,,,=F31-F32-F33
+Variations (how extra work is priced and agreed in writing),,,,,
+Accepted by (name / signature / date),,,,,
+Made with Quotation Maker Pro,,,,,

@@ -14,10 +14,10 @@ Description,Unit,Qty,Rate (AUD ex GST),Amount (AUD ex GST)
 ,,,,=C14*D14
 Subtotal (ex GST),,,,=SUM(E9:E14)
 GST rate % (enter 10 if you charge GST; 0 if not),,,,
-GST,,,,=ROUND(E15*E16/100,2)
+GST,,,,"=ROUND(E15*E16/100,2)"
 Total price (including GST),,,,=E15+E17
 Deposit % (enter a number such as 30),,,,
-Deposit,,,,=ROUND(E18*E19/100,2)
+Deposit,,,,"=ROUND(E18*E19/100,2)"
 Balance,,,,=E18-E20
 Payment terms,,,,
 Variations (how extra work is priced and agreed),,,,

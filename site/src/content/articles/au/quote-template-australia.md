@@ -36,7 +36,7 @@ sources:
 
 **Download the free template: [quote-template-australia.csv](/templates/au/quote-template-australia.csv).** It opens in Excel or Google Sheets, has no sign-up, and the subtotal, GST, total, deposit and balance are formulas. Fill it in, save as PDF and send.
 
-A good quote says who you are (with your ABN), what the customer is getting and not getting, the price with GST shown clearly, how long the price holds, and how to accept. The rest of this page covers each part, how to show GST, and a filled-in example with the arithmetic. More guides for Australian businesses are in the [Australia section](/au/).
+A good quote says who you are (with your ABN), what the customer is getting and not getting, the price with GST shown clearly, how long the price holds, and how to accept. The rest of this page covers each part, how to show GST, and a filled-in example with the arithmetic. For building work with progress payments and provisional sums, use the [construction quote template](/au/construction-quote-template/). More guides for Australian businesses are in the [Australia section](/au/).
 
 ## What a quote should include
 
