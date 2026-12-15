@@ -1,0 +1,49 @@
+Roofing estimate,,,
+Business name / license no. / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Roof details (layers / age / shingle type / stories / access),,,
+Scope of work (tear-off or overlay; what you will do),,,
+Excluded (decking beyond the per-sheet price; gutters; solar detach and reset; interior damage),,,
+MEASURING (type numbers in the last column; simple gable or hip only - sum the planes for other shapes),,,
+Footprint length incl. overhangs (ft),,,
+Footprint width incl. overhangs (ft),,,
+Pitch: rise per 12 in. of run (6 for a 6:12 roof),,,
+Pitch multiplier = SQRT(rise^2 + 144) / 12,,,"=ROUND(SQRT(D11^2+144)/12,4)"
+Roof area (sq ft) = length x width x multiplier,,,"=ROUND(D9*D10*D12,1)"
+Roof squares (area / 100),,,"=ROUND(D13/100,2)"
+Waste % (rule of thumb 10; more for cut-up roofs),,,
+Squares to order (rounded up),,,"=ROUNDUP(D14*(1+D15/100),0)"
+Bundles per square (check the manufacturer data sheet),,,
+Bundles to order,,,=D16*D17
+Item,Qty,Unit cost,Line total
+MATERIALS,,,
+,,,=B21*C21
+,,,=B22*C22
+,,,=B23*C23
+,,,=B24*C24
+,,,=B25*C25
+,,,=B26*C26
+,,,=B27*C27
+,,,=B28*C28
+Materials subtotal,,,=SUM(D21:D28)
+Materials markup (type % in column C),,,"=ROUND(D29*C30/100,2)"
+LABOR AND DISPOSAL (qty = hours or units; unit cost = rate),,,
+,,,=B32*C32
+,,,=B33*C33
+,,,=B34*C34
+,,,=B35*C35
+Labor and disposal subtotal,,,=SUM(D32:D35)
+Permit fee (pass-through at cost; type the amount in the last column),,,
+Sales tax rate % on materials (check your state revenue department),,,
+Sales tax,,,"=ROUND((D29+D30)*D38/100,2)"
+Total,,,=D29+D30+D36+D37+D39
+Deposit,,,
+Balance due,,,=D40-D41
+DECKING if found rotten after tear-off (NOT in the total above; qty = sheets found; unit cost = price per sheet installed),,,
+Replacement decking,,,=B44*C44
+Warranty (workmanship / manufacturer),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,

@@ -176,7 +176,7 @@ In everyday use an **estimate** is your expected price, a **bid** is a price sub
 
 Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). Type quantity and unit cost on each line. Type the contingency, overhead and profit and tax percentages in the Qty column of their rows, and the permit amount in the last column. Everything else updates. To send it, save as PDF. In Word, copy the table across and re-type the totals.
 
-For trade estimates, see the [electrical estimate template](/us/electrical-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
+For trade estimates, see the [roofing estimate template](/us/roofing-estimate-template/), the [electrical estimate template](/us/electrical-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 
 ## Before you send: checklist
 
