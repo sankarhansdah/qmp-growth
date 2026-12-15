@@ -1,0 +1,23 @@
+{
+  "alt": "Filled-in roofing estimate for a 15-square re-roof: 45 bundles of shingles and other materials with 15% markup, 48 hours labor, dumpster, permit and 7% example sales tax on materials, total $6,879.03",
+  "country": "us", "docTitle": "Estimate", "number": "E-3015", "currency": "USD",
+  "bizName": "Your Roofing Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your license no.",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Architectural shingles (bundles, 3 per square x 15 squares)", "q": "45", "p": "38" },
+    { "d": "Synthetic underlayment (rolls)", "q": "2", "p": "110" },
+    { "d": "Ice and water shield (rolls)", "q": "2", "p": "85" },
+    { "d": "Drip edge (10 ft pieces)", "q": "14", "p": "9" },
+    { "d": "Starter strip (bundles)", "q": "3", "p": "28" },
+    { "d": "Ridge cap (bundles)", "q": "3", "p": "52" },
+    { "d": "Roofing nails (boxes)", "q": "2", "p": "48" },
+    { "d": "Pipe boots, vents and flashing allowance", "q": "1", "p": "180" },
+    { "d": "Materials markup 15%", "q": "1", "p": "411.30" },
+    { "d": "Tear-off and install labor (hours)", "q": "48", "p": "60" },
+    { "d": "Dumpster and disposal", "q": "1", "p": "450" },
+    { "d": "Building permit (pass-through, no tax)", "q": "1", "p": "175" },
+    { "d": "Sales tax 7% on materials incl. markup ($3,153.30)", "q": "1", "p": "220.73" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Example figures and example 7% tax rate. Deposit 25% $1,719.76, balance $5,159.27 on completion. Decking found rotten after tear-off: $95.00 per 4x8 sheet installed, agreed in writing before replacing. Price valid 30 days."
+}
