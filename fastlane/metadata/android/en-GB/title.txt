@@ -1,1 +1,1 @@
-QMP: Quote & Invoice Maker
+Quotation Maker Pro: Quotes
