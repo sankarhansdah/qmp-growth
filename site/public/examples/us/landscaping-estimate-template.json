@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in landscaping estimate priced by area: planting beds $2,444, lawn $1,480, equipment and haul-away $493, plus 6% example sales tax, total $4,682.02",
+  "country": "us", "docTitle": "Estimate", "number": "E-4012", "currency": "USD",
+  "bizName": "Your Landscaping Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your license no.",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Area 1, front beds: 12 cu yd mulch at 3 in over 1,200 sq ft, 10 shrubs, 24 perennials, 90 ft edging, 3 cu yd compost, labor", "q": "1", "p": "2444" },
+    { "d": "Area 2, front lawn: 840 sq ft sod (800 sq ft plus 5% waste), soil prep, labor", "q": "1", "p": "1480" },
+    { "d": "Site: sod cutter rental (1 day), haul-away of old sod and debris", "q": "1", "p": "493" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:Sales tax", "rate1": "6", "rate2": "", "inclusive": false,
+  "notes": "Example figures and example 6% tax rate on the whole charge. Each area can be dropped; the price of that area comes off. 30% deposit to book ($1,404.61), balance on completion ($3,277.41). Plants replaced once within 90 days if they fail, except from drought, frost or neglect (example wording). Exclusions: irrigation repair, utility location, drainage and soil problems. Price valid 30 days."
+}
