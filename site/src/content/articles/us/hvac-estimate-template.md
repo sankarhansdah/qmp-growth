@@ -165,7 +165,7 @@ Contractors differ. Some give free estimates for replacements and charge a diagn
 
 Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type numbers in the Qty and Unit cost columns and the line totals, subtotals, tax and balance update. In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
 
-For other trades, see the [electrical estimate template](/us/electrical-estimate-template/) and the [roofing estimate template](/us/roofing-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
+For other trades, see the [electrical estimate template](/us/electrical-estimate-template/) and the [roofing estimate template](/us/roofing-estimate-template/). For outdoor work, see the [landscaping estimate template](/us/landscaping-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 
 ## Before you send: checklist
 

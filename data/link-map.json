@@ -62,6 +62,6 @@
   "us/landscaping-estimate-template": {
     "cluster": "landscaping estimate",
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/us/roofing-estimate-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
-    "links_in": ["/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/"]
+    "links_in": ["/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/us/roofing-estimate-template/", "/us/hvac-estimate-template/"]
   }
 }
