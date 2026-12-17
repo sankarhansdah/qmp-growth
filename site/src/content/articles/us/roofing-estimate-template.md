@@ -203,7 +203,7 @@ Contractors differ. Some give free estimates for replacements and charge for rep
 
 Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type the footprint, pitch, waste and bundles per square into the measuring block, then fill in the Qty and Unit cost columns. The squares, line totals, markup, tax and balance update. Prefer a form to a spreadsheet? Use the [free quote maker](/tools/quote-maker/). In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
 
-For other trades, see the [electrical estimate template](/us/electrical-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
+For other trades, see the [electrical estimate template](/us/electrical-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). For outdoor work, see the [landscaping estimate template](/us/landscaping-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 
 ## Before you send: checklist
 

@@ -1,0 +1,65 @@
+Landscaping estimate,,,
+Business name / license no. / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Scope by area (one line per area so the customer can drop one),,,
+Excluded (irrigation repair; utility location; soil or drainage problems; plant failure from neglect),,,
+MEASURING (type numbers in the last column),,,
+Bed area to mulch (sq ft),,,
+Mulch depth (inches),,,
+Mulch (cubic feet) = area x depth / 12,,,"=ROUND(D8*D9/12,2)"
+Mulch (cubic yards) = cubic feet / 27,,,"=ROUND(D10/27,2)"
+Mulch to order (whole yards),,,"=ROUNDUP(D11,0)"
+Sod area (sq ft),,,
+Sod waste % (rule of thumb 5),,,
+Sod to order (sq ft),,,"=ROUNDUP(D13*(1+D14/100),0)"
+Edging (linear ft),,,
+Item,Qty,Unit cost,Line total
+AREA 1 MATERIALS (e.g. beds: mulch / plants / edging / soil),,,
+,,,=B19*C19
+,,,=B20*C20
+,,,=B21*C21
+,,,=B22*C22
+,,,=B23*C23
+,,,=B24*C24
+Area 1 materials subtotal,,,"=SUM(D19:D24)"
+Area 1 labor (qty = hours; unit cost = what you pay per hour),,,=B26*C26
+Area 1 cost,,,=D25+D26
+AREA 2 MATERIALS (e.g. lawn: sod / seed / soil),,,
+,,,=B29*C29
+,,,=B30*C30
+,,,=B31*C31
+,,,=B32*C32
+,,,=B33*C33
+,,,=B34*C34
+Area 2 materials subtotal,,,"=SUM(D29:D34)"
+Area 2 labor (qty = hours; unit cost = what you pay per hour),,,=B36*C36
+Area 2 cost,,,=D35+D36
+SITE COSTS (equipment rental / disposal / delivery),,,
+,,,=B39*C39
+,,,=B40*C40
+,,,=B41*C41
+Site costs subtotal,,,"=SUM(D39:D41)"
+Total cost to you,,,=D27+D37+D42
+Margin you want % (of the selling price),,,
+Selling price before tax = cost / (1 - margin),,,"=ROUND(D43/(1-D44/100),2)"
+Same thing as a markup on cost (%),,,"=ROUND(D44/(100-D44)*100,1)"
+Area 1 price (whole dollars),,,"=ROUND(D27/(1-D44/100),0)"
+Area 2 price (whole dollars),,,"=ROUND(D37/(1-D44/100),0)"
+Site costs price (whole dollars),,,"=ROUND(D42/(1-D44/100),0)"
+Price to quote (sum of the three prices),,,=D47+D48+D49
+Sales tax rate % to charge the customer (0 if none; check your state revenue department),,,
+Sales tax,,,"=ROUND(D50*D51/100,2)"
+Total,,,=D50+D52
+Deposit,,,
+Balance due,,,=D53-D54
+MAINTENANCE (recurring): visits per month / price per visit / monthly fee,,,
+Visits per month (qty) x price per visit (unit cost),,,=B57*C57
+Months in the season (qty); season total before tax,,,=D57*B58
+Tax on one monthly invoice (uses the rate above),,,"=ROUND(D57*D51/100,2)"
+Monthly invoice,,,=D57+D59
+Plant warranty (what is covered / how long / what voids it),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
