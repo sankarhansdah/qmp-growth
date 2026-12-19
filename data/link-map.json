@@ -67,6 +67,6 @@
   "us/auto-repair-estimate-template": {
     "cluster": "auto repair estimate",
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
-    "links_in": ["/us/free-estimate-template/"]
+    "links_in": ["/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/hvac-estimate-template/"]
   }
 }
