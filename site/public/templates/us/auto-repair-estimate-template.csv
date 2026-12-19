@@ -1,0 +1,54 @@
+Auto repair estimate,,,
+Shop name / registration or license no. / phone / email,,,
+Estimate no. / date and time / valid until,,,
+Customer name / phone / email,,,
+Vehicle (year / make / model / VIN / plate),,,
+Odometer in,,,
+Customer's complaint (in their words),,,
+Diagnosis or inspection findings (and diagnosis fee if any),,,
+Item,Qty,Unit cost,Line total
+PARTS (write each part's condition: new / used / rebuilt / reconditioned; OEM or aftermarket),,,
+,,,=B11*C11
+,,,=B12*C12
+,,,=B13*C13
+,,,=B14*C14
+,,,=B15*C15
+,,,=B16*C16
+,,,=B17*C17
+,,,=B18*C18
+Parts subtotal,,,=SUM(D11:D18)
+LABOR (qty = hours; unit cost = hourly rate or flat-rate price; body shops: list body and paint and refinish lines separately),,,
+,,,=B21*C21
+,,,=B22*C22
+,,,=B23*C23
+,,,=B24*C24
+Labor subtotal,,,=SUM(D21:D24)
+Shop supplies and other charges (type the amount in the last column; not taxed in this file),,,
+Subtotal before tax,,,=D19+D25+D26
+Sales tax rate % (check your state revenue department),,,
+Tax applies to: 1 = parts only; 2 = parts and labor (check your state),,,
+Sales tax,,,"=ROUND(IF(D29=2,D19+D25,D19)*D28/100,2)"
+Total,,,=D27+D30
+Deposit,,,
+Balance due,,,=D31-D32
+EXTRA WORK LOG (fill in before any work beyond the estimate),,,
+Extra work lines: qty and unit cost; the totals below update,,,
+Estimate before tax,,,=D27
+State limit on going over the estimate % (Washington: 110; check your state),,,
+Most you can charge before tax without new approval,,,"=IF(D37="""","""",ROUND(D36*D37/100,2))"
+,,,=B39*C39
+,,,=B40*C40
+,,,=B41*C41
+,,,=B42*C42
+Extra work subtotal,,,=SUM(D39:D42)
+Of which parts (type the amount),,,
+Sales tax on extra parts,,,"=ROUND(D44*D28/100,2)"
+Revised total before tax,,,=D27+D43
+Over the limit?,,,"=IF(D38="""","""",IF(D46>D38,""YES: get approval first"",""No""))"
+Revised total with tax,,,=D31+D43+D45
+Extra work approved by (name / phone) / how (oral or written) / date / time / employee who asked,,,
+Warranty on parts and labor,,,
+Storage charge per day after you tell the customer the work is done,,,
+Price valid until,,,
+Authorized by customer (signature / date),,,
+Made with Quotation Maker Pro,,,
