@@ -1,0 +1,17 @@
+{
+  "alt": "Filled-in auto repair estimate for a front brake job: pads, two rotors, hardware kit and brake fluid ($228.00 parts), 2.5 hours labor, $15.00 shop supplies and 7% example sales tax on parts only, total $533.96",
+  "country": "us", "docTitle": "Estimate", "number": "E-2041", "currency": "USD",
+  "bizName": "Your Auto Repair", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your shop registration no.",
+  "clientName": "Customer name", "clientAddress": "2016 sedan, odometer 84,210",
+  "items": [
+    { "d": "Front brake pads, new, aftermarket (set)", "q": "1", "p": "58" },
+    { "d": "Front brake rotors, new, aftermarket", "q": "2", "p": "72" },
+    { "d": "Brake hardware kit, new", "q": "1", "p": "14" },
+    { "d": "Brake fluid, DOT 3 (quart)", "q": "1", "p": "12" },
+    { "d": "Labor: replace front pads and rotors, bleed brakes (hours)", "q": "2.5", "p": "110" },
+    { "d": "Shop supplies (cleaner, grease, rags), no tax in this example", "q": "1", "p": "15" },
+    { "d": "Sales tax 7% on parts only ($228.00)", "q": "1", "p": "15.96" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Example figures and example 7% tax rate. Estimate valid 14 days. Call before any work beyond this estimate; added work is noted with date, time, who approved and the added cost before it starts."
+}
