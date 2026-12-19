@@ -14,12 +14,12 @@ cluster: auto repair estimate
 published: 2026-12-19
 updated: 2026-12-19
 lastReviewed: 2026-12-19
-reviewBy: 2027-06-19
+reviewBy: 2027-05-31
 faq:
   - q: "What should be included in a car repair estimate?"
     a: "Shop details, customer and vehicle (year, make, model, VIN, odometer), the complaint, parts with their condition (new, used, rebuilt, OEM or aftermarket), labor, shop supplies, tax, a valid-until date, how extra work gets approved, and the customer's signature."
   - q: "Does a mechanic have to give you a written estimate?"
-    a: "It depends on the state. Washington requires a written price estimate before parts or labor unless the customer is offered the alternatives in the statute. Florida requires one when the repair will exceed $100, unless the customer waives it in writing. Check your own state's auto repair agency."
+    a: "It depends on the state. Washington requires a written price estimate before parts or labor unless the customer is offered the alternatives in the statute. Florida requires one when the repair will exceed $150, unless the customer waives it in writing. Check your own state's auto repair agency."
   - q: "What if the repairs cost more than the estimate?"
     a: "Stop and get approval before doing the extra work, and write down the date, time, what was added, the added cost and who approved it. In Washington the shop may not charge more than 110% of the written estimate, excluding sales tax, without that authorization. Your state may set a different limit."
   - q: "Is labor taxable on a car repair?"
@@ -37,8 +37,8 @@ sources:
     url: "https://app.leg.wa.gov/rcw/default.aspx?cite=46.71.025"
   - title: "California Bureau of Automotive Repair: What you need to know about repair estimates and invoices"
     url: "https://bar.ca.gov/wir"
-  - title: "Florida Statutes 559.905 (2023): Written motor vehicle repair estimate and disclosure statement"
-    url: "https://flsenate.gov/Laws/statutes/2023/559.905"
+  - title: "Florida Statutes 559.905 (2025): Written motor vehicle repair estimate and disclosure statement"
+    url: "https://flsenate.gov/Laws/statutes/2025/559.905"
   - title: "Texas Comptroller: Motor Vehicle Repair (Publication 94-113)"
     url: "https://comptroller.texas.gov/taxes/publications/94-113.php"
   - title: "New York State Dept. of Taxation and Finance: Auto repair shops"
@@ -72,7 +72,7 @@ Put these on every estimate. The template has a row for each, and the same secti
 | Warranty | What you cover on parts and on labor |
 | Authorization | Customer signature and date |
 
-Two things on that list are rules in some states, not just good practice. California's Bureau of Automotive Repair says an estimate must contain a description of the specific job and the estimated price for all parts and labor, and that each part is new unless the estimate specifically identifies it as used, rebuilt or reconditioned ([California BAR](https://bar.ca.gov/wir)). Florida's statute lists the contents of the written estimate, including the shop's and customer's name, address and phone, the date and time, and a statement of the daily storage charge, with no storage charge accruing for 3 working days after the customer is notified the work is done ([Florida Statutes 559.905](https://flsenate.gov/Laws/statutes/2023/559.905)). That is the 2023 text of the statute, so check the current version. Other states differ.
+Two things on that list are rules in some states, not just good practice. California's Bureau of Automotive Repair says an estimate must contain a description of the specific job and the estimated price for all parts and labor, and that each part is new unless the estimate specifically identifies it as used, rebuilt or reconditioned ([California BAR](https://bar.ca.gov/wir)). Florida's statute lists the contents of the written estimate, including the shop's and customer's name, address and phone, the date and time, and a statement of the daily storage charge, with no storage charge accruing for 3 working days after the customer is notified the work is done ([Florida Statutes 559.905](https://flsenate.gov/Laws/statutes/2025/559.905)). That is the 2025 text of the statute, so check the current version. Other states differ.
 
 An estimate is not an invoice. Leave invoice items such as invoice number and payment due date off it.
 
@@ -107,7 +107,7 @@ The $15.00 shop supplies line is left untaxed in this example. Whether it is tax
 
 If you quote one price and do not itemize parts and labor, the tax works differently in some states. In Texas, the Comptroller says that if you itemize parts and labor charges you must collect sales tax on the parts and the repair labor is not taxable. With a lump-sum invoice you do not collect tax from the customer, and you pay tax on the parts you buy ([Texas Comptroller, Pub. 94-113](https://comptroller.texas.gov/taxes/publications/94-113.php)).
 
-On the brake job at the same 7%, the lump sum is $518.00 with no tax line. The $15.96 of tax on the parts is now your cost, so the price has to cover it. Itemizing, as above, puts it on the customer's estimate where it belongs. This is the Texas rule only. Do not assume your state works the same way.
+On the brake job at the same 7%, the lump sum is $518.00 with no tax line. The sales tax you pay your supplier on the parts is now your cost, so the price has to cover it. This is the Texas rule only. Do not assume your state works the same way.
 
 ### Body shop estimates
 
@@ -121,7 +121,7 @@ The rule that matters most on an estimate is simple: get the customer's approval
 
 **California.** All repairs must be authorized, and the authorization must be obtained and recorded on the estimate before beginning any repairs ([California BAR](https://bar.ca.gov/wir)).
 
-**Florida.** If the repair will exceed $100, the shop prepares a written estimate before any diagnostic work or repair, and presents a separate boxed notice in at least 12-point capitals. The customer checks one option and signs. One option waives the written estimate ([Florida Statutes 559.905](https://flsenate.gov/Laws/statutes/2023/559.905)).
+**Florida.** If the repair will exceed $150, the shop prepares a written estimate before any diagnostic work or repair, and presents a separate boxed notice in at least 12-point capitals. The customer checks one option and signs. One option waives the written estimate ([Florida Statutes 559.905](https://flsenate.gov/Laws/statutes/2025/559.905)).
 
 For every other state, check your state's consumer affairs or auto repair agency, because your limit and your wording may be different.
 
@@ -200,7 +200,7 @@ For other trades, see the [electrical estimate template](/us/electrical-estimate
 
 - [Washington RCW 46.71.025](https://app.leg.wa.gov/rcw/default.aspx?cite=46.71.025)
 - [California Bureau of Automotive Repair: Estimates and invoices](https://bar.ca.gov/wir)
-- [Florida Statutes 559.905 (2023)](https://flsenate.gov/Laws/statutes/2023/559.905)
+- [Florida Statutes 559.905 (2025)](https://flsenate.gov/Laws/statutes/2025/559.905)
 - [Texas Comptroller: Motor Vehicle Repair (Publication 94-113)](https://comptroller.texas.gov/taxes/publications/94-113.php)
 - [New York State Dept. of Taxation and Finance: Auto repair shops](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/auto_repair.htm)
 - [California BAR: Taxable and non-taxable labor for auto repairs and service (Spring 2022)](https://www.bar.ca.gov/arsc/newsletters/newsletter/spring-2022/taxable-and-non-taxable-labor-for-auto-repairs-and-service)
