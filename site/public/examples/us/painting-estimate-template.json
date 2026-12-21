@@ -1,0 +1,12 @@
+{
+  "alt": "Filled-in painting estimate for one living room, walls and ceiling, two coats: paint and supplies $263, labor $565, price before tax $828.00",
+  "country": "us", "docTitle": "Estimate", "number": "E-3007", "currency": "USD",
+  "bizName": "Your Painting Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your license no.",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Living room 15 x 12 ft, 8 ft ceiling: paint (4 gal, two coats walls and ceiling) and supplies", "q": "1", "p": "263" },
+    { "d": "Living room: prep (patch, sand, caulk, mask) and two coats on 561 sq ft of walls and ceiling", "q": "1", "p": "565" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Example figures. Sales tax depends on your state and is not added here. Walls 381 sq ft (door and two windows deducted) plus ceiling 180 sq ft, two coats. Excluded: wallpaper removal, drywall repair beyond patching, mold. 30% deposit to book ($248.40), balance on completion ($579.60). Price valid 30 days. Changes in scope priced and agreed in writing first."
+}
