@@ -147,7 +147,7 @@ Check: 180 + 640 + 2,350 + 780 + 160 = 4,110. Add an exclusion line for rotted w
 
 ### Warranty and exclusions: wording to write down
 
-A painting warranty is practice, not law, so decide the terms and put them on the estimate. Three questions to answer:
+Decide your warranty terms yourself and put them on the estimate; check your state for any warranty rules that apply to you. Three questions to answer:
 
 - **What is covered?** For example: "We touch up peeling or blistering on surfaces we painted for 1 year."
 - **What voids it?** For example: "Not covered: moisture or leak damage, new cracks from settling, damage after completion."
@@ -187,20 +187,20 @@ Take the living room at $828 before tax, split as $263 materials and $565 labor,
 
 The example assumes the $197 material cost already includes any tax you paid your supplier, and that you bill materials at the same margin as the rest, never below what you paid. The 6% rate is made up.
 
-- **Texas, residential repair and remodel.** Under a lump-sum contract, the contractor pays tax on supplies and materials when buying them and does not charge the customer tax. Under a separated contract the contractor collects tax on the materials charge, which must be at least what the contractor paid for them, and "the construction labor charge is not taxable" ([Texas Comptroller, Pub. 94-116](https://comptroller.texas.gov/taxes/publications/94-116.php)). The publication also says repair or remodeling includes reroofing and repainting, and that for nonresidential property the total charge is taxable. Whether a particular repaint counts as repair, remodel or maintenance is decided by the bulletin's definitions, so read them for your job.
+- **Texas, residential repair and remodel.** Under a lump-sum contract, the contractor pays tax on supplies and materials when buying them and does not charge the customer tax. Under a separated contract the contractor collects tax on the materials charge, which must be at least what the contractor paid for them, and "the construction labor charge is not taxable" ([Texas Comptroller, Pub. 94-116](https://comptroller.texas.gov/taxes/publications/94-116.php)). The publication also says repair or remodeling includes reroofing and repainting, and that for nonresidential property the total charge is taxable. It adds that "if the repainting is maintenance (as defined in this bulletin), tax is not due on the repainting labor." Whether a particular repaint counts as repair, remodel or maintenance is decided by the bulletin's definitions, so read them for your job.
 - **New Jersey, painting as a maintenance service.** The bulletin names painters as contractors and lists "Painting interior or exterior of house" among its examples of maintenance services. It says the contractor charges tax on the labor portion when performing a taxable maintenance service, that the bill should separately state materials and labor, that the contractor may not charge tax on the cost of materials, and that if the contractor charges a lump sum without separating materials from labor, the customer pays tax on the total bill ([NJ Division of Taxation, S&U-2](https://nj.gov/treasury/taxation/pdf/pubs/sales/su2.pdf)).
 
-So a separated bill matters in both states, in opposite ways. Local rates (city, county) are added on top in many states. To check yours: search "[your state] department of revenue painting sales tax", read the guidance on the .gov site, and ask a tax professional if it is unclear. The template has a tax-method cell with these four options.
+So a separated bill matters in both states, in opposite ways. In Texas the Comptroller says you collect state sales tax "plus any local tax", so a local rate sits on top of the state rate. To check yours: search "[your state] department of revenue painting sales tax", read the guidance on the .gov site, and ask a tax professional if it is unclear. The template has a tax-method cell with these four options.
 
 ## Older homes: what to check before you quote
 
-If the home was built before 1978, check the federal lead rules before you quote, because sanding and scraping old paint may fall under them, and the cost of doing it properly belongs in the price. We have not verified the details against a source on our list, so this page does not state them. Put a line on the estimate for how you will handle it, and ask your state licensing board or the federal agency that runs the rule what applies to you.
+If the home was built before 1978, check the federal lead rules before you quote, and put the cost of any extra work they require in the price. We have not verified the details against a source on our list, so this page does not state them. Put a line on the estimate for how you will handle it, and ask your state licensing board or the federal agency that runs the rule what applies to you.
 
 ## Deposits, validity and change orders
 
 These are practice, not rules. Check your state for limits on deposits.
 
-- **Deposit:** the example uses 30%. Paint and supplies are bought up front, so a deposit that covers them keeps you from financing the job. State limits on deposits vary, so check yours before you set one.
+- **Deposit:** the example uses 30%. Paint and supplies are bought up front, so a deposit that covers them keeps you from financing the job. Check your state for any limit on deposits before you set one.
 - **Validity:** the example uses 30 days. Paint and labor costs move. Write the actual date.
 - **Change orders:** if the customer adds a room, or you find rot or a stain that needs treating, price it in writing before doing it.
 
