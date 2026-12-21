@@ -1,6 +1,6 @@
 ---
 title: "Painting Estimate Template (Free, With Gallon Math)"
-description: "Download a free painting estimate template with no email gate, then follow a filled-in room estimate with every number added up, margin vs markup and tax by state."
+description: "Free painting estimate template, no email gate. A filled-in room estimate with every number added up, margin vs markup, and sales tax in two states."
 market: us
 slug: painting-estimate-template
 primaryKeyword: painting estimate template
@@ -65,7 +65,7 @@ Put these on every estimate. The template has a row for each.
 
 Licensing rules for painters differ by state, so check your state licensing board for what your estimate must show.
 
-If the home was built before 1978, check the federal lead rules before you quote. We have not cited a source for the specifics here, so look them up from the government agency that publishes them rather than from this page.
+For homes built before 1978, see "Older homes" below.
 
 <!-- SANKAR: add 1-2 lines on electrical items a repaint touches (switch and outlet cover plates, taping off fixtures, isolating circuits before removing fittings) -->
 
