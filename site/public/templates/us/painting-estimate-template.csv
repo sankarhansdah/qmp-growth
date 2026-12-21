@@ -1,0 +1,55 @@
+Painting estimate,,,
+Business name / license no. (if your state requires one) / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Scope: surfaces IN (walls / ceilings / trim / doors / cabinets) and prep level (patch / sand / caulk / prime),,,
+Excluded (wallpaper removal; drywall repair beyond patching; mold; furniture moving if not included),,,
+Home built before 1978? Check the federal lead rules before you quote,,,
+MEASURING: one room (copy this block for each room; type numbers in the last column),,,
+Room length (ft),,,
+Room width (ft),,,
+Wall height (ft),,,
+Doors (count),,,
+Windows (count),,,
+Area of one door (sq ft; a 3 x 7 ft door is 21),,,
+Area of one window (sq ft; example 15),,,
+Wall area = perimeter x height - openings (sq ft),,,=2*(D9+D10)*D11-D12*D14-D13*D15
+Ceiling area (sq ft),,,=D9*D10
+Paint the ceiling? (1 = yes; 0 = no),,,
+Coats,,,
+Paint area = (walls + ceiling) x coats (sq ft),,,=(D16+D17*D18)*D19
+Coverage per gallon (sq ft; read the can; example 350),,,
+Gallons needed,,,"=ROUND(D20/D21,2)"
+Gallons to order (whole gallons),,,"=ROUNDUP(D22,0)"
+Painting speed (sq ft per hour; your own number; example 150),,,
+Painting hours,,,"=ROUND(D20/D24,1)"
+Item,Qty,Unit cost,Line total
+MATERIALS (paint by brand / line / sheen / color; primer; caulk; tape; plastic),,,
+,,,=B28*C28
+,,,=B29*C29
+,,,=B30*C30
+,,,=B31*C31
+Materials cost,,,=SUM(D28:D31)
+Prep labor (qty = hours; unit cost = what you pay per hour),,,=B33*C33
+Painting labor (qty = painting hours above; unit cost = what you pay per hour),,,=B34*C34
+Labor cost,,,=D33+D34
+Direct cost,,,=D32+D35
+Overhead % of direct cost (your own number; example 10),,,
+Cost with overhead,,,"=ROUND(D36*(1+D37/100),2)"
+Margin you want % (of the selling price),,,
+Selling price before tax = cost / (1 - margin),,,"=ROUND(D38/(1-D39/100),2)"
+Same thing as a markup on cost (%),,,"=ROUND(D39/(100-D39)*100,1)"
+Price to quote (whole dollars),,,"=ROUND(D40,0)"
+Materials line price = materials cost / (1 - margin) (whole dollars),,,"=ROUND(D32/(1-D39/100),0)"
+Labor line price (the rest of the price),,,=D42-D43
+Sales tax rate % (check your state revenue department),,,
+Tax method: 1 = none charged to customer; 2 = tax on materials line; 3 = tax on labor line; 4 = tax on whole price,,,
+Sales tax,,,"=ROUND(CHOOSE(D46,0,D43*D45/100,D44*D45/100,D42*D45/100),2)"
+Total,,,=D42+D47
+Deposit,,,
+Balance due,,,=D48-D49
+Warranty (what is covered / how long / what voids it),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
