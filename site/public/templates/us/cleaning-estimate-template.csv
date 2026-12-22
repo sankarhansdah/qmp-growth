@@ -1,0 +1,44 @@
+Cleaning estimate,,,
+Business name / phone / email / license or insurance details if your state or city requires them,,,
+Estimate no. / date / valid until,,,
+Customer name / service address,,,
+Access (keys or entry code / alarm / pets / parking),,,
+Type of visit (first-time deep clean / one-time / recurring: weekly / biweekly / monthly),,,
+Rooms and tasks INCLUDED (list by room: kitchen / bathrooms / bedrooms / living areas / floors),,,
+NOT included (mold; biohazard; heavy debris or hoarding; high reach; inside cabinets unless listed),,,
+Who supplies products and equipment,,,
+PRICE BUILD-UP (your cost; type numbers in the last column),,,
+Number of cleaners,,,
+Hours per cleaner,,,
+Crew cost per cleaner-hour (wage plus payroll costs; your own number; example 23),,,
+Labor cost,,,=D11*D12*D13
+Supplies for this visit,,,
+Vehicle / travel for this visit,,,
+Direct cost,,,=D14+D15+D16
+Overhead % of direct cost (insurance / software / phone; your own number; example 10),,,
+Cost with overhead,,,"=ROUND(D17*(1+D18/100),2)"
+Margin you want % (of the selling price),,,
+Price = cost / (1 - margin),,,"=ROUND(D19/(1-D20/100),2)"
+Same thing as a markup on cost (%),,,"=ROUND(D20/(100-D20)*100,1)"
+Price to quote for the visit (whole dollars),,,"=ROUND(D21,0)"
+Visits per month (recurring work only; 3 a week is about 13),,,
+Monthly price for recurring work,,,=D23*D24
+Add-ons (priced separately),Qty,Unit price,Line total
+,,,=B27*C27
+,,,=B28*C28
+,,,=B29*C29
+,,,=B30*C30
+Add-ons total,,,=SUM(D27:D30)
+Subtotal before tax (visit price + add-ons),,,=D23+D31
+Sales tax rate % (check your state revenue department),,,
+Tax method: 1 = none charged to customer; 2 = tax on the whole subtotal,,,
+Sales tax,,,"=IF(D34=2,ROUND(D32*D33/100,2),0)"
+Total,,,=D32+D35
+Deposit (if you ask for one),,,
+Balance due,,,=D36-D37
+Cancellation and lockout policy (notice needed / fee),,,
+Payment method and when payment is due,,,
+This is an estimate: the final price is confirmed if the home differs from what was described,,,
+Price valid until,,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
