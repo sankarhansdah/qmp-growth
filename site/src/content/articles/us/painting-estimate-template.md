@@ -214,7 +214,7 @@ In everyday use an **estimate** is your expected price, a **quote** is a firm pr
 
 Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type the room length, width, height, openings, coats, coverage and your painting speed into the measuring block, add your paint and supply lines, fill in prep hours, hourly cost, overhead, margin and tax, and the gallons, price, tax and balance update. For more than one room, copy the measuring block and add up the prices. In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
 
-For other trades, see the [roofing estimate template](/us/roofing-estimate-template/), the [landscaping estimate template](/us/landscaping-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
+For other trades, see the [roofing estimate template](/us/roofing-estimate-template/), the [landscaping estimate template](/us/landscaping-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/) and the [cleaning estimate template](/us/cleaning-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 
 ## Before you send: checklist
 

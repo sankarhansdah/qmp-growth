@@ -216,7 +216,7 @@ In everyday use an **estimate** is your expected price, a **quote** is a firm pr
 
 Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type the bed area, depth and sod area into the measuring block, fill in the Qty and Unit cost columns for each area, set your margin, tax rate and deposit, and the area prices, total and balance update. In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
 
-For other trades, see the [roofing estimate template](/us/roofing-estimate-template/), the [electrical estimate template](/us/electrical-estimate-template/), the [painting estimate template](/us/painting-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
+For other trades, see the [roofing estimate template](/us/roofing-estimate-template/), the [electrical estimate template](/us/electrical-estimate-template/), the [painting estimate template](/us/painting-estimate-template/), the [cleaning estimate template](/us/cleaning-estimate-template/) and the [HVAC estimate template](/us/hvac-estimate-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 
 ## Before you send: checklist
 

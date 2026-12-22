@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in cleaning estimate for a first-time deep clean of a 3-bedroom, 2-bathroom house with inside oven and inside fridge add-ons, total $348.00",
+  "country": "us", "docTitle": "Estimate", "number": "E-4012", "currency": "USD",
+  "bizName": "Your Cleaning Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "",
+  "clientName": "Client name", "clientAddress": "Service address",
+  "items": [
+    { "d": "First-time deep clean, 3-bed 2-bath house, two cleaners, about 3.5 hours each, products and equipment supplied", "q": "1", "p": "288" },
+    { "d": "Add-on: inside oven", "q": "1", "p": "35" },
+    { "d": "Add-on: inside fridge", "q": "1", "p": "25" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Example figures. Sales tax depends on your state and is not added here. Not included: mold, biohazard, heavy debris, high reach. The price is confirmed if the home differs from what was described. 25% deposit to book ($87.00), balance on the day ($261.00). Price valid 14 days."
+}
