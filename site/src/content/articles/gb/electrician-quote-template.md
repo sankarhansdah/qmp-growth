@@ -1,5 +1,5 @@
 ---
-title: "Electrician Quote Template UK (Free, With Certificates and VAT)"
+title: "Electrician Quote Template UK (Free, With VAT)"
 description: "Free electrician quote template for UK sole traders and small firms, with a worked shower-circuit example, certificate wording and VAT shown three ways."
 market: gb
 slug: electrician-quote-template
@@ -12,7 +12,7 @@ published: 2026-12-24
 updated: 2026-12-24
 lastReviewed: 2026-12-24
 reviewBy: 2027-03-24
-hreflangGroup: electrician-quote
+hreflangGroup: ""
 faq:
   - q: "What should be included in an electrician's quote?"
     a: "Your details and the customer's, the site address, the scope of work, labour and materials, VAT if you charge it, what is excluded, the certificate the customer will receive, who notifies building control where the work needs it, how long the price is valid and the payment terms. The template has a line for each."
@@ -49,7 +49,7 @@ sources:
 
 **Download the free template: [electrician-quote-template.csv](/templates/gb/electrician-quote-template.csv).** It opens in Excel or Google Sheets, needs no sign-up, and has lines for labour, materials, VAT, exclusions, the certificate the customer receives and who notifies building control. The subtotal, VAT and total are formulas.
 
-A good electrician's quote does four things: it prices labour and materials clearly, it says what is not included, it says which certificate the customer gets, and it shows VAT correctly for your situation. The sections below cover each, with one job priced both ways. More guides are in the [UK section](/uk/).
+A good electrician's quote does four things: it prices labour and materials clearly, it says what is not included, it says which certificate the customer gets, and it shows VAT correctly for your situation. The sections below cover each, with one job priced both ways. More guides are in the [UK section](/uk/), and a trade-neutral version is the [general quotation template](/quotation-template/).
 
 ## What an electrician's quote should include
 
@@ -147,7 +147,7 @@ The arithmetic for B: £330.00 + £159.50 = £489.50. £489.50 × 20% = £97.90.
 
 ![Filled-in UK electrician quote for a new electric shower circuit: labour 6 hours at £55.00, materials £159.50, subtotal £489.50, VAT at 20% £97.90, total £587.40](/images/examples/gb/electrician-quote-template.png)
 
-[Open this example in the free quote maker](/tools/quote-maker/?example=gb/electrician-quote-template) and change the numbers to yours, then download the PDF.
+[Open this example in the free quote maker](/tools/quote-maker/?example=gb/electrician-quote-template) and change the numbers to yours, then download the PDF. More files are on the [templates page](/templates/).
 
 **Job 2: replace one socket and add two sockets to an existing ring, outside a special location.** This is an addition and alteration to an existing installation outside a special location, so it is not notifiable (AD P 2.7). It is still certificated to BS 7671 (3.13). Labour is 3 hours at £55.00 = £165.00. Materials cost £38.00 plus 10% = £41.80. Subtotal £206.80. If VAT registered, VAT is £41.36 and the total is £248.16. The quote line changes in one way: it says "no notification", and still names the certificate.
 
