@@ -19,7 +19,7 @@ faq:
   - q: "Which certificate do I give the customer?"
     a: "Approved Document P says registered competent persons should complete a BS 7671 electrical installation certificate for every job they undertake and give it to the person ordering the work. It also says inspection and test forms should be given to the person ordering the work. Write on the quote which document your scheme or procedure uses."
   - q: "Is this job notifiable under Part P?"
-    a: "Part P is the Building Regulations requirement for electrical safety in dwellings in England. Approved Document P says additions and alterations to existing installations outside special locations, and replacements, repairs and maintenance anywhere, are not notifiable. In a room with a bath or shower, new circuits are notifiable. The full list is in regulation 12(6A) of the Building Regulations 2010, which this page does not reproduce."
+    a: "Part P is the Building Regulations requirement for electrical safety in dwellings in England. Approved Document P says additions and alterations to existing installations outside special locations, and replacements, repairs and maintenance anywhere, are not notifiable. Notifiable work, per regulation 12(6A) as printed in Approved Document P, is installing a new circuit, replacing a consumer unit, and any addition or alteration to existing circuits in a special location (the space around a bath or shower, or a room with a swimming pool or sauna heater)."
   - q: "Do I have to charge VAT on a quote?"
     a: "Only if you are VAT registered. GOV.UK says you must register if your taxable turnover for the last 12 months goes over £90,000, and you can choose to register below that. The standard rate is 20%."
   - q: "Does the reverse charge apply to a quote for a private householder?"
@@ -92,11 +92,13 @@ The next section is about England. Part P is a Building Regulations requirement 
 
 ### Which jobs are notifiable
 
-Approved Document P says all other electrical installation work is not notifiable, namely "additions and alterations to existing installations outside special locations, and replacements, repairs and maintenance anywhere" ([AD P, 2.5 and 2.7](https://assets.publishing.service.gov.uk/media/5a802da7ed915d74e622ceed/BR_PDF_AD_P_2013.pdf)). In a room with a bath or shower, minor additions and alterations to existing circuits in the zone shown in its Diagram 2, and new circuits, are notifiable (2.6). Two of its examples: installing a built-in cooker is not notifiable unless a new cooker circuit is needed, and connecting an electric gate to an existing isolator is not notifiable, but a new circuit from the consumer unit to the isolator is (2.8).
+Approved Document P prints regulation 12(6A) of the Building Regulations 2010. Notifiable work is: (a) the installation of a new circuit, (b) the replacement of a consumer unit, and (c) any addition or alteration to existing circuits in a special location. A special location is the space around a bath tub, shower tray or shower head (up to 2.25 metres high, and 0.6 metres from the bath or tray, or 1.2 metres from the shower head where there is no tray), or a room containing a swimming pool or sauna heater (2.5 and 2.6).
+
+All other electrical installation work is not notifiable, namely "additions and alterations to existing installations outside special locations, and replacements, repairs and maintenance anywhere" ([AD P, 2.5 to 2.7](https://assets.publishing.service.gov.uk/media/5a802da7ed915d74e622ceed/BR_PDF_AD_P_2013.pdf)). Two of its examples: installing a built-in cooker is not notifiable unless a new cooker circuit is needed, and connecting an electric gate to an existing isolator is not notifiable, but a new circuit from the consumer unit to the isolator is (2.8).
 
 Part P also reaches beyond the house itself. It covers fixed lighting outside, outbuildings such as sheds and detached garages, common parts of flats, and business premises connected to the same meter as a dwelling. It does not apply to business premises in the same building as a dwelling with separate metering (2.2 and 2.3).
 
-The full list of notifiable work is in regulation 12(6A) of the Building Regulations 2010, which we have not reproduced. Check it for anything not covered by the examples above, such as consumer unit replacement.
+We have used the wording as printed in the 2013 edition. If you are unsure whether a job is notifiable, ask your registration scheme or local building control.
 
 ### Who certifies, and what to put on the quote
 
@@ -130,7 +132,7 @@ For construction work to VAT-registered customers in the Construction Industry S
 
 All figures are **illustrative example prices, not recommended rates.** Set your own.
 
-**Job 1: new circuit for an electric shower in an existing house.** The bathroom is a room with a bath or shower, so a new circuit is notifiable (AD P 2.6). Labour is 6 hours at £55.00. Materials cost £145.00, plus a 10% mark-up.
+**Job 1: new circuit for an electric shower in an existing house.** The bathroom is a room with a bath or shower, so a new circuit is notifiable (regulation 12(6A)(a), AD P 2.5). Labour is 6 hours at £55.00. Materials cost £145.00, plus a 10% mark-up.
 
 | | A. Not VAT registered | B. VAT registered, private customer |
 |---|---|---|
