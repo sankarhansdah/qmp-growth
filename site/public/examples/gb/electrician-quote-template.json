@@ -1,0 +1,12 @@
+{
+  "alt": "Filled-in UK electrician quote for a new electric shower circuit: labour 6 hours at £55.00, materials £159.50, subtotal £489.50, VAT at 20% £97.90, total £587.40",
+  "country": "gb", "docTitle": "Quote", "number": "Q-2026-018", "currency": "GBP",
+  "bizName": "Your Electrical Ltd", "bizAddress": "Your address", "bizContact": "07000 000000", "bizTaxId": "Your VAT number",
+  "clientName": "Customer name", "clientAddress": "Site address",
+  "items": [
+    { "d": "Labour: new circuit for electric shower, consumer unit to shower, testing (hours)", "q": "6", "p": "55" },
+    { "d": "Materials: cable, isolator, breaker and fittings (cost plus 10%)", "q": "1", "p": "159.50" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:VAT", "rate1": "20", "rate2": "", "inclusive": false,
+  "notes": "Example figures only. Includes certificate and Building Regulations notification. Excludes making good plaster and decoration, and remedial work on the existing installation. Valid for 30 days."
+}

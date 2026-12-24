@@ -78,5 +78,10 @@
     "cluster": "cleaning estimate",
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/painting-estimate-template/", "/us/landscaping-estimate-template/", "/us/construction-estimate-template/", "/us/roofing-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/free-estimate-template/", "/us/painting-estimate-template/", "/us/landscaping-estimate-template/"]
+  },
+  "gb/electrician-quote-template": {
+    "cluster": "electrician quote",
+    "links_out": ["/uk/", "/tools/quote-maker/", "/uk/cis-invoice-template/"],
+    "links_in": []
   }
 }
