@@ -1,0 +1,30 @@
+Electrician quote,,,,
+Business or trading name (sole traders: your own name and any business name),,,,
+Address / phone / email,,,,
+Registration scheme and number (if you have one),,,,
+VAT number (leave blank if not VAT registered),,,,
+Quote number / date / valid until,,,,
+Customer name / contact,,,,
+Site address,,,,
+Scope of work (rooms or circuits; number of points; who supplies fittings),,,,
+Description,Type,Qty,Unit price (GBP),Amount (GBP)
+,Labour (hours),,,=C11*D11
+,Labour (hours),,,=C12*D12
+,Labour (hours),,,=C13*D13
+,Materials,,,=C14*D14
+,Materials,,,=C15*D15
+,Materials,,,=C16*D16
+,Other (parking; waste; call-out),,,=C17*D17
+Subtotal (excluding VAT),,,,=SUM(E11:E17)
+VAT rate % (enter 20 if you charge VAT; 0 if not VAT registered),,,,
+VAT,,,,"=ROUND(E18*E19/100,2)"
+Total,,,,=E18+E20
+Certificate the customer will receive (write the document name your scheme or procedure uses),,,,
+Building Regulations notification (England): who notifies; included in the price? Yes / No,,,,
+Building control fee included? Yes / No,,,,
+Exclusions (for example: making good plaster and decoration; remedial work on the existing installation; builder's work; fittings supplied by the customer),,,,
+Assumptions (for example: access to the consumer unit; existing circuits can safely carry the extra load),,,,
+Payment terms,,,,
+Quote valid for (days),,,,
+Customer acceptance: name / signature / date,,,,
+Made with Quotation Maker Pro,,,,
