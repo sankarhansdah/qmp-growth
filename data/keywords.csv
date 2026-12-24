@@ -17,7 +17,7 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 16,us,estimate vs invoice,estimate vs invoice,difference between estimate and invoice,informational,guide,,estimate,,2,3,12,backlog,,US term set; keep separate from global quote vs estimate
 17,gb,cis,cis invoice template,"cis subcontractor invoice;cis deduction on invoice",template,template+guide,,estimate,,2,3,36,published,/uk/cis-invoice-template/,"SERP 2026-12-01: SumUp, FreshBooks, Zoho, Enerpize; no HMRC template in results, so thinner field. Needs GOV.UK CIS rules (labour only; deduction rate set by HMRC verification); worked example labour vs materials"
 18,gb,vat threshold,vat registration threshold uk,when to register for vat,informational,guide,,estimate,,1,1,2,backlog,,seed; GOV.UK source; low product fit; check current threshold at draft time
-19,gb,electrician quote,electrician quote template uk,electrical quotation template uk,template,template,,estimate,,2,3,36,backlog,,trade x market; SERP unchecked; Sankar detail
+19,gb,electrician quote,electrician quote template uk,electrical quotation template uk,template,template,,estimate,,2,3,36,briefed,,trade x market; SERP unchecked; Sankar detail
 20,gb,sole trader invoice,sole trader invoice template,invoice template for self employed uk,template,template,,estimate,,1,3,27,backlog,,seed; SERP unchecked - likely crowded
 21,in,e-way bill,e-way bill requirement for goods,when is e-way bill required,informational,guide,,estimate,,2,1,4,backlog,,seed; CBIC/GST portal sources; low product fit
 22,in,hsn sac,hsn code for electrical work,"sac code for contractors;hsn code list",how-to,guide,,estimate,,2,2,16,backlog,,seed; CBIC sources
