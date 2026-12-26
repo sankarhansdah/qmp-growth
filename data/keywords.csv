@@ -23,7 +23,7 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 22,in,hsn sac,hsn code for electrical work,"sac code for contractors;hsn code list",how-to,guide,,estimate,,2,2,16,backlog,,seed; CBIC sources
 23,in,place of supply,igst vs cgst sgst when to charge,place of supply rules,how-to,guide,,estimate,,2,3,24,backlog,,seed; worked example; CBIC sources
 24,in,gstin,gstin number format and validation,how to verify gstin,how-to,guide+tool,,estimate,,2,2,16,backlog,,seed; free-tool candidate (GSTIN format checker)
-25,au,tax invoice,tax invoice requirements australia,what must a tax invoice include abn,how-to,guide+template,,estimate,,2,3,36,backlog,,seed; ATO source
+25,au,tax invoice,tax invoice requirements australia,what must a tax invoice include abn,how-to,guide+template,,estimate,,2,3,36,briefed,,seed; ATO source
 26,au,tradie quote,how to write a tradie quote,electrician quote australia,how-to,guide+template,,estimate,,2,3,24,backlog,,SERP 2026-11-24: Business Qld + Austax tools
 27,au,gst on quotes,do quotes need to include gst,quote inclusive or exclusive of gst,informational,guide,,estimate,,2,2,8,backlog,,ATO source; a quote is not a tax invoice
 28,ca,gst hst invoice,gst hst invoice requirements canada,what to put on an invoice canada,how-to,guide+template,,estimate,,2,3,24,backlog,,seed; CRA source
