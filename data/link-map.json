@@ -29,6 +29,11 @@
     "links_out": ["/au/", "/tools/quote-maker/", "/templates/", "/au/construction-quote-template/"],
     "links_in": ["/au/construction-quote-template/"]
   },
+  "au/tax-invoice-requirements-australia": {
+    "cluster": "tax invoice",
+    "links_out": ["/au/", "/au/quote-template-australia/", "/au/construction-quote-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": []
+  },
   "in/quotation-format-for-electrical-work": {
     "cluster": "quotation format",
     "links_out": ["/in/"],
