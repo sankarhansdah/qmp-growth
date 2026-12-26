@@ -1,0 +1,21 @@
+Tax invoice,,,,
+Business name / trading name,,,,
+ABN,,,,
+Phone / email / address,,,,
+Invoice number / issue date,,,,
+Customer name or business name / ABN (needed if the sale is over $1000),,,,
+Job address,,,,
+Description,Unit,Qty,Rate (AUD ex GST),Amount (AUD ex GST)
+,,,,=C9*D9
+,,,,=C10*D10
+,,,,=C11*D11
+,,,,=C12*D12
+,,,,=C13*D13
+,,,,=C14*D14
+Subtotal (ex GST),,,,=SUM(E9:E14)
+GST rate % (enter 10 if you are registered for GST),,,,
+GST amount,,,,"=ROUND(E15*E16/100,2)"
+Total price (including GST),,,,=E15+E17
+Payment terms and due date,,,,
+Bank details for payment,,,,
+Made with Quotation Maker Pro,,,,

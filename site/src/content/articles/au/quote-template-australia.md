@@ -117,6 +117,8 @@ Three lines cause most disputes, so give each its own line on the quote:
 
 We have not covered the legal status of a quote versus an estimate here, because we could not confirm it from a source on our approved list. If it matters for your job, ask a tax or legal professional.
 
+Once the job is done, you bill with a different document. See what an Australian [tax invoice must include](/au/tax-invoice-requirements-australia/).
+
 ## Before you send: checklist
 
 - Business name and ABN filled in
