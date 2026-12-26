@@ -7,7 +7,7 @@ primaryKeyword: tax invoice requirements australia
 secondaryKeywords:
   - what must a tax invoice include abn
   - tax invoice vs invoice
-intent: how-to
+intent: informational
 cluster: tax invoice
 published: 2026-12-26
 updated: 2026-12-26

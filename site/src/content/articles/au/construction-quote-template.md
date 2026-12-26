@@ -164,6 +164,8 @@ business.gov.au also says you must register for GST if your GST turnover is $75,
 
 If you pay subcontractors, business.gov.au's [construction industry page](https://business.gov.au/planning/industry-information/construction-industry) lists lodging a taxable payments annual report (TPAR) to declare payments you make to contractors as a common tax task. That does not change the quote, but keep the subcontractor lines separate so the figures are easy to find later.
 
+When you bill the job, the document is a tax invoice if you are registered for GST. The [tax invoice requirements](/au/tax-invoice-requirements-australia/) list what it must show.
+
 ## Using the template
 
 1. Fill in your business name, ABN, licence number, quote number, date and expiry date.
