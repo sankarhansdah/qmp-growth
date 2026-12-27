@@ -1,0 +1,14 @@
+{
+  "alt": "Filled-in quotation format for a small-business website: design, content for 5 pages, domain and hosting setup, 12 months of maintenance, 5% discount, CGST and SGST at a placeholder 9% each, total ₹43,158.50",
+  "country": "in", "docTitle": "Quotation", "number": "Q-2026-031", "currency": "INR",
+  "bizName": "Your Business Name", "bizAddress": "Your address", "bizContact": "+91 00000 00000", "bizTaxId": "Your GSTIN",
+  "clientName": "Client name", "clientAddress": "Client address",
+  "items": [
+    { "d": "Design and build of a 5-page business website", "q": "1", "p": "18000" },
+    { "d": "Content writing, per page", "q": "5", "p": "1200" },
+    { "d": "Domain and hosting setup (client pays the provider directly)", "q": "1", "p": "2500" },
+    { "d": "Website maintenance, per month", "q": "12", "p": "1000" }
+  ],
+  "discount": "5", "discountType": "pct", "taxMode": "split:CGST:SGST", "rate1": "18", "rate2": "", "inclusive": false,
+  "notes": "GST rate shown is a placeholder for the example. 50% advance, balance on handover. Valid for 30 days."
+}

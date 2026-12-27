@@ -1,0 +1,30 @@
+Quotation,,,,,,
+Business name / address / phone / email,,,,,,
+GSTIN (if registered),,,,,,
+Quotation no. / date / valid until,,,,,,
+Client name / billing address,,,,,,
+Place of supply (state),,,,,,
+Subject or scope of work,,,,,,
+S. no.,Description,HSN or SAC,Unit,Qty,Rate (INR),Amount (INR)
+1,,,,,,=E9*F9
+2,,,,,,=E10*F10
+3,,,,,,=E11*F11
+4,,,,,,=E12*F12
+5,,,,,,=E13*F13
+6,,,,,,=E14*F14
+Subtotal,,,,,,=SUM(G9:G14)
+Discount % (enter a number such as 5),,,,,,
+Discount,,,,,,"=ROUND(G15*G16/100,2)"
+Taxable value,,,,,,=G15-G17
+GST rate % (confirm for your goods or services),,,,,,
+CGST (half the rate; if CGST and SGST apply),,,,,,"=ROUND(G18*G19/200,2)"
+SGST (half the rate; if CGST and SGST apply),,,,,,"=ROUND(G18*G19/200,2)"
+"IGST (full rate; if IGST applies, use instead of CGST and SGST)",,,,,,
+"Total (with CGST and SGST; if IGST applies, use taxable value + IGST)",,,,,,=G18+G20+G21
+Advance,,,,,,
+Balance,,,,,,=G23-G24
+Payment terms (advance / on delivery / on completion),,,,,,
+Delivery or completion time,,,,,,
+Exclusions (what is not included),,,,,,
+Accepted by (name / signature / date),,,,,,
+Made with Quotation Maker Pro,,,,,,
