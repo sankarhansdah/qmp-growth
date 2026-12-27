@@ -99,6 +99,21 @@ third-party tools or partner integrations, buy anything, post or email outside t
 without a PR, cite non-primary sources for facts, or write testimonials/stats we can't source.
 Never edit `.agents/product-marketing.md` positioning — propose changes in your report instead.
 
+## SEO plugin (claude-seo)
+
+For any SEO task, use the claude-seo plugin (github.com/AgriciDaniel/claude-seo, MIT) when it is
+installed on the machine running you (`/seo doctor` checks it). Pick the specific skill, not the hub:
+`seo-technical` and `seo-audit` (crawl, indexing, Core Web Vitals), `seo-page` (one URL),
+`seo-content` and `seo-content-brief` (briefs, E-E-A-T), `seo-cluster` and `seo-plan` (topic plans),
+`seo-programmatic` (trade template sets), `seo-schema` (JSON-LD), `seo-geo` and `seo-agentic`
+(AI search citations), `seo-hreflang` (market pages), `seo-sitemap`, `seo-drift` (before/after a release).
+Rules on top of this file:
+- Never run its paid or account extensions (DataForSEO, Firecrawl, Banana, Bing Webmaster,
+  PostHog, Matomo) or connect any account. Use `scripts/gsc` and `scripts/ga4` for Google data.
+- Its findings feed our normal workflow: briefs, `queue/refresh.csv`, or a PR. It never publishes.
+- Where it disagrees with this file (sources, CTA count, voice, markets), this file wins.
+- If it is not installed, say so in your report and carry on with the vendored skills.
+
 ## Tools
 
 - `scripts/gsc` — Search Console (queries, URL inspection, sitemaps). Use this, never gum, for Search Console.
