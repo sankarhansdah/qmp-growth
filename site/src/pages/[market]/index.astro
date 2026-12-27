@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { hubMarkets, markets, articleUrl } from '../../lib/markets';
+import { hubMarkets, markets, articleUrl, abs } from '../../lib/markets';
 
 export function getStaticPaths() {
   return hubMarkets.map((m) => ({ params: { market: markets[m].path }, props: { m } }));
@@ -15,10 +15,41 @@ for (const a of articles) {
   list.push(a);
   clusters.set(a.data.cluster, list);
 }
+const hubCopy: Partial<Record<typeof m, { title: string; description: string; intro: string }>> = {
+  in: {
+    title: 'Quotation Format and GST Quotation Guides for India',
+    description: 'Free quotation formats for India with CGST, SGST and IGST worked out, trade formats such as electrical work, and a free online quotation maker with GST.',
+    intro: 'Free quotation formats for Indian businesses and contractors: Excel-ready downloads with GST formulas, filled examples with CGST and SGST or IGST, and checklists before you send.',
+  },
+  us: {
+    title: 'Free Estimate Templates for Contractors (US)',
+    description: 'Free estimate templates for US contractors: construction, roofing, painting, HVAC, electrical, cleaning and more, each with a worked example and sales tax line.',
+    intro: 'Free estimate templates for US contractors and service businesses. Each one has a downloadable template, a filled example with every number worked out, and a checklist.',
+  },
+  gb: {
+    title: 'Free Quote Templates for UK Tradespeople',
+    description: 'Free quote and invoice templates for UK trades: electrician quotes, CIS invoices and more, with VAT lines and worked examples.',
+    intro: 'Free quote and invoice templates for UK tradespeople, with VAT lines and worked examples.',
+  },
+  au: {
+    title: 'Free Quote Templates for Australian Businesses',
+    description: 'Free quote templates for Australia: construction quotes, general quote template and tax invoice requirements, with GST lines and worked examples.',
+    intro: 'Free quote templates for Australian tradies and small businesses, with GST lines, worked examples and what a tax invoice needs.',
+  },
+};
+const copy = hubCopy[m];
+const pageTitle = copy?.title ?? `Quotes, estimates and invoicing guides: ${info.name}`;
+const pageDescription = copy?.description ?? `Practical guides for ${info.name} freelancers and small businesses.`;
+const hubUrl = abs(`/${info.path}/`);
+const jsonLd = articles.length > 0 ? [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: pageTitle, url: hubUrl, inLanguage: info.lang,
+  mainEntity: { '@type': 'ItemList', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(articleUrl(m, a.data.slug)), name: a.data.title })) },
+}] : [];
 ---
-<Base title={`Quotes, estimates and invoicing guides: ${info.name}`} description={`Practical guides for ${info.name} freelancers and small businesses.`} lang={info.lang} canonicalPath={`/${info.path}/`}>
+<Base title={pageTitle} description={pageDescription} lang={info.lang} canonicalPath={`/${info.path}/`} jsonLd={jsonLd}>
   <div class="container-x py-12">
-    <h1 class="text-4xl font-bold tracking-tight">Guides for {info.name}</h1>
+    <h1 class="text-4xl font-bold tracking-tight">{copy ? copy.title : `Guides for ${info.name}`}</h1>
+    {copy && <p class="mt-4 max-w-2xl text-lg text-[var(--muted)]">{copy.intro}</p>}
     {m === 'in' && <p class="mt-4"><a href="/in/quotation-maker/" class="font-semibold">Free online quotation maker with GST</a>: make a quotation with CGST and SGST or IGST and download the PDF.</p>}
     {articles.length === 0 && <p class="mt-4 text-[var(--muted)]">Guides for this market are coming soon.</p>}
     {[...clusters].map(([name, list]) => (
