@@ -23,7 +23,7 @@ faq:
   - q: "How should I calculate the incentives and rebates section?"
     a: "Enter only incentives you have confirmed for that customer. The federal residential clean energy credit is not allowed for expenditures after December 31, 2025, and an expenditure counts when installation is completed. So a homeowner-owned system finished in 2026 gets no federal credit line. State, utility and local programs vary, so confirm each one."
   - q: "How long should a solar installation estimate remain valid?"
-    a: "There is no rule. Thirty days is a common choice because equipment prices move. Write an explicit valid-until date on the estimate."
+    a: "This page cites no rule for it. The example uses 30 days. Write an explicit valid-until date on the estimate, so the customer knows how long the price holds."
   - q: "Is a solar estimate legally binding?"
     a: "It depends on your state and the wording, and whether it is a firm price or an expected one. Say on the page whether the price is fixed and what would change it. For a definite answer, ask a lawyer or check your state's rules."
   - q: "Why did my solar costs increase after a site visit?"
@@ -70,7 +70,7 @@ The template has a row for each of these.
 | Change orders | One sentence: scope changes are priced and agreed in writing before the work starts |
 | Signature line | Customer acceptance and date |
 
-Your utility sets its own interconnection requirements, and licensing rules differ by state, so check your utility and your state licensing board for what applies to you.
+Check your utility for its interconnection requirements and your state licensing board for the licensing rules that apply to you.
 
 <!-- SANKAR: add 1-2 lines on wire, conduit, disconnects and labor that get missed in a PV quote -->
 
@@ -143,7 +143,7 @@ Customers get upset when the price moves after the visit. Most moves come from t
 
 ## Payment terms, validity and cancellation notice
 
-These are practice, not rules. The example uses 20% / 50% / 30% tied to events, and a 30-day validity period. States set their own limits on deposits for home improvement work, so check yours before you set the first payment. Write the actual valid-until date, not "30 days".
+These are practice, not rules. The example uses 20% / 50% / 30% tied to events, and a 30-day validity period. Check your state's rules on deposits for home improvement work before you set the first payment. Write the actual valid-until date, not "30 days".
 
 Whether a signed estimate is a binding contract depends on your state and the wording. Say on the page whether the price is fixed and what would change it. Ask a lawyer or check your state rules for a definite answer.
 
