@@ -1,0 +1,19 @@
+{
+  "alt": "Filled-in solar installation estimate for an 8.0 kW residential roof system: 20 modules, microinverters, racking, wiring, monitoring, crew and electrician labor, permit and plan set, no sales tax in the example, total $17,130.00",
+  "country": "us", "docTitle": "Estimate", "number": "E-4008", "currency": "USD",
+  "bizName": "Your Solar Co.", "bizAddress": "Your address", "bizContact": "you@example.com", "bizTaxId": "Your license no.",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "400 W solar modules (20 x 400 W = 8.0 kW DC)", "q": "20", "p": "230" },
+    { "d": "Microinverters, one per module", "q": "20", "p": "135" },
+    { "d": "Racking, rails, roof attachments and flashing", "q": "1", "p": "1450" },
+    { "d": "Wire, conduit, disconnects and breakers allowance", "q": "1", "p": "1200" },
+    { "d": "Monitoring gateway", "q": "1", "p": "250" },
+    { "d": "Install crew labor (hours)", "q": "64", "p": "65" },
+    { "d": "Licensed electrician labor (hours)", "q": "16", "p": "95" },
+    { "d": "Permit and interconnection fees (pass-through at cost)", "q": "1", "p": "650" },
+    { "d": "Plan set and engineering", "q": "1", "p": "600" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "none", "rate1": "", "rate2": "", "inclusive": false,
+  "notes": "Illustrative figures. Sales tax $0 in this example (state exempts residential solar equipment). Federal residential credit: $0 for homeowner-owned systems completed after 12/31/2025. Price per watt: $17,130.00 / 8,000 W = $2.14. Payments: 20% at signing $3,426.00, 50% at equipment delivery $8,565.00, 30% after inspection $5,139.00. Optional main panel upgrade quoted separately, not included. Price valid 30 days."
+}
