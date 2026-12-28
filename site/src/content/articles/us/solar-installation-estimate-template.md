@@ -151,7 +151,7 @@ If you sell in the customer's home, a federal rule may apply. The FTC's Cooling-
 
 ## Using the file in Excel, Google Sheets or Word
 
-Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type the module count and watts, fill in the Qty and Unit cost columns, then the tax rate and the payment percentages. System size, line totals, tax, total, price per watt and payments update. Prefer a form to a spreadsheet? Use the [free quote maker](/tools/quote-maker/). In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
+Open the CSV in Excel or Numbers, or upload it to Google Sheets (File, Import). The formulas stay. Type the module count and watts, fill in the Qty and Unit cost columns, then the tax rate and the payment percentages. System size, line totals, tax, total, price per watt and payments update. In Word, copy the table across and re-enter the totals by hand. Save as PDF to send.
 
 For other electrical work, see the [electrical estimate template](/us/electrical-estimate-template/). For larger jobs, see the [construction estimate template](/us/construction-estimate-template/) and the [construction bid proposal template](/us/construction-bid-proposal-template/). All US guides are in the [US guides hub](/us/), and more downloads are under [free templates](/templates/).
 

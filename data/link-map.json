@@ -6,7 +6,7 @@
   },
   "us/electrical-estimate-template": {
     "cluster": "Electrical estimate",
-    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/hvac-estimate-template/"],
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/hvac-estimate-template/", "/us/solar-installation-estimate-template/"],
     "links_in": ["/us/free-estimate-template/"]
   },
   "us/free-estimate-template": {
@@ -56,12 +56,12 @@
   },
   "us/construction-estimate-template": {
     "cluster": "Construction estimate",
-    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
-    "links_in": ["/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/roofing-estimate-template/"]
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/us/solar-installation-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": ["/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/roofing-estimate-template/", "/us/solar-installation-estimate-template/"]
   },
   "us/roofing-estimate-template": {
     "cluster": "roofing estimate",
-    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/us/electrical-estimate-template/", "/us/solar-installation-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/construction-estimate-template/", "/us/free-estimate-template/", "/us/construction-bid-proposal-template/", "/us/hvac-estimate-template/", "/us/electrical-estimate-template/"]
   },
   "us/landscaping-estimate-template": {
@@ -83,6 +83,11 @@
     "cluster": "cleaning estimate",
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/painting-estimate-template/", "/us/landscaping-estimate-template/", "/us/construction-estimate-template/", "/us/roofing-estimate-template/", "/us/hvac-estimate-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/free-estimate-template/", "/us/painting-estimate-template/", "/us/landscaping-estimate-template/"]
+  },
+  "us/solar-installation-estimate-template": {
+    "cluster": "solar quote",
+    "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/"],
+    "links_in": ["/us/electrical-estimate-template/", "/us/roofing-estimate-template/", "/us/construction-estimate-template/"]
   },
   "gb/electrician-quote-template": {
     "cluster": "electrician quote",
