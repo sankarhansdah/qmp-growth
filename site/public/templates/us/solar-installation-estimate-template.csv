@@ -1,0 +1,46 @@
+Solar installation estimate,,,
+Business name / license no. / phone / email,,,
+Estimate no. / date / valid until,,,
+Customer name / job address,,,
+Roof and site (roof type / age / condition / main panel rating / service),,,
+Scope of work (system type; what you will install; what is included),,,
+Excluded (roof repair; main panel upgrade unless listed below; tree removal; trenching),,,
+SYSTEM SIZE (type numbers in the last column),,,
+Number of modules,,,
+Module rating (watts each),,,
+System size DC (kW) = modules x watts / 1000,,,"=ROUND(D9*D10/1000,2)"
+Estimated annual production (kWh; from your design software),,,
+Production assumptions (tilt / azimuth / shading / software used),,,
+Item,Qty,Unit cost,Line total
+EQUIPMENT (list make and model),,,
+Modules (make and model),,,=B16*C16
+Inverter or microinverters (make and model),,,=B17*C17
+Racking / rails / roof attachments and flashing,,,=B18*C18
+Wire / conduit / disconnects / breakers allowance,,,=B19*C19
+Monitoring (make and model),,,=B20*C20
+,,,=B21*C21
+Equipment subtotal,,,=SUM(D16:D21)
+LABOR (qty = hours; unit cost = your hourly rate),,,
+Install crew,,,=B24*C24
+Licensed electrician,,,=B25*C25
+,,,=B26*C26
+Labor subtotal,,,=SUM(D24:D26)
+Permit and interconnection fees (pass-through at cost; type the amount in the last column),,,
+Plan set / engineering (type the amount in the last column),,,
+Subtotal before tax,,,=D22+D27+D28+D29
+Sales tax rate % on equipment (check your state revenue department; 0 if exempt),,,
+Sales tax,,,"=ROUND(D22*D31/100,2)"
+Point-of-sale discount or rebate you are applying (leave 0 unless confirmed),,,
+Total,,,=D30+D32-D33
+Price per watt DC before any discount = (subtotal + tax) / (kW x 1000),,,"=IF(D11>0,ROUND((D30+D32)/(D11*1000),2),"""")"
+Payment 1 at signing (type % in column C),,,"=ROUND(D34*C36/100,2)"
+Payment 2 at equipment delivery or start (type % in column C),,,"=ROUND(D34*C37/100,2)"
+Balance after inspection and utility permission,,,=D34-D36-D37
+OPTION: main panel upgrade (NOT in the total above; qty x unit cost),,,=B39*C39
+Warranty (workmanship / each component by manufacturer),,,
+Timeline (estimated; depends on permit and utility),,,
+Change orders: changes to scope are priced and agreed in writing before the work starts,,,
+Price valid until,,,
+Cancellation notice given (if signed in the customer's home),,,
+Accepted by (customer signature / date),,,
+Made with Quotation Maker Pro,,,
