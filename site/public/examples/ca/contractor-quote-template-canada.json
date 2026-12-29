@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in Canadian contractor quote: 30 hours labour at $78, materials $1,460, bin rental $220, subtotal $4,020.00, 13% HST $522.60, total $4,542.60",
+  "country": "ca", "docTitle": "Quote", "number": "Q-2026-052", "currency": "CAD",
+  "bizName": "Your Contracting Business", "bizAddress": "Your address", "bizContact": "000-000-0000", "bizTaxId": "Your GST/HST number",
+  "clientName": "Client name", "clientAddress": "Job address",
+  "items": [
+    { "d": "Labour (hours)", "q": "30", "p": "78" },
+    { "d": "Materials, supplied at cost", "q": "1", "p": "1460" },
+    { "d": "Bin rental and disposal", "q": "1", "p": "220" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:HST", "rate1": "13", "rate2": "", "inclusive": false,
+  "notes": "Example figures only. Prices exclude HST, which is shown above. Valid until the date on this quote. 30% deposit ($1,362.78) to book, balance $3,179.82 on completion."
+}
