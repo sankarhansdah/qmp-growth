@@ -42,7 +42,7 @@ A contractor quote in Canada should show who you are, what the client gets and d
 
 ## What a contractor quote should include
 
-This is a practical checklist from how quotes get used, not a list of legal requirements.
+This is a practical checklist from how quotes get used, not a list of legal requirements. For the general layout of any quotation, see [how to make a quotation](/how-to-make-a-quotation/).
 
 - **Your details:** business or trading name, phone, email, address, and your GST/HST number if you are registered.
 - **Client and job address:** the job site is often not the billing address.
@@ -127,7 +127,7 @@ We have not covered whether a signed quote is legally binding, or how tax applie
 
 ## Download the template
 
-[contractor-quote-template-canada.csv](/templates/ca/contractor-quote-template-canada.csv) has fields for scope, exclusions, assumptions, up to six line items, a tax name and rate you enter (5 for GST, 13 for HST, 0 if you do not charge it), deposit and balance, a tax-note line, changes, and an acceptance line. Other free files are on the [templates page](/templates/).
+The file has fields for scope, exclusions, assumptions, up to six line items, a tax name and rate you enter (5 for GST, 13 for HST, 0 if you do not charge it), deposit and balance, a tax-note line, changes, and an acceptance line. Other free files are on the [templates page](/templates/).
 
 ## From quote to invoice
 

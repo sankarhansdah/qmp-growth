@@ -91,7 +91,7 @@
   },
   "ca/contractor-quote-template-canada": {
     "cluster": "contractor quote",
-    "links_out": ["/ca/", "/tools/quote-maker/", "/templates/"],
+    "links_out": ["/ca/", "/how-to-make-a-quotation/", "/tools/quote-maker/", "/templates/"],
     "links_in": []
   },
   "gb/electrician-quote-template": {
