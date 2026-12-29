@@ -28,7 +28,7 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 27,au,gst on quotes,do quotes need to include gst,quote inclusive or exclusive of gst,informational,guide,,estimate,,2,2,8,backlog,,ATO source; a quote is not a tax invoice
 28,ca,gst hst invoice,gst hst invoice requirements canada,what to put on an invoice canada,how-to,guide+template,,estimate,,2,3,24,backlog,,seed; CRA source
 29,ca,hst by province,hst rates by province,gst hst pst by province,informational,guide+table,,estimate,,2,2,12,backlog,,seed; CRA source; frequent review
-30,ca,contractor quote,contractor quote template canada,quote template canada,template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked
+30,ca,contractor quote,contractor quote template canada,quote template canada,template,template,,estimate,,2,3,36,briefed,/ca/contractor-quote-template-canada/,seed; SERP unchecked
 31,ae,vat invoice,uae vat invoice requirements,tax invoice requirements uae trn,how-to,guide+template,,estimate,,2,3,24,backlog,,seed; FTA source
 32,ae,quotation format,quotation format uae,quotation template uae vat,template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked
 33,global,proforma,proforma invoice vs invoice,what is a proforma invoice,informational,guide,,estimate,,2,3,12,backlog,,global generic no tax
