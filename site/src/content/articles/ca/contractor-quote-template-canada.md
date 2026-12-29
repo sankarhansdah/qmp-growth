@@ -70,7 +70,7 @@ If you are registered, show your GST/HST number on the quote. The CRA says custo
 
 ### Which rate applies
 
-The rate depends on the place of supply, which is where the job is, not where you live. From the CRA's [place of supply page](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-place-supply.html):
+The rate depends on the place of supply, not on where you live. For services on a building or land, the CRA says the place of supply follows where that property is, so a job in Ontario done by a Quebec contractor carries Ontario HST. A job spread over several provinces has its own rule, so check the CRA page. From the CRA's [place of supply page](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-place-supply.html):
 
 | Where the supply is made | Rate |
 |---|---|
@@ -118,7 +118,7 @@ A deposit on the Ontario quote at 30%: $4,542.60 × 0.30 = $1,362.78. Balance on
 
 Give each its own line on the quote:
 
-- **Validity:** "This quote is valid until 29 January 2027." A date is clearer than "30 days".
+- **Validity:** "This quote is valid until 28 January 2027." A date is clearer than "30 days".
 - **Deposit and balance:** state the amount or percentage and when each is due.
 - **Payment terms:** how you accept payment and when a progress payment falls due.
 - **Changes:** "Extra work is quoted and agreed in writing before it starts."
