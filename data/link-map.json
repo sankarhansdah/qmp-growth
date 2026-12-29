@@ -89,6 +89,11 @@
     "links_out": ["/us/", "/us/free-estimate-template/", "/us/electrical-estimate-template/", "/us/construction-estimate-template/", "/us/construction-bid-proposal-template/", "/tools/quote-maker/", "/templates/"],
     "links_in": ["/us/electrical-estimate-template/", "/us/roofing-estimate-template/", "/us/construction-estimate-template/"]
   },
+  "ca/contractor-quote-template-canada": {
+    "cluster": "contractor quote",
+    "links_out": ["/ca/", "/tools/quote-maker/", "/templates/"],
+    "links_in": []
+  },
   "gb/electrician-quote-template": {
     "cluster": "electrician quote",
     "links_out": ["/uk/", "/quotation-template/", "/tools/quote-maker/", "/templates/", "/uk/cis-invoice-template/"],

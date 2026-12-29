@@ -1,0 +1,28 @@
+Quote,,,,
+Business name / trading name / GST/HST number (if registered),,,,
+Phone / email / address,,,,
+Quote no. / date / valid until,,,,
+Client name / job address,,,,
+Scope of work (what you will do),,,,
+Not included (what you will not do),,,,
+Assumptions (access / permits / existing conditions),,,,
+Description,Unit,Qty,Rate (CAD before tax),Amount (CAD before tax)
+,,,,=C10*D10
+,,,,=C11*D11
+,,,,=C12*D12
+,,,,=C13*D13
+,,,,=C14*D14
+,,,,=C15*D15
+Subtotal (before tax),,,,=SUM(E10:E15)
+Tax name (GST or HST; leave blank if you do not charge it),,,,
+Tax rate % (for example 5 or 13; 0 if you do not charge it),,,,
+Tax,,,,"=ROUND(E16*E18/100,2)"
+Total (tax is added to the prices above),,,,=E16+E19
+Deposit % (enter a number such as 30),,,,
+Deposit,,,,"=ROUND(E20*E21/100,2)"
+Balance,,,,=E20-E22
+Tax note (for example: Prices exclude GST/HST. OR: Not registered for GST/HST; no tax charged),,,,
+Payment terms,,,,
+Changes (how extra work is priced and agreed before it starts),,,,
+Accepted by (name / signature / date),,,,
+Made with Quotation Maker Pro,,,,
