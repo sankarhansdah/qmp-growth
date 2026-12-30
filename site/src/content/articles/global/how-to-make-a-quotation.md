@@ -1,6 +1,6 @@
 ---
 title: "How to Make a Quotation: Step-by-Step Guide With an Example"
-description: "How to make a quotation: what to include, how to price it from cost, a filled-in example with every number, what to do when scope is unknown, and a free template."
+description: "How to make a quotation: what to include, how to price it from cost, a filled-in example with every number, handling unknown scope, and a free template."
 market: global
 slug: how-to-make-a-quotation
 primaryKeyword: how to make a quotation
