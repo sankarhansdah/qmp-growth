@@ -128,6 +128,8 @@ Once the job is done, you bill with a different document. See what an Australian
 - Deposit, balance and payment terms
 - Variations line and an acceptance line
 
+New to quoting? Start with [how to make a quotation](/how-to-make-a-quotation/), which covers pricing from cost and what to do when scope is unknown.
+
 <AppCta market="au" slug="quote-template-australia" />
 
 ## Sources
