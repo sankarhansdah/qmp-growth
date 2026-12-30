@@ -51,8 +51,8 @@
   },
   "global/how-to-make-a-quotation": {
     "cluster": "How to make a quotation",
-    "links_out": ["/tools/quote-maker/", "/templates/global/quotation-template.csv"],
-    "links_in": ["/", "/tools/quote-maker/"]
+    "links_out": ["/tools/quote-maker/", "/templates/global/quotation-template.csv", "/quotation-template/", "/templates/", "/us/free-estimate-template/", "/uk/electrician-quote-template/", "/ca/contractor-quote-template-canada/", "/au/quote-template-australia/", "/in/quotation-format/"],
+    "links_in": ["/", "/tools/quote-maker/", "/quotation-template/", "/templates/", "/us/", "/uk/", "/au/", "/ca/", "/in/", "/au/quote-template-australia/", "/us/free-estimate-template/"]
   },
   "us/construction-estimate-template": {
     "cluster": "Construction estimate",

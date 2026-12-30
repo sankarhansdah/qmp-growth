@@ -158,6 +158,8 @@ More downloads are in the [templates library](/templates/).
 - "Estimate, not a fixed price" or "fixed price" stated, whichever you mean
 - Signature line present
 
+New to estimating? Start with [how to make a quotation](/how-to-make-a-quotation/), which covers pricing from cost and what to do when scope is unknown.
+
 <AppCta market="us" slug="free-estimate-template" />
 
 ## Sources

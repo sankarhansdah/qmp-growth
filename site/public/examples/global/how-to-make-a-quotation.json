@@ -1,0 +1,15 @@
+{
+  "alt": "Filled-in electrical quotation for a home lighting job: 12 downlights, 2 ceiling fans, kitchen circuit, labour and disposal, subtotal $1,436.00, 5% discount, 10% illustrative tax, total $1,500.62",
+  "country": "global", "docTitle": "Quotation", "number": "Q-2026-014", "currency": "USD",
+  "bizName": "BrightSpark Electrical", "bizAddress": "14 Harbour Road", "bizContact": "hello@brightspark.example", "bizTaxId": "123-456-789",
+  "clientName": "Priya Mehta", "clientAddress": "22 Elm Street",
+  "items": [
+    { "d": "Supply and install LED downlights (9 W, warm white)", "q": "12", "p": "28" },
+    { "d": "Supply and fit ceiling fan incl. wall regulator", "q": "2", "p": "145" },
+    { "d": "New 20 A kitchen circuit from the main board", "q": "1", "p": "380" },
+    { "d": "Labour: rewiring, testing and certification (hours)", "q": "6", "p": "65" },
+    { "d": "Removal and disposal of old fittings", "q": "1", "p": "40" }
+  ],
+  "discount": "5", "discountType": "pct", "taxMode": "single:Tax", "rate1": "10", "rate2": "", "inclusive": false,
+  "notes": "Example figures only; the 10% tax rate is a placeholder. Valid until 3 February 2027. Not included: plastering or painting, fittings chosen by the client. 30% deposit to book, balance on completion."
+}
