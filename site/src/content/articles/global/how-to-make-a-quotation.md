@@ -15,6 +15,7 @@ cluster: How to make a quotation
 published: 2026-12-01
 updated: 2026-12-30
 lastReviewed: 2026-12-30
+reviewBy: 2027-06-30
 faq:
   - q: "How do you make a quotation step by step?"
     a: "Clarify the job, list your costs, add your margin, then fill in a template with your details, the client's details, itemised prices, tax, terms and a valid-until date. Send it as a PDF and follow up after 3 to 4 days."
@@ -23,7 +24,7 @@ faq:
   - q: "How do you calculate a fair price for a quotation?"
     a: "Add up your real cost for each line (materials, labour at a loaded hourly cost, subcontractors), then divide by 1 minus the margin you want to keep. A cost of $1,000 and a 25% margin gives $1,333.33."
   - q: "How long should a quotation be valid?"
-    a: "Pick a period you can honour. Many businesses use 30 days for services and a shorter period, such as 7 to 15 days, when material prices change quickly."
+    a: "Pick a period you can honour. 30 days is a common starting point for services; use a shorter period, such as 7 to 15 days, when material prices change quickly."
   - q: "How do I quote when I don't know how long a job will take?"
     a: "Either give a fixed price and list the assumptions and exclusions it rests on, or give a range with a cap and say what happens above it. Avoid a single number with no assumptions."
   - q: "Can I change a quotation after sending it?"
@@ -85,7 +86,7 @@ Your price should be built from what each line costs you, plus a margin. The num
 
 **Labour needs a loaded hourly cost.** A wage is not your cost. Add the things you pay for every working hour: insurance, vehicle, tools, software, and the unbillable time you spend travelling and quoting. In the example, the loaded cost is $42.00 an hour.
 
-**Pick a margin, not a markup.** Margin is the share of the *price* you keep. Markup is the percentage you add to *cost*. They are not the same, and mixing them up is the commonest pricing error:
+**Pick a margin, not a markup.** Margin is the share of the *price* you keep. Markup is the percentage you add to *cost*. They are not the same, and mixing them up leaves you with less profit than you planned:
 
 Price = Cost ÷ (1 − Margin)
 
