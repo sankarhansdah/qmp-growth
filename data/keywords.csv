@@ -30,7 +30,7 @@ id,market,cluster,primary_keyword,secondary_keywords,intent,format,monthly_volum
 29,ca,hst by province,hst rates by province,gst hst pst by province,informational,guide+table,,estimate,,2,2,12,backlog,,seed; CRA source; frequent review
 30,ca,contractor quote,contractor quote template canada,quote template canada,template,template,,estimate,,2,3,36,published,/ca/contractor-quote-template-canada/,seed; SERP unchecked
 31,ae,vat invoice,uae vat invoice requirements,tax invoice requirements uae trn,how-to,guide+template,,estimate,,2,3,24,backlog,,seed; FTA source
-32,ae,quotation format,quotation format uae,quotation template uae vat,template,template,,estimate,,2,3,36,backlog,,seed; SERP unchecked
+32,ae,quotation format,quotation format uae,quotation template uae vat,template,template,,estimate,,2,3,36,drafted,/ae/quotation-format-uae/,seed; SERP checked 2026-12-31 (see brief)
 33,global,proforma,proforma invoice vs invoice,what is a proforma invoice,informational,guide,,estimate,,2,3,12,backlog,,global generic no tax
 34,global,quote follow up,quote follow up email,how to follow up on a quote,how-to,guide+template,,estimate,,2,3,24,backlog,,seed; email templates as downloadable
 35,global,quote validity,how long should a quote be valid,quote validity period,how-to,guide,,estimate,,2,3,24,backlog,,seed

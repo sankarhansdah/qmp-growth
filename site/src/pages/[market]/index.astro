@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getArticles } from '../../lib/articles';
 import { hubMarkets, markets, articleUrl, abs } from '../../lib/markets';
 
 export function getStaticPaths() {
@@ -8,7 +8,7 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props;
 const info = markets[m];
-const articles = (await getCollection('articles')).filter((a) => a.data.market === m);
+const articles = (await getArticles()).filter((a) => a.data.market === m);
 const clusters = new Map<string, typeof articles>();
 for (const a of articles) {
   const list = clusters.get(a.data.cluster) ?? [];

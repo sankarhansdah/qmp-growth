@@ -12,7 +12,7 @@ const articles = defineCollection({
     secondaryKeywords: z.array(z.string()).default([]),
     intent: z.enum(['informational', 'template', 'tool', 'comparison']),
     cluster: z.string().default('General'),
-    published: z.coerce.date(),
+    published: z.union([z.literal(false), z.coerce.date()]),
     updated: z.coerce.date(),
     lastReviewed: z.coerce.date(),
     reviewBy: z.coerce.date().optional(),
