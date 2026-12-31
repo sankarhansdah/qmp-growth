@@ -9,7 +9,7 @@ secondaryKeywords:
   - uae quotation sample
 intent: template
 cluster: quotation format
-published: 2026-12-31
+published: false
 updated: 2026-12-31
 lastReviewed: 2026-12-31
 reviewBy: 2027-06-30
