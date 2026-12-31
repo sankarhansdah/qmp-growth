@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AppCta from '../components/AppCta.astro';
 import SampleQuote from '../components/SampleQuote.astro';
-import { getCollection } from 'astro:content';
+import { getArticles } from '../lib/articles';
 import { hubMarkets, markets, articleUrl } from '../lib/markets';
 import { existsSync } from 'node:fs';
 const cardFor = (m: string, slug: string) => (existsSync(`${process.cwd()}/public/og/${m}/${slug}.png`) ? `/og/${m}/${slug}.png` : '/og/default.png');
@@ -35,7 +35,7 @@ const features = [
 const taxByMarket: Record<string, string> = {
   us: 'Sales tax', gb: 'VAT', ca: 'GST / HST / PST', au: 'GST', in: 'GST (CGST / SGST / IGST)', ae: 'VAT',
 };
-const guides = (await getCollection('articles'))
+const guides = (await getArticles())
   .filter((a) => a.data.market !== 'global')
   .sort((a, b) => +b.data.published - +a.data.published)
   .slice(0, 6);

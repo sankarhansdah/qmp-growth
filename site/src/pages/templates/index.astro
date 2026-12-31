@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getArticles } from '../../lib/articles';
 import { markets, articleUrl } from '../../lib/markets';
 
 // Every downloadable template is linked from the article that explains it; list them from there.
-const arts = await getCollection('articles');
+const arts = await getArticles();
 const items: { file: string; name: string; ext: string; title: string; url: string; market: string }[] = [];
 for (const a of arts) {
   for (const m of (a.body || '').matchAll(/\]\((\/templates\/[^)\s]+)\)/g)) {
