@@ -1,0 +1,24 @@
+Quotation,,,,
+Business name / address / phone / email,,,,
+Your TRN (only if VAT-registered),,,,
+Quotation no. / date / valid until,,,,
+Client name / address,,,,
+Client TRN (if the client is VAT-registered),,,,
+Scope of work and what is not included,,,,
+Description,Unit,Qty,Rate (AED excl. VAT),Amount (AED excl. VAT)
+,,,,=C9*D9
+,,,,=C10*D10
+,,,,=C11*D11
+,,,,=C12*D12
+,,,,=C13*D13
+,,,,=C14*D14
+Subtotal (excl. VAT),,,,=SUM(E9:E14)
+VAT rate % (enter 5 if you charge VAT; 0 if not registered),,,,
+VAT,,,,"=ROUND(E15*E16/100,2)"
+Total (AED),,,,=E15+E17
+Deposit % (enter a number such as 30),,,,
+Deposit,,,,"=ROUND(E18*E19/100,2)"
+Balance,,,,=E18-E20
+Payment terms,,,,
+Accepted by (name / signature / date),,,,
+Made with Quotation Maker Pro,,,,

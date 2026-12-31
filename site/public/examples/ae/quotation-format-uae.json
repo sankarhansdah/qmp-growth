@@ -1,0 +1,13 @@
+{
+  "alt": "Filled-in UAE quotation: labour 12 hours at AED 150, materials AED 2,350, transport AED 250, subtotal AED 4,400.00, VAT 5% AED 220.00, total AED 4,620.00",
+  "country": "ae", "docTitle": "Quotation", "number": "Q-2026-021", "currency": "AED",
+  "bizName": "Your Business LLC", "bizAddress": "Your address", "bizContact": "+971 00 000 0000", "bizTaxId": "Your TRN",
+  "clientName": "Client name", "clientAddress": "Client address",
+  "items": [
+    { "d": "Labour (hours)", "q": "12", "p": "150" },
+    { "d": "Materials, supplied at cost", "q": "1", "p": "2350" },
+    { "d": "Transport", "q": "1", "p": "250" }
+  ],
+  "discount": "", "discountType": "pct", "taxMode": "single:VAT", "rate1": "5", "rate2": "", "inclusive": false,
+  "notes": "Example figures only. Prices exclude VAT, shown separately. 30% deposit, balance on completion. Valid for 14 days."
+}
