@@ -94,6 +94,11 @@
     "links_out": ["/ca/", "/how-to-make-a-quotation/", "/tools/quote-maker/", "/templates/"],
     "links_in": []
   },
+  "ae/quotation-format-uae": {
+    "cluster": "quotation format",
+    "links_out": ["/ae/", "/tools/quote-maker/", "/templates/", "/how-to-make-a-quotation/", "/quotation-template/"],
+    "links_in": []
+  },
   "gb/electrician-quote-template": {
     "cluster": "electrician quote",
     "links_out": ["/uk/", "/quotation-template/", "/tools/quote-maker/", "/templates/", "/uk/cis-invoice-template/"],
